@@ -54,7 +54,8 @@ Sprocket: What are YOU guys looking at?
 <<char_move SceneController Sprocket 250 0 0.2>>
 
 <<char_hop SceneController Benji 25 0.25 false>>
-Benji: Sprocket! Give that back!!
+Benji: What the? What do you guys want?
+Spot: Leave us alone Sprocket…
 
 <<char_shake SceneController Sprocket 6 0.5 false>>
 Sprocket: BAHAHA!!! Blitz! Look at this!
@@ -83,12 +84,11 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     Sprocket: It’s pretty hard to make the team. That’s why WE are the star players!
     <<char_hop SceneController Blitz 20 0.25 false>>
     Blitz: HAH!! You’re crazy if you think you even have a chance!
-    Benji: You guys don’t even play
-    Sprocket: Whatever pipsqueak, save your breath for tryouts.
-    Sprocket: I guess we’ll see you two at tryouts. Unless you two chicken out!
+    Benji: You guys are full of yourselves… you don’t even get that much playing time on the field…
     <<char_shake SceneController Sprocket 6 0.4 false>>
+    Sprocket:  Whatever pipsqueak, save your breath for the stands. 
     <<char_shake SceneController Blitz 6 0.4 false>>
-    Sprocket & Blitz: HAHA!!
+    Blitz: Later losers!!
 
 <<char_move SceneController Sprocket 1300 0 1 false>>
 <<char_move SceneController Blitz 1300 0 1>>
@@ -105,14 +105,14 @@ Benji: I can’t stand the older kids!! They’re so awful for no reason!!
     Benji: They think they can say whatever they want whenever they want. Just because they can hit things with a bat.
     Spot: It can’t be that hard. We’ll put in some training after school this week like you said and–
 -> I know…
-    Spot: I know…
-    Benji: Don’t let them get to you. They’re trying to put us down.
+    Spot: I know… They are so annoying...
+    Benji: Exactly! They’re just trying to put us down.
     Benji: We seriously got this, they just want to cut competition.
     Spot: Are we much competition?
     <<char_hop SceneController Benji 20 0.25 false>>
     Benji: Yeah dude!
-    Benji: We may not have as much experience, but we are more determined than they are!
-    Benji: They think a spot on the team will just be handed to th–
+    Benji: We may not have as much experience, but we are WAY more determined than they are!
+    Benji: They think they are just gonna get on the team again just beca-
 
 <<char_hop SceneController Spot 15 0.3 false>>
 Spot: Shoot! We better head to class.
@@ -120,10 +120,10 @@ Spot: Shoot! We better head to class.
 <<char_shake SceneController Benji 12 0.3 false>>
 Benji: OH GOD!! Mrs. Bernard is going to kill me for being late!!
 Benji: Also because I didn’t do the homework…
-Spot: Oh no… You better hurry!!
+Spot: You never do the homework...
 
 <<char_move SceneController Benji -1400 0 1 false>>
-Benji: I’M ON MY WAY!! BYE SPOT!!
+Benji: I'M COMING MRS. BERNARD!! BYE SPOT!!
 
 <<char_hide SceneController Benji>>
 

@@ -1,5 +1,7 @@
 ﻿title: scene1
 ---
+<<declare $stoodUpToBullies = false>>
+
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Sprocket>>
@@ -64,6 +66,7 @@ Sprocket: BAHAHA!!! Blitz! Look at this!
 Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
 
 -> Yeah
+    <<set $confident = true>>
     Spot: Yeah, what about it.
     Sprocket: You think you got what it takes, pipsqueak?
     <<char_hop SceneController Benji 20 0.25 false>>
@@ -78,6 +81,8 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     Sprocket: Even if you started training years ago, you’d still be behind. We’ve been playing baseball since we were pups!
     Sprocket: Let's see if you can prove us wrong next week!! HAHA!!
 -> No…
+    <<set $confident = false>>
+    Spot: No… we were talking about… uhh…
     Spot: No… we were talking about… uhh…
     Spot: watching one of the games…
     Benji: No we weren-
@@ -88,7 +93,7 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     Blitz: HAH!! You’re crazy if you think you even have a chance!
     Benji: You guys are full of yourselves… you don’t even get that much playing time on the field…
     <<char_shake SceneController Sprocket 6 0.4 false>>
-    Sprocket:  Whatever pipsqueak, save your breath for the stands. 
+    Sprocket:  Whatever pipsqueak, save your breath for the stands.
     <<char_shake SceneController Blitz 6 0.4 false>>
     Blitz: Later losers!!
 
@@ -133,4 +138,7 @@ Spot: Bye Benji!! See you after school!
 
 <<char_move SceneController Spot -1400 0 1>>
 <<char_hide SceneController Spot>>
+
+<<load_story_scene SceneController scene2>>
+<<stop>>
 ===

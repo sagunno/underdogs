@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-public class StorySceneController : MonoBehaviour
+public class SceneController : MonoBehaviour
 {
     [Serializable]
     public class Expression

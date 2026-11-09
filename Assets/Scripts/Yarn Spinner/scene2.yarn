@@ -3,14 +3,24 @@
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 
-<<char_place SceneController Spot -1600 0>>
-<<char_place SceneController Benji -1600 0>>
+<<char_place SceneController Spot -350 0>>
+<<char_place SceneController Benji 1600 0>>
 
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
 
-<<char_move SceneController Spot -350 0 1.5 false>>
-<<char_move SceneController Benji 350 0 1.5>>
+<<char_move SceneController Benji 350 0 1.5 false>>
+
+<<wait 1.5>>
+
+Benji: Hey Spot! Sorry I was late, I lost my pencil case last class and I had to go back and find it.
+Spot: It's all good. Let's start heading home now.
+
+<<char_move SceneController Spot -200 0 1 false>>
+<<char_move SceneController Benji 200 0 1 false>>
+
+<<bg_scroll SceneController 0.12>>
+<<wait 2.5>>
 
 Benji: How did you feel after running into Sprocket and Blitz earlier?
 Spot: They made me kind of nervous…
@@ -19,7 +29,7 @@ Spot: They made me kind of nervous…
     Benji: Really? I couldn’t tell.
     Benji: I think you’re good at keeping cool even when you’re stressed.
     Spot: Yeah.. I was scared they were going to come up to us during lunch though.
-    Benji: And steal my lunch money again like last week…
+    Benji: Me too… I thought they were going to steal my lunch money again like last week…
     Benji: On Taco Tuesday too… I was so sad… and hungry…
     Benji: I told Mrs. Bernard about it though. She gave me $5 for lunch! They were out of tacos by that point though…
 <<else>>
@@ -31,28 +41,29 @@ Spot: They made me kind of nervous…
     Benji: Mrs. Bernard would’ve told them off!! She’s on our side, she doesn’t like them either.
 <<endif>>
 
-Spot: Oh yeah, did you get to class OK?
+Spot: Oh, right. Did you get to class OK?
 Benji: Yeah… Mrs. Bernard wasn’t happy about my missing assignment though.
 Spot: What was it?
-Benji: A reading reflection for English… The book was like a hundred pages!! I fell asleep reading it the day before.
-Benji: I was busy playing video games with Cooper… I lied to him and said I got my homework done so we could play…
+Benji: A reading for English… The book was like a hundred pages!! I fell asleep reading it the day before.
+Benji: I was busy playing video games with Cooper… 
+Benji: I lied to him and said I got my homework done so we could play…
 Spot: Uh oh…
 Benji: If he finds out, he's going to be so mad… Good thing he has practice tonight!
 
 <<char_hop SceneController Benji 25 0.3 false>>
-Benji: Wait! We should ask him to help train us!!
-
-Benji: He’s been on his high school baseball team for the past two years. He has plenty of experience!
+Benji: Wait! We should ask him to help train us for the tryouts!
 
 <<char_hop SceneController Spot 20 0.3 false>>
-Spot: That would be awesome! He’s basically a professional!
+Spot: Right! Then we could finally show Sprocket and Blitz who they’re messin’ with!
 
-Benji: Basically! He’ll be out late tonight though. Maybe he could help us out tomorrow?
+Benji: He’ll be out late tonight though. Maybe he could help us out tomorrow?
 Benji: We could go to the park behind my house after school!
-Spot: Sounds like a plan! I haven’t seen Cooper in a while. Your big bro is so cool!
+Spot: Sounds good. I haven’t seen Cooper in a while. Your big bro is so cool!
 
 <<char_hop SceneController Benji 20 0.3 false>>
-Benji: Right?? I want to be like him when I grow up.
+Benji: Right?? He’s awesome! I want to be like him when I grow up.
+
+<<bg_stop SceneController>>
 
 Benji: Well, I better get home to catch up on this assignment.
 Spot: Yeah. I have to defrost the steak before my mom gets home from work.
@@ -66,7 +77,7 @@ Benji: Ughhhhh… I wish I could eat some steak… I don’t want to read!!
     Benji: I guess 160 pages isn’t that much.
     Spot: What page are you on?
     Benji: I fell asleep on page… 15?
-    Spot: Oh… You better get to that.
+    Spot: Oh… You better get on that, ASAP.
     Benji: Yeahhh I know… Ughhhhh…
 -> It’s not that much.
     Spot: It’s not that much.
@@ -75,9 +86,9 @@ Benji: Ughhhhh… I wish I could eat some steak… I don’t want to read!!
     Benji: Not everyone likes reading! It’s so boringggg. I want to be playing baseball!
     Spot: You’re really excited huh?
     Benji: Yeah, are you not?
-    Benji: Hmm sounds like you don’t have that winner mindset!
+    Benji: Hmm sounds like you don’t have that winner mindset like I do!
     Benji: That’s why I’m going to finish this book as soon as I get home! So I can think more about baseball.
-    Spot: Haha! Okay, you better get on that then.
+    Spot: Haha… alright dude… you better get on that then.
     <<char_hop SceneController Benji 25 0.3 false>>
     Benji: I will!! Mark my words. I'll be done in an hour.
 
@@ -87,7 +98,7 @@ Spot: Yeah let me know at school!
 <<char_hop SceneController Benji 20 0.3 false>>
 Benji: Smell ya later Spot!
 
-Spot: Oookay Benji, see you!
+Spot: Oookay Benji… see you!
 
 <<char_move SceneController Benji -1600 0 1 false>>
 <<char_move SceneController Spot -1300 0 1.3>>

@@ -48,6 +48,23 @@ public class SceneController : MonoBehaviour
         }
     }
 
+    //hai denny im invading ur code :3
+    //ts is for the scrolling thing for scene two, very simplalalll
+    [Header("Background scrolling")]
+    public RawImage background;   
+    private float scrollSpeed;
+
+    //this is also for the scrollingggg
+    private void Update()
+    {
+        if (background == null || scrollSpeed == 0f) //balh blah blah
+            return;
+
+        Rect uv = background.uvRect;
+        uv.x = Mathf.Repeat(uv.x - scrollSpeed * Time.unscaledDeltaTime, 1f);
+        background.uvRect = uv;
+    }
+
     // Find a character using its ID.
     private Character FindCharacter(string id)
     {
@@ -201,6 +218,21 @@ public class SceneController : MonoBehaviour
 
         if (wait)
             yield return motion;
+    }
+
+    //haii again denny :3
+    // <<bg_scroll SceneController 0.15>>
+    [YarnCommand("bg_scroll")]
+    public void ScrollBackground(float speed)
+    {
+        scrollSpeed = speed;
+    }
+
+    // <<bg_stop SceneController>>
+    [YarnCommand("bg_stop")]
+    public void StopBackground()
+    {
+        scrollSpeed = 0f;
     }
 
 

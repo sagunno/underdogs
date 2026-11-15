@@ -80,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -105,8 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1687bdc930ee9c14db1e186fdd75a1b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatchGameBall
-  approachDuration: 2
-  incomingArcHeight: 1
+  approachDuration: 1.6
+  incomingArcHeight: 2.5
   farSize: 0.1
-  nearSize: 0.5
-  missSpeed: 5
+  nearSize: 0.3
+  missSpeed: 6

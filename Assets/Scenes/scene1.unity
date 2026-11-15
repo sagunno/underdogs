@@ -157,7 +157,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1f34c6304c1784e8ca307658d7f29fa1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4df356766c4eb4618a984ef33612dd12, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -693,7 +693,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c09bc521edab948ccafc7fa2a60adf4e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1309,7 +1309,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a45b447f55a634e97b4f6ec4c2a85858, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd96c1e0fc0c840d3af4b6e892b1aca3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1508,7 +1508,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b65daf3177ed9488c87b4d431abcba6d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 897b1e15eacc74d1ba0a03fcb61de6e9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1752,7 +1752,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c131e6a18ded61546842e69ca1ae003d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
-  dialogueRunner: {fileID: 1404506558}
 --- !u!114 &2100474241
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -22,7 +22,7 @@ Spot: What's that? A flyer for baseball tryouts?
 Benji: Yeah, they’re happening next week! Wouldn’t that be sooo cool if we were on a baseball team?
 Benji: Picture it Spot… Running to first base and scoring a home run… We’d be the coolest in school!
 Benji: Remember when you scored that one during kickball? It was so awesome, I told my mom about it!
-Spot: Hmm… I only remember launching the ball straight into Max’s face during PE last year…
+Spot: I only remember the time I accidentally launched the ball straight into Max’s face…
 
 <<char_hop SceneController Benji 20 0.3 false>>
 Benji: Hahaha!! That was pretty cool. It shows you’re good at aiming!
@@ -32,14 +32,8 @@ Spot: Didn’t you quit little league 3 days in because you had an asthma attack
 
 <<char_shake SceneController Benji 8 0.3 false>>
 Benji: It’s been getting better!!
-Benji: Anyways, we should try out! 5 days is plenty of time to train.
-Spot: From scratch?? We don’t have any experience being on a team…
-Benji: Sure we do, we’re a team dude! We got this.
-Spot: ...
-Spot: Alright. Sure, why not. Getting on the team could be fun...
-Spot: Wait... Since when have you been into baseball anyways?
-Benji: Sometimes I watch Cooper’s games! They’re a lot of fun. The snacks are really yummy too. You should come sometime!
-Benji: I’m sure he-
+Spot: Since when have you been into baseball anyways?
+Benji: Sometimes I watch my brother Cooper’s games! They’re a lot of fun. The snacks are really yummy too. You should–
 Sprocket: HEY!
 
 <<char_hop SceneController Benji 15 0.2 false>>
@@ -59,7 +53,6 @@ Sprocket: What are YOU guys looking at?
 
 <<char_hop SceneController Benji 25 0.25 false>>
 Benji: What the? What do you guys want?
-Spot: Leave us alone Sprocket…
 
 <<char_shake SceneController Sprocket 6 0.5 false>>
 Sprocket: BAHAHA!!! Blitz! Look at this!
@@ -67,7 +60,7 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
 
 -> Yeah
     <<set $confident = true>>
-    Spot: Yeah, what about it.
+    Spot: Yeah, what about it?
     Sprocket: You think you got what it takes, pipsqueak?
     <<char_hop SceneController Benji 20 0.25 false>>
     Benji: Yeah we do!
@@ -78,11 +71,10 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     <<char_hop SceneController Spot 20 0.25 false>>
     Spot: Yeah!
     Blitz: You two are jokes! I can’t wait to see you two wimps embarrass yourselves in front of the school!
-    Sprocket: Even if you started training years ago, you’d still be behind. We’ve been playing baseball since we were pups!
+    Sprocket: We’ve been playing baseball since we were pups! Good luck catching up to us.
     Sprocket: Let's see if you can prove us wrong next week!! HAHA!!
 -> No…
     <<set $confident = false>>
-    Spot: No… we were talking about… uhh…
     Spot: No… we were talking about… uhh…
     Spot: watching one of the games…
     Benji: No we weren-
@@ -91,11 +83,11 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     Sprocket: It’s pretty hard to make the team. That’s why WE are the star players!
     <<char_hop SceneController Blitz 20 0.25 false>>
     Blitz: HAH!! You’re crazy if you think you even have a chance!
-    Benji: You guys are full of yourselves… you don’t even get that much playing time on the field…
+    Benji: You guys are full of yourselves…!
     <<char_shake SceneController Sprocket 6 0.4 false>>
-    Sprocket:  Whatever pipsqueak, save your breath for the stands.
+    Sprocket: Whatever pipsqueak, save your breath for the stands.
     <<char_shake SceneController Blitz 6 0.4 false>>
-    Blitz: Later losers!!
+    Blitz: Later losers!
 
 <<char_move SceneController Sprocket 1300 0 1 false>>
 <<char_move SceneController Blitz 1300 0 1>>
@@ -103,17 +95,18 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
 
+Benji: Ugh! I can’t believe he pushed you like that. I’m sorry Spot!
 <<char_shake SceneController Benji 10 0.4 false>>
 Benji: I can’t stand the older kids!! They’re so awful for no reason!!
 
--> Don’t let it get to you
+-> Don’t let it get to you.
     Spot: Don’t let it get to you.
     Benji: I won’t… But they’re so annoying!
     Benji: They think they can say whatever they want whenever they want. Just because they can hit things with a bat.
     Spot: It can’t be that hard. We’ll put in some training after school this week like you said and–
 -> I know…
-    Spot: I know… They are so annoying...
-    Benji: Exactly! They’re just trying to put us down.
+    Spot: I know…
+    Benji: They’re just trying to put us down.
     Benji: We seriously got this, they just want to cut competition.
     Spot: Are we much competition?
     <<char_hop SceneController Benji 20 0.25 false>>
@@ -127,10 +120,10 @@ Spot: Shoot! We better head to class.
 <<char_shake SceneController Benji 12 0.3 false>>
 Benji: OH GOD!! Mrs. Bernard is going to kill me for being late!!
 Benji: Also because I didn’t do the homework…
-Spot: You never do the homework...
+Spot: Oh no… You better hurry!!
 
 <<char_move SceneController Benji -1400 0 1 false>>
-Benji: I'M COMING MRS. BERNARD!! BYE SPOT!!
+Benji: I’M ON MY WAY!! BYE SPOT!!
 
 <<char_hide SceneController Benji>>
 

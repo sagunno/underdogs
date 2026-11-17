@@ -50,7 +50,7 @@ public class SceneController : MonoBehaviour
 
     //hai denny im invading ur code :3
     //ts is for the scrolling thing for scene two, very simplalalll
-    [Header("Background scrolling")]
+    [Header("Main Background Image")]
     public RawImage background;   
     private float scrollSpeed;
 
@@ -233,6 +233,116 @@ public class SceneController : MonoBehaviour
     public void StopBackground()
     {
         scrollSpeed = 0f;
+    }
+
+    // bg swapping
+    [Serializable]
+    public class BackgroundImage
+    {
+        public string id;
+        public Texture texture;
+    }
+
+    [Header("Background swapping")]
+    public BackgroundImage[] backgrounds;
+
+    //sagun bg swappperrrr
+    // <<bg_change SceneController (insert bg name))>>
+    // swaps the bg art. keeps scroll speed (nichie!!), restarts the position!!!!
+    [YarnCommand("bg_change")]
+    public void ChangeBackground(string id)
+    {
+        if (background == null || backgrounds == null)
+            return;
+
+        foreach (BackgroundImage entry in backgrounds)
+        {
+            if (entry != null && entry.id == id && entry.texture != null)
+            {
+                background.texture = entry.texture;
+                background.uvRect = new Rect(0f, 0f, 1f, 1f);
+                return;
+            }
+        }
+
+        Debug.LogWarning("bg_change: no background with id '" + id + "' in the SceneController list.");
+    }
+
+    //sagunsss overlay controlll
+    // front overlay controlly (for example the blanket on top of spots bed
+    [Header("Front Control")]
+    public GameObject frontImage;   // the overlay object that sits in front of the characters
+
+    // <<front_show SceneController>>
+    [YarnCommand("front_show")]
+    public void ShowFront()
+    {
+        if (frontImage != null)
+            frontImage.SetActive(true);
+    }
+
+    // <<front_hide SceneController>>
+    [YarnCommand("front_hide")]
+    public void HideFront()
+    {
+        if (frontImage != null)
+            frontImage.SetActive(false);
+    }
+
+    // saguns black out fade :3
+    [Header("Blackout fade")]
+    public CanvasGroup blackout;   // the canvasGroup on the black image
+    private int blackoutVersion;
+
+    // <<blackout_in SceneController 1>> /// the number is the time it takes yo
+    // Fades the black IN (screen goes black). add false at the end to not wait.
+    [YarnCommand("blackout_in")]
+    public IEnumerator BlackoutIn(float seconds, bool wait = true)
+    {
+        return FadeBlackout(1f, seconds, wait);
+    }
+
+    // <<blackout_out SceneController 1>>
+    // Fades the black OUT (screen becomes visible). Add false at the end to not wait.
+    [YarnCommand("blackout_out")]
+    public IEnumerator BlackoutOut(float seconds, bool wait = true)
+    {
+        return FadeBlackout(0f, seconds, wait);
+    }
+
+    private IEnumerator FadeBlackout(float target, float seconds, bool wait)
+    {
+        if (blackout == null)
+            yield break;
+
+        blackoutVersion++;
+        blackout.blocksRaycasts = false;
+
+        Coroutine fade = StartCoroutine(RunBlackoutFade(target, seconds, blackoutVersion));
+
+        if (wait)
+            yield return fade;
+    }
+
+    private IEnumerator RunBlackoutFade(float target, float seconds, int version)
+    {
+        float start = blackout.alpha;
+        float elapsed = 0f;
+
+        while (elapsed < seconds)
+        {
+            // Stop if a newer fade started
+            if (version != blackoutVersion)
+                yield break;
+
+            blackout.alpha = Mathf.Lerp(start, target, elapsed / seconds);
+            elapsed += Time.unscaledDeltaTime;
+
+            yield return null;
+        }
+
+        if (version == blackoutVersion)
+            blackout.alpha = target;
     }
 
 

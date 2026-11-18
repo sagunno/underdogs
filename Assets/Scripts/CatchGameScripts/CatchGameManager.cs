@@ -1,9 +1,20 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class CatchGameManager : MonoBehaviour
 {
     public CatchGamePlayer player;
     public CatchGameSpawner spawner;
+    public Camera gameCamera;
+
+    [Header("Counter")]
+    public TMP_Text catchCounter;
+
+    [Header("Round")]
+    public int totalBalls = 16;
+    public int goodThreshold = 10;
+    public float finishDelay = 1f;
 
     [Header("Popup Images")]
     public Texture2D catchImage;
@@ -12,29 +23,32 @@ public class CatchGameManager : MonoBehaviour
     public float popupDuration = 0.8f;
 
     public int Score { get; private set; }
+    public int BallsThrown { get; private set; }
+    public int BallsFinished { get; private set; }
     public bool IsPlaying { get; private set; }
 
-    private Camera gameCamera;
+    public bool CanSpawn => IsPlaying && BallsThrown < totalBalls;
+
     private Texture2D currentImage;
     private float messageTimer;
     private Vector2 messageOffset;
 
     void Start()
     {
-        // Automatically find the game objects if needed.
+        // Connect the player, spawner, and camera.
         if (player == null)
             player = FindFirstObjectByType<CatchGamePlayer>();
 
         if (spawner == null)
             spawner = FindFirstObjectByType<CatchGameSpawner>();
 
-        gameCamera = Camera.main;
+        if (gameCamera == null)
+            gameCamera = Camera.main;
 
-        if (player == null || spawner == null || gameCamera == null)
-        {
-            Debug.LogError("Player, Spawner, or Main Camera is missing.");
+        if (player == null || spawner == null)
             return;
-        }
+
+        totalBalls = Mathf.Max(1, totalBalls);
 
         player.gameManager = this;
         spawner.gameManager = this;
@@ -43,6 +57,11 @@ public class CatchGameManager : MonoBehaviour
         player.ResetPlayer();
         spawner.ResetSpawner();
 
+        Score = 0;
+        BallsThrown = 0;
+        BallsFinished = 0;
+
+        UpdateCounter();
         IsPlaying = true;
     }
 
@@ -52,48 +71,93 @@ public class CatchGameManager : MonoBehaviour
             messageTimer -= Time.deltaTime;
     }
 
+    // Count balls released by the spawner.
+    public void RecordThrow()
+    {
+        if (CanSpawn)
+            BallsThrown++;
+    }
+
+    // Update catches and play the catch reaction.
     public void RecordCatch()
     {
         if (!IsPlaying)
             return;
 
         Score++;
+        UpdateCounter();
+
+        player.ShowCatch();
         ShowImage(catchImage);
+        FinishBall();
     }
 
+    // Play the miss reaction.
     public void RecordMiss()
     {
         if (!IsPlaying)
             return;
 
+        player.ShowMiss();
         ShowImage(missImage);
+        FinishBall();
     }
 
+    // Display only the number caught.
+    void UpdateCounter()
+    {
+        if (catchCounter != null)
+            catchCounter.text = Score.ToString();
+    }
+
+    // Finish after all balls are caught or missed.
+    void FinishBall()
+    {
+        BallsFinished++;
+
+        if (BallsFinished >= totalBalls)
+        {
+            IsPlaying = false;
+            StartCoroutine(FinishRound());
+        }
+    }
+
+    // More than 10 catches gives Yarn a good result.
+    IEnumerator FinishRound()
+    {
+        yield return new WaitForSeconds(finishDelay);
+
+        bool goodResult = Score > goodThreshold;
+        StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
+
+        if (storyMinigame != null)
+            storyMinigame.FinishMinigame(goodResult);
+    }
+
+    // Show a popup near the player.
     void ShowImage(Texture2D image)
     {
         currentImage = image;
         messageTimer = popupDuration;
 
-        // Pick a position in the upper half of a circle.
         float angle = Random.Range(0f, 180f) * Mathf.Deg2Rad;
-        float distance = Random.Range(60f, 100f);
+        float distance = Random.Range(20f, 50f);
 
         messageOffset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
     }
 
+    // Draw the catch or miss image.
     void OnGUI()
     {
         if (messageTimer <= 0f || currentImage == null || player == null || gameCamera == null)
             return;
 
-        Vector3 screenPosition = gameCamera.WorldToScreenPoint(player.transform.position + Vector3.up);
+        Vector3 screenPosition = gameCamera.WorldToScreenPoint(player.transform.position + Vector3.up * 0.5f);
 
         if (screenPosition.z <= 0f)
             return;
 
         float x = screenPosition.x + messageOffset.x;
-
-        // GUI coordinates start at the top of the screen.
         float y = Screen.height - screenPosition.y - messageOffset.y;
 
         Rect imageRect = new Rect(x - imageSize.x / 2f, y - imageSize.y / 2f, imageSize.x, imageSize.y);

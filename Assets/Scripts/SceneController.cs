@@ -124,6 +124,7 @@ public class SceneController : MonoBehaviour
 
         if (character == null)
             return;
+
         if (character.expressions != null)
         {
             foreach (Expression expression in character.expressions)

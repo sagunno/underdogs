@@ -1711,7 +1711,9 @@ MonoBehaviour:
   - id: Spot
     image: {fileID: 1207092551}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: 
+      sprite: {fileID: 0}
   - id: Benji
     image: {fileID: 1815183555}
     visibleAtStart: 0
@@ -1725,6 +1727,9 @@ MonoBehaviour:
     visibleAtStart: 0
     expressions: []
   background: {fileID: 0}
+  backgrounds: []
+  frontImage: {fileID: 0}
+  blackout: {fileID: 0}
 --- !u!4 &2100474239
 Transform:
   m_ObjectHideFlags: 0

@@ -1,0 +1,150 @@
+﻿title: scene5
+---
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Cooper>>
+
+<<char_place SceneController Spot -1600 0>>
+<<char_place SceneController Benji -1600 0>>
+<<char_place SceneController Cooper 1600 0>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<char_move SceneController Spot -400 0 1.5 false>>
+<<char_move SceneController Benji 0 0 1.5>>
+
+<<wait 1>>
+
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: Alright! Ready to FINALLY play some ball?
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Heck yeah!
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: I’m going to hit a CRAZY home run!
+Spot: Psh! No way!
+Benji: Yes way! You’ll see.
+
+<<char_show SceneController Cooper>>
+<<char_move SceneController Cooper 500 0 1>>
+
+Cooper: Hey guys! Sorry to keep you waiting. I had to grab some gear–
+
+<<char_hop SceneController Benji 30 0.3 false>>
+Benji: COOPER!!!
+
+<<char_move SceneController Benji 350 0 0.4>>
+<<char_hop SceneController Benji 50 0.3 false>>
+<<char_shake SceneController Cooper 12 0.5>>
+
+Cooper: Woah! Help me with the equipment, would you?
+
+<<char_move SceneController Benji 0 0 0.5>>
+
+Spot: Be careful with that Benji…
+
+<<char_shake SceneController Benji 12 0.6 false>>
+Benji: Woosh! Pew! Woosh…!
+
+Cooper: Ah… He’s in his own world now.
+Cooper: Good to see you Spot! How are you doing?
+Spot: I’m doing good! How’s the baseball team?
+Cooper: Same old… I’m excited to coach you guys though!
+Cooper: I think we’ll start off simple. You want to try catch?
+
+<<char_shake SceneController Benji 8 0.4 false>>
+Benji: Awww we’re not using bats yet??
+
+Cooper: No… Your form is all wrong and I don’t trust you swinging that thing around yet.
+
+<<char_shake SceneController Benji 8 0.5>>
+
+Cooper: So stubborn… Don’t mind him. You want to get started?
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Yeah!
+<<char_hop SceneController Cooper 20 0.3 false>>
+Cooper: Earth to Benji!! We’re going to warm up now!
+Benji: Yeah yeah… I’m already warmed up! I’m practicing my swings.
+Cooper: Right… Looks great Ben.
+Cooper: You ready Spot?
+
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Hit me!!
+
+<<play_minigame SceneController CatchGame>>
+
+<<if $catchPracticeGood>>
+    <<char_hop SceneController Cooper 20 0.3 false>>
+    Cooper: Woah! That was great Spot!
+<<else>>
+    Cooper: Phew! That was fun!
+    Cooper: We got some work to do, but that’s expected.
+    Cooper: I was hopeless when I first tried out for baseball. I didn’t even make the team Freshman year!
+    Spot: Benji said you’re great!
+    Cooper: Yeah well… Benji’s my brother. He thinks I’m cooler than I actually am.
+    Cooper: But I just had to train some more and wait ‘til next fall!
+    Spot: You’re right… We could always try again right?
+    Cooper: Totally! You kids are young. You have the rest of middle school and all of high school.
+    Cooper: Don’t sweat it. But on the other hand, don’t let that stop you from working hard this time around! Got it?
+    <<char_hop SceneController Spot 20 0.3 false>>
+    Spot: Yessir!
+<<endif>>
+
+Cooper: Alright, let's regroup you two!
+
+<<char_move SceneController Spot -400 -60 0.4 false>>
+<<char_move SceneController Benji 0 -60 0.4>>
+
+Cooper: So tell me about these kids that have been picking on you.
+
+-> They’re the worst!
+    <<char_shake SceneController Benji 8 0.4 false>>
+    Benji: Aghhh! They make me so mad.
+    Benji: They pushed over Spot’s things this morning!!
+    <<char_hop SceneController Cooper 20 0.3 false>>
+    Cooper: What? Did you say anything back?
+    Spot: No…
+    Cooper: You two should stand up for yourselves!
+-> They’re scary…
+    Cooper: There’s no reason to be scared of them. They’re not much older right?
+    <<char_shake SceneController Spot 8 0.4 false>>
+    Spot: I can’t think of what to say to them in the moment…
+    Cooper: That’s okay. Try to take a deep breath and remember.
+    Cooper: Obviously don’t say anything that will get you in trouble… Unless it’s outside of school.
+
+Cooper: If they’re ever picking on you again. Just let me know and I’ll scare them off.
+Cooper: Kids messed with me in middle school too, believe it or not.
+Cooper: Just remind yourself that you’re on the same level as them. At the end of the day you’re all middle schoolers just trying to play some baseball.
+Spot: I guess that’s true…
+Cooper: Wouldn’t you guys have to get along if you were on the same team anyway?
+Spot: Oh yeah… Guess you’re right.
+Cooper: Obviously you don’t have to befriend them, but I’m sure you’ll find a common ground.
+
+<<char_shake SceneController Benji 8 0.4 false>>
+Benji: Whatever… I don’t want to think about them. Can we go back to playing?
+
+Cooper: Sure. Afterwards, do you want me to order us some pizza?
+
+<<char_hop SceneController Benji 30 0.3 false>>
+Benji: YES!!! Pepperoni please!!
+
+Cooper: Haha! Alright you have to work hard for it though, OK?
+
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: We will!!
+
+<<char_move SceneController Spot -400 0 0.4 false>>
+<<char_move SceneController Benji 0 0 0.4>>
+
+<<wait 1.5>>
+
+<<char_move SceneController Cooper 1600 0 1 false>>
+<<char_move SceneController Benji 1600 0 1 false>>
+<<char_move SceneController Spot 1300 0 1.3>>
+
+<<char_hide SceneController Cooper>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Spot>>
+
+<<stop>>
+===

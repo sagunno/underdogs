@@ -480,6 +480,7 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: 1210d2ffff87aa44085dcf81d4edafd8, type: 3}
   - id: Hallway
     texture: {fileID: 2800000, guid: 756c09a480f8d4782bd3a349a4c6a0d8, type: 3}
+  extras: []
   frontImage: {fileID: 0}
   blackout: {fileID: 0}
 --- !u!4 &171938544
@@ -571,7 +572,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 63023afb82abb43a8aec5382bbe5e893, type: 3}
+  m_Texture: {fileID: 2800000, guid: 5b883569006d0497282ac6b97b5b7cc1, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0

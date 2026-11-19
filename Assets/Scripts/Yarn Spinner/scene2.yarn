@@ -23,37 +23,55 @@ Spot: It's all good. Let's start heading home now.
 <<wait 2.5>>
 
 Benji: How did you feel after running into Sprocket and Blitz earlier?
+<<char_expression SceneController Spot Spot_Nervous>>
 Spot: They made me kind of nervous…
-
 <<if $confident>>
     Benji: Really? I couldn’t tell.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Benji Benji_Happy>>
     Benji: I think you’re good at keeping cool even when you’re stressed.
+    <<char_expression SceneController Benji Benji_Neutral>>
     Spot: Yeah.. I was scared they were going to come up to us during lunch though.
     Benji: Me too… I thought they were going to steal my lunch money again like last week…
+    <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: On Taco Tuesday too… I was so sad… and hungry…
+    <<char_expression SceneController Benji Benji_Neutral>>
 <<else>>
     Benji: Yeah I could tell…
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: But what are they going to do anyway?
+    <<char_expression SceneController Spot Spot_Sad>>
     Spot: I mean there’s two of them. They could probably beat us up.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Benji Benji_Angry>>
     Benji: Well, they can’t do that in the middle of the hallway during school!
+    <<char_expression SceneController Benji Benji_Neutral>>
 <<endif>>
 
 Spot: Oh, I forgot. Did you get to class OK?
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Yeah… Mrs. Bernard wasn’t happy about my missing assignment though.
 Benji: I didn’t get it done because I was busy playing video games with Cooper…
 Benji: I lied that it was done so we could play…
+<<char_expression SceneController Benji Benji_Neutral>>
 Spot: Uh oh…
 Benji: If he finds out, he's going to be so mad… Good thing he has baseball practice tonight!
-
+<<char_expression SceneController Benji Benji_Happy>>
 <<char_hop SceneController Benji 25 0.3 false>>
 Benji: Wait! We should ask him to help train us for the tryouts!
 
+<<char_expression SceneController Spot Spot_Serious>>
 <<char_hop SceneController Spot 20 0.3 false>>
 Spot: Right! Then we could finally show Sprocket and Blitz who they’re messin’ with!
-
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Spot Spot_Neutral>>
 Benji: I could ask him tonight, then maybe we could train tomorrow?
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: We could go to the park behind my house after school!
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Spot Spot_Happy>>
 Spot: Sounds good. I haven’t seen Cooper in a while. Your big bro is so cool!
+<<char_expression SceneController Spot Spot_Neutral>>
 
 <<char_hop SceneController Benji 20 0.3 false>>
 Benji: Right?? He’s awesome! I want to be like him when I grow up.
@@ -64,35 +82,47 @@ Benji: Well, I better get home to catch up on that assignment.
 Spot: Yeah. I have to defrost the steak before my mom gets home from work.
 
 <<char_shake SceneController Benji 8 0.5 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Ughhhhh… I wish I could have some steak… I don’t want to read!!
 
 -> You can do it!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_expression SceneController Spot Spot_Serious>>
     Spot: You can do it! Maybe if you finish fast enough, you can come over to have some.
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: Ughhhhhhhh… I don’t know if I’ll finish in time. I’ll probably fall asleep reading it again.
-    Benji: I guess 160 pages isn’t that much.
+    Benji: I guess 80 pages isn’t that much.
     Spot: What page are you on?
-    Benji: I fell asleep on page… 15?
+    Benji: I fell asleep on page… 5?
+    <<char_expression SceneController Spot Spot_Nervous>>
     Spot: Oh… You better get on that, ASAP.
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: Yeahhh I know… Ughhhhh…
 -> It’s not that much.
+    <<char_expression SceneController Benji Benji_Neutral>>
     Spot: It’s not that much.
     <<char_shake SceneController Benji 8 0.4 false>>
+    <<char_expression SceneController Benji Benji_Angry>>
     Benji: Ughhhh not that much for you!
+    <<char_expression SceneController Benji Benji_Neutral>>
     Benji: Not everyone likes reading! It’s so boringggg. I want to be playing baseball!
     Spot: You’re really excited huh?
     Benji: Yeah, are you not?
     Benji: Sounds like you don’t have that winner mindset like I do!
+    <<char_expression SceneController Benji Benji_Serious>>
     Benji: That’s why I’m going to finish this book as soon as I get home! So I can think more about baseball.
     Spot: Haha… alright dude… you better get on that then.
     <<char_hop SceneController Benji 25 0.3 false>>
     Benji: I will!! Mark my words. I'll be done in an hour.
+    <<char_expression SceneController Benji Benji_Neutral>>
 
 Benji: Well, I’ll see you tomorrow!! Hopefully Cooper can come with us to the park.
 Spot: Yeah let me know at school!
 
 <<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: Smell ya later!
-
+<<char_expression SceneController Spot Spot_Happy>>
 Spot: See you Benji!
 
 <<char_move SceneController Benji -1600 0 1 false>>

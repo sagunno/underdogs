@@ -1329,15 +1329,41 @@ MonoBehaviour:
   - id: Spot
     image: {fileID: 846855908}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Spot_Neutral
+      sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+    - name: Spot_Serious
+      sprite: {fileID: 21300000, guid: 955c7b6202a154d2886b8df833dc7e88, type: 3}
+    - name: Spot_Nervous
+      sprite: {fileID: 21300000, guid: c67435dc327944bacbb86e57b2ff70c4, type: 3}
+    - name: Spot_Happy
+      sprite: {fileID: 21300000, guid: 58912b962184244348cb72d199a06306, type: 3}
+    - name: Spot_Sad
+      sprite: {fileID: 21300000, guid: 483508d04b0c04fddbb73fc3d1f4a611, type: 3}
   - id: Benji
     image: {fileID: 275974109}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Benji_Neutral
+      sprite: {fileID: 21300000, guid: 897b1e15eacc74d1ba0a03fcb61de6e9, type: 3}
+    - name: Benji_Serious
+      sprite: {fileID: 21300000, guid: ac29f945b5aab497caf7606165a39eaf, type: 3}
+    - name: Benji_Happy
+      sprite: {fileID: 21300000, guid: 652729d40d39c47e5bf1c91f330c43cc, type: 3}
+    - name: Benji_Disappointed
+      sprite: {fileID: 21300000, guid: 96de18950d4d24c06abb3805be9bb7bd, type: 3}
+    - name: Benji_Angry
+      sprite: {fileID: 21300000, guid: 47214b76ef41a44d9800a6707a7d8f30, type: 3}
   - id: Cooper
     image: {fileID: 1543080070}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Cooper_Neutral
+      sprite: {fileID: 21300000, guid: 7f4c272cac1cf48a0a390c77b5cc3da1, type: 3}
+    - name: Cooper_Hesitant
+      sprite: {fileID: 21300000, guid: eb003ddbc029d4216917d6122fc46516, type: 3}
+    - name: Cooper_Happy
+      sprite: {fileID: 21300000, guid: bd6cbd4665f854cb39da1fa0817c89d4, type: 3}
   background: {fileID: 0}
   backgrounds: []
   frontImage: {fileID: 0}

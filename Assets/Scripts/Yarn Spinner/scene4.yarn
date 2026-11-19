@@ -13,22 +13,31 @@ title: scene4
 <<wait 1.5>>
 
 <<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Ughhh I’m sooo tired…
 Spot: How did you sleep?
+<<char_expression SceneController Benji Benji_Neutral>>
 Benji: Good… I went to bed early, but I think I overslept.
 Spot: Did you finish your homework?
 
 <<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Yeah. But Cooper found out my assignment was late. He told me we couldn’t play any more video games, so I had nothing else to do!
 
 <<char_shake SceneController Spot 8 0.4 false>>
+<<char_expression SceneController Spot Spot_Sad>>
 Spot: Ouch… That’s rough.
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
 Benji: What about you?
+<<char_expression SceneController Spot Spot_Nervous>>
 Spot: I slept OK.
 <<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Spot Spot_Neutral>>
 Benji: Huh? Are you sure? You look kind of tired…
 
--> Tell Benji about nightmare the nightmare
+-> Tell Benji about nightmare
+    <<char_expression SceneController Spot Spot_Sad>>
     Spot: Actually…
     <<char_shake SceneController Spot 8 0.4 false>>
     Spot: I had a nightmare where we didn’t make the team. And the older kids were picking on us.
@@ -40,40 +49,56 @@ Benji: Huh? Are you sure? You look kind of tired…
     Spot: They… Pantsed me in front of the whole school!!
     Spot: I was left alone on the floor in my heart underwear. It was humiliating!
     <<char_hop SceneController Benji 20 0.3 false>>
+    <<char_expression SceneController Benji Benji_Angry>>
     Benji: WHAT!! Was I there? I never would have let that happen.
     Spot: You WERE there… you ran away though…
     <<char_hop SceneController Benji 20 0.3 false>>
     Benji: WHAT!! I’m going to have a talk with my dream self… That’s messed up.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Benji Benji_Serious>>
     Benji: Sounds like they’ve seriously gotten into your head. I would never run away if you were in trouble dude!
+    <<char_expression SceneController Benji Benji_Neutral>>
     Benji: Wait. Are you wearing your heart-shaped underwear right now?
     <<char_hop SceneController Spot 20 0.3 false>>
+    <<char_expression SceneController Spot Spot_Nervous>>
     Spot: What?! No! You can’t just ask that…
+    <<char_expression SceneController Spot Spot_Neutral>>
     <<char_shake SceneController Benji 8 0.4 false>>
     Benji: *sigh of relief* Okay, I was worried your dream was going to happen in real life…
     <<char_hop SceneController Benji 20 0.3 false>>
+    <<char_expression SceneController Benji Benji_Happy>>
     Benji: Anyway, Cooper agreed to help train us!
+    <<char_expression SceneController Spot Spot_Happy>>
     Spot: Wait really? That’s great!
     Benji: I know, I’m so excited!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: Meet me after school by the flagpole then we can head to the park?
     <<char_hop SceneController Spot 20 0.3 false>>
     Spot: Sounds good! See you then!
     <<char_hop SceneController Benji 20 0.3 false>>
+    <<char_expression SceneController Benji Benji_Happy>>
     Benji: Yay! See you Spot!
 -> I’m fine
     Spot: I’m fine.
     Benji: Oh okay… Well Cooper agreed to help us train.
     Benji: Do you think you’ll have the energy?
     Spot: I think so.
+    <<char_expression SceneController Benji Benji_Sad>>
     Benji: Hopefully we aren’t so hopeless that he gives up on training us…
     <<char_shake SceneController Spot 8 0.4 false>>
     Spot: He wouldn’t do that, he’s your brother!
     Benji: I thought so too… Until he banned me from playing video games!
     Benji: What kind of brother does that… He must hate me!
     <<char_shake SceneController Spot 8 0.4 false>>
+    <<char_expression SceneController Spot Spot_Nervous>>
     Spot: He’s just doing that to teach you a lesson dude…
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Benji Benji_Angry>>
     Benji: Oh so now you’re defending his cruelty too. I see how it is!
     Spot: *Sigh* Right…
     <<char_hop SceneController Benji 20 0.3 false>>
+    <<char_expression SceneController Benji Benji_Neutral>>
     Benji: Anyways… We’ll meet after school and head to the park. I gotta go!
 
 <<char_move SceneController Benji 1600 0 1 false>>

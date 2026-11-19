@@ -851,7 +851,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -0.000061035156}
-  m_SizeDelta: {x: 400, y: 500}
+  m_SizeDelta: {x: 420, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1761339149
 MonoBehaviour:
@@ -1808,19 +1808,45 @@ MonoBehaviour:
   - id: Spot
     image: {fileID: 2027417519}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Spot_Neutral
+      sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+    - name: Spot_Pantsed_Shock
+      sprite: {fileID: 21300000, guid: 9415c2dce22314868a7db515cc2d6722, type: 3}
+    - name: Spot_Pantsed_Sad
+      sprite: {fileID: 21300000, guid: 6c699b442627f470b8f04b6554faaec2, type: 3}
+    - name: Spot_Pantsed_Sad
+      sprite: {fileID: 21300000, guid: 6c699b442627f470b8f04b6554faaec2, type: 3}
+    - name: Spot_Nervous
+      sprite: {fileID: 21300000, guid: c67435dc327944bacbb86e57b2ff70c4, type: 3}
+    - name: Spot_Sad
+      sprite: {fileID: 21300000, guid: 483508d04b0c04fddbb73fc3d1f4a611, type: 3}
+    - name: Spot_Serious
+      sprite: {fileID: 21300000, guid: 955c7b6202a154d2886b8df833dc7e88, type: 3}
   - id: Benji
     image: {fileID: 569159975}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Benji_Neutral
+      sprite: {fileID: 21300000, guid: 897b1e15eacc74d1ba0a03fcb61de6e9, type: 3}
+    - name: Benji_Disappointed
+      sprite: {fileID: 21300000, guid: 96de18950d4d24c06abb3805be9bb7bd, type: 3}
   - id: Sprocket
     image: {fileID: 1761339149}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Sprocket_Neutral
+      sprite: {fileID: 21300000, guid: 4df356766c4eb4618a984ef33612dd12, type: 3}
+    - name: Sprocket_Smug
+      sprite: {fileID: 21300000, guid: 625437277bdbc4c3cb092e9988b11467, type: 3}
   - id: Blitz
     image: {fileID: 1420569175}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Blitz_Neutral
+      sprite: {fileID: 21300000, guid: bd96c1e0fc0c840d3af4b6e892b1aca3, type: 3}
+    - name: Blitz_Smug
+      sprite: {fileID: 21300000, guid: aaf10ce5f7720402b8e7ef73e8b47938, type: 3}
   background: {fileID: 1207451449}
   backgrounds:
   - id: Bedroom

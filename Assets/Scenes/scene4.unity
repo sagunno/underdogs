@@ -1413,11 +1413,29 @@ MonoBehaviour:
   - id: Spot
     image: {fileID: 846855908}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Spot_Neutral
+      sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+    - name: Spot_Sad
+      sprite: {fileID: 21300000, guid: 483508d04b0c04fddbb73fc3d1f4a611, type: 3}
+    - name: Spot_Nervous
+      sprite: {fileID: 21300000, guid: c67435dc327944bacbb86e57b2ff70c4, type: 3}
+    - name: Spot_Happy
+      sprite: {fileID: 21300000, guid: 58912b962184244348cb72d199a06306, type: 3}
   - id: Benji
     image: {fileID: 275974109}
     visibleAtStart: 0
-    expressions: []
+    expressions:
+    - name: Benji_Neutral
+      sprite: {fileID: 21300000, guid: 897b1e15eacc74d1ba0a03fcb61de6e9, type: 3}
+    - name: Benji_Disappointed
+      sprite: {fileID: 21300000, guid: 96de18950d4d24c06abb3805be9bb7bd, type: 3}
+    - name: Benji_Angry
+      sprite: {fileID: 21300000, guid: 47214b76ef41a44d9800a6707a7d8f30, type: 3}
+    - name: Benji_Happy
+      sprite: {fileID: 21300000, guid: 652729d40d39c47e5bf1c91f330c43cc, type: 3}
+    - name: Benji_Serious
+      sprite: {fileID: 21300000, guid: ac29f945b5aab497caf7606165a39eaf, type: 3}
   background: {fileID: 397387989}
   backgrounds: []
   frontImage: {fileID: 0}
@@ -1448,6 +1466,7 @@ GameObject:
   - component: {fileID: 1492515487}
   - component: {fileID: 1492515486}
   - component: {fileID: 1492515485}
+  - component: {fileID: 1492515488}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1529,6 +1548,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1492515488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492515484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -19,19 +19,29 @@
 <<char_hop SceneController Benji 25 0.3 false>>
 Benji: Hey Spot, look at this!
 Spot: What's that? A flyer for baseball tryouts?
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: Yeah, they’re happening next week! Wouldn’t that be sooo cool if we were on a baseball team?
 Benji: Picture it Spot… Running to first base and scoring a home run… We’d be the coolest in school!
+<<char_expression SceneController Benji Benji_Neutral>>
 Benji: Remember when you scored that one during kickball? It was so awesome, I told my mom about it!
+<<char_expression SceneController Spot Spot_Nervous>>
 Spot: I only remember the time I accidentally launched the ball straight into Max’s face…
+<<char_expression SceneController Spot Spot_Neutral>>
 
 <<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: Hahaha!! That was pretty cool. It shows you’re good at aiming!
+<<char_expression SceneController Benji Benji_Neutral>>
 Spot: Well… swinging a bat is a lot different than kicking a ball.
 Benji: That's true. I haven’t touched a bat since little league, but I still think we could do it!
+<<char_expression SceneController Spot Spot_Nervous>>
 Spot: Didn’t you quit little league 3 days in because you had an asthma attack after running drills?
+<<char_expression SceneController Spot Spot_Neutral>>
 
 <<char_shake SceneController Benji 8 0.3 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: It’s been getting better!!
+<<char_expression SceneController Benji Benji_Neutral>>
 Spot: Since when have you been into baseball anyways?
 Benji: Sometimes I watch my brother Cooper’s games! They’re a lot of fun. The snacks are really yummy too. You should–
 Sprocket: HEY!
@@ -47,48 +57,72 @@ Sprocket: HEY!
 <<char_move SceneController Sprocket 250 0 1 false>>
 <<char_move SceneController Blitz 650 0 1>>
 
+<<char_expression SceneController Sprocket Sprocket_Smug>>
 Sprocket: What are YOU guys looking at?
 
 <<char_move SceneController Sprocket 250 0 0.2>>
 
 <<char_hop SceneController Benji 25 0.25 false>>
+<<char_expression SceneController Benji Benji_Angry>>
 Benji: What the? What do you guys want?
+
 
 <<char_shake SceneController Sprocket 6 0.5 false>>
 Sprocket: BAHAHA!!! Blitz! Look at this!
 Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
-
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
 -> Yeah
     <<set $confident = true>>
     Spot: Yeah, what about it?
     Sprocket: You think you got what it takes, pipsqueak?
     <<char_hop SceneController Benji 20 0.25 false>>
+    <<char_expression SceneController Benji Benji_Serious>>
     Benji: Yeah we do!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Can it, lunch money!
     Sprocket: Hahaha. You can’t be serious, neither of you look like you’ve touched a bat in your life!
+    <<char_expression SceneController Blitz Blitz_Neutral>>
     Blitz: Can you even pick one up? Or are they too heavy?
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: You really think you could make it to our level?
     <<char_hop SceneController Spot 20 0.25 false>>
+    <<char_expression SceneController Spot Spot_Serious>>
     Spot: Yeah!
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Sprocket Sprocket_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: You two are jokes! I can’t wait to see you two wimps embarrass yourselves in front of the school!
     Sprocket: We’ve been playing baseball since we were pups! Good luck catching up to us.
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: Let's see if you can prove us wrong next week!! HAHA!!
 -> No…
     <<set $confident = false>>
+    <<char_expression SceneController Spot Spot_Nervous>>
     Spot: No… we were talking about… uhh…
     Spot: watching one of the games…
     Benji: No we weren-
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: Good! It’s nice to know there's a brain inside of that big head of yours.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Sprocket Sprocket_Neutral>>
     Sprocket: It’s best you guys stay OFF the field! Neither of you losers could handle playing in a real game.
     Sprocket: It’s pretty hard to make the team. That’s why WE are the star players!
     <<char_hop SceneController Blitz 20 0.25 false>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: HAH!! You’re crazy if you think you even have a chance!
+    <<char_expression SceneController Blitz Blitz_Neutral>>
+    <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: You guys are full of yourselves…!
     <<char_shake SceneController Sprocket 6 0.4 false>>
     Sprocket: Whatever pipsqueak, save your breath for the stands.
+    <<char_expression SceneController Benji Benji_Neutral>>
     <<char_shake SceneController Blitz 6 0.4 false>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Later losers!
 
+<<char_expression SceneController Benji Benji_Angry>>
 <<char_move SceneController Sprocket 1300 0 1 false>>
 <<char_move SceneController Blitz 1300 0 1>>
 
@@ -101,28 +135,40 @@ Benji: I can’t stand the older kids!! They’re so awful for no reason!!
 
 -> Don’t let it get to you.
     Spot: Don’t let it get to you.
+    <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: I won’t… But they’re so annoying!
+    <<char_expression SceneController Benji Benji_Angry>>
     Benji: They think they can say whatever they want whenever they want. Just because they can hit things with a bat.
+    <<char_expression SceneController Benji Benji_Neutral>>
     Spot: It can’t be that hard. We’ll put in some training after school this week like you said and–
+    <<char_expression SceneController Benji Benji_Neutral>>
 -> I know…
+    <<char_expression SceneController Benji Benji_Neutral>>
     Spot: I know…
     Benji: They’re just trying to put us down.
     Benji: We seriously got this, they just want to cut competition.
     Spot: Are we much competition?
     <<char_hop SceneController Benji 20 0.25 false>>
     Benji: Yeah dude!
+    <<char_expression SceneController Benji Benji_Serious>>
     Benji: We may not have as much experience, but we are WAY more determined than they are!
+    <<char_expression SceneController Benji Benji_Neutral>>
     Benji: They think they are just gonna get on the team again just beca-
 
 <<char_hop SceneController Spot 15 0.3 false>>
+<<char_expression SceneController Spot Spot_Nervous>>
 Spot: Shoot! We better head to class.
 
 <<char_shake SceneController Benji 12 0.3 false>>
 Benji: OH GOD!! Mrs. Bernard is going to kill me for being late!!
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Also because I didn’t do the homework…
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Spot Spot_Neutral>>
 Spot: Oh no… You better hurry!!
 
 <<char_move SceneController Benji -1400 0 1 false>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: I’M ON MY WAY!! BYE SPOT!!
 
 <<char_hide SceneController Benji>>

@@ -8,6 +8,7 @@
 <<char_show SceneController Spot>>
 <<char_place SceneController Spot 0 0>>
 
+<<char_expression SceneController Spot Spot_Sad>>
 <<wait 1.5>>
 <<blackout_out SceneController 1>>
 
@@ -32,14 +33,19 @@ Spot: Ughhhh… I don’t want to think about it. I just want to sleep…
 <<char_place SceneController Sprocket 250 0>>
 <<char_place SceneController Blitz 650 0>>
 
+<<char_expression SceneController Spot Spot_Neutral>>
 <<wait 1>>
 <<blackout_out SceneController 1>>
 
 <<char_hop SceneController Sprocket 20 0.3 false>>
+<<char_expression SceneController Sprocket Sprocket_Smug>>
 Sprocket: Haha! I didn’t see either of you losers on the roster! Guess you two didn’t make it huh?
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
 
+<<char_expression SceneController Blitz Blitz_Smug>>
 <<char_hop SceneController Blitz 20 0.3 false>>
 Blitz: I’m surprised you two even showed up. You two made fools out of yourselves yesterday.
+<<char_expression SceneController Blitz Blitz_Neutral>>
 Sprocket: We told you so. You should’ve known that you wouldn’t make it!
 Sprocket: You little twerps scared of us?
 
@@ -47,7 +53,9 @@ Sprocket: You little twerps scared of us?
 Spot: We aren’t! Shut it Sprocket.
 
 <<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: I am…
+<<char_expression SceneController Spot Spot_Sad>>
 Spot: What–! Benji…
 
 <<char_shake SceneController Benji 8 0.4 false>>
@@ -57,6 +65,7 @@ Spot: Huh?? But you were so confident… I thought you believed in us?
 <<char_hop SceneController Blitz 20 0.3 false>>
 Blitz: See? Your friend realized it and so should you.
 
+<<char_expression SceneController Spot Spot_Neutral>>
 <<char_hop SceneController Spot 20 0.3 false>>
 Spot: That’s not true! You jerks only made it because Blitz’ mom is in the booster club!
 
@@ -71,18 +80,21 @@ Blitz: What did you say?! Don’t you bring my mom into this!
 <<char_hop SceneController Blitz 20 0.3 false>>
 <<char_hop SceneController Benji 20 0.3 false>>
 
+<<char_expression SceneController Spot Spot_Pantsed_Shock>>
 Students: *Gasp!!!*
 Spot: W-WHAT???
 
 <<char_hop SceneController Blitz 20 0.3 false>>
 <<char_move SceneController Blitz 650 0 1.5 false>>
 <<char_move SceneController Benji -1500 0 1.5 false>>
+<<char_expression SceneController Blitz Blitz_Smug>>
 Blitz: HAHA!! Look at him!!
 
 <<char_move SceneController Spot -900 0 1 false>>
 Spot: Benji!!
 
 <<char_shake SceneController Spot 8 0.4 false>>
+<<char_expression SceneController Spot Spot_Pantsed_Sad>>
 Spot: Why are you guys so mean?! What did we do to you?!
 
 <<blackout_in SceneController 1>>
@@ -98,10 +110,14 @@ Spot: Why are you guys so mean?! What did we do to you?!
 <<blackout_out SceneController 1>>
 
 <<char_shake SceneController Spot 8 0.4 false>>
+<<char_expression SceneController Spot Spot_Sad>>
 Spot: Was that just a dream? That felt so real…
 <<char_shake SceneController Spot 8 0.4 false>>
+<<char_expression SceneController Spot Spot_Neutral>>
 Spot: But Benji would never do that!
+<<char_expression SceneController Spot Spot_Serious>>
 Spot: I need to give it my all. I need to stand up to them. For both Benji and I!
+<<char_expression SceneController Spot Spot_Neutral>>
 Spot: Once I get some actual sleep… 
 
 <<blackout_in SceneController 1>>

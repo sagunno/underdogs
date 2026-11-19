@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,14 +11,14 @@ public class RunningGameManager : MonoBehaviour
 
     [Header("Prompts")]
     public float promptDuration = 0.5f;
-    public float minimumDelay = 0.3f;
-    public float maximumDelay = 1f;
-    public float promptOffset = 10f;
+    public float minimumDelay = 0.2f;
+    public float maximumDelay = 0.7f;
+    public float promptOffset = 55f;
 
     [Header("Key Images")]
     public Texture2D aImage;
     public Texture2D dImage;
-    public Vector2 keyImageSize = new Vector2(64f, 64f);
+    public Vector2 keyImageSize = new Vector2(50f, 50f);
 
     public bool IsPlaying { get; private set; }
 
@@ -30,6 +29,7 @@ public class RunningGameManager : MonoBehaviour
 
     private void Start()
     {
+        // Connect the scene objects.
         if (player == null)
             player = FindFirstObjectByType<RunningGamePlayer>();
 
@@ -44,7 +44,7 @@ public class RunningGameManager : MonoBehaviour
 
         StoryState.Storage.SetValue("$runningWon", false);
 
-        player.StopRunning();
+        player.StartRunning();
         SchedulePrompt();
         IsPlaying = true;
     }
@@ -57,9 +57,10 @@ public class RunningGameManager : MonoBehaviour
         UpdatePrompt();
 
         player.MovePlayer(finishLine.position.x);
-        chaser.MoveChaser(player.transform);
 
-        // Getting caught takes priority over finishing.
+        // Give the chaser access to Spot's current speed
+        chaser.MoveChaser(player);
+
         if (chaser.HasCaughtPlayer(player.transform))
         {
             FinishGame(false);
@@ -70,7 +71,7 @@ public class RunningGameManager : MonoBehaviour
             FinishGame(true);
     }
 
-    // Handle random prompts and the response window.
+    // Handle key presses and prompt timing
     private void UpdatePrompt()
     {
         Keyboard keyboard = Keyboard.current;
@@ -80,9 +81,9 @@ public class RunningGameManager : MonoBehaviour
 
         if (!promptVisible)
         {
-            // Pressing during the gap also loses momentum.
+            // Early presses reduce momentum
             if (pressedA || pressedD)
-                player.StopRunning();
+                player.LoseMomentum();
 
             delayTimer -= Time.deltaTime;
 
@@ -98,9 +99,10 @@ public class RunningGameManager : MonoBehaviour
 
         promptTimer -= Time.deltaTime;
 
+        // Missing a prompt reduces momentum
         if (promptTimer <= 0f)
         {
-            player.StopRunning();
+            player.LoseMomentum();
             SchedulePrompt();
             return;
         }
@@ -113,11 +115,12 @@ public class RunningGameManager : MonoBehaviour
         if (correctKey)
             player.CorrectPress();
         else
-            player.StopRunning();
+            player.LoseMomentum();
 
         SchedulePrompt();
     }
 
+    // Wait a random time
     private void SchedulePrompt()
     {
         promptVisible = false;
@@ -128,7 +131,7 @@ public class RunningGameManager : MonoBehaviour
         delayTimer = Random.Range(shortestDelay, longestDelay);
     }
 
-    // Save the win or loss
+    // Save the result and resume the story
     public void FinishGame(bool won)
     {
         if (!IsPlaying)
@@ -148,7 +151,6 @@ public class RunningGameManager : MonoBehaviour
             storyMinigame.FinishMinigame(won);
     }
 
-    // Draw thePNG 
     private void OnGUI()
     {
         if (!IsPlaying || !promptVisible || gameCamera == null || player == null)

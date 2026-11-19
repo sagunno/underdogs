@@ -3,9 +3,13 @@ using UnityEngine;
 public class RunningGamePlayer : MonoBehaviour
 {
     [Header("Movement")]
-    public float speedPerCorrect = 1.5f;
+    public float startingSpeed = 3f;
     public float maxSpeed = 9f;
     public float acceleration = 12f;
+    public int correctPressesToMax = 3;
+
+    [Range(0f, 1f)]
+    public float speedKeptOnMistake = 0.75f;
 
     [Header("Animation")]
     public SpriteRenderer playerRenderer;
@@ -15,6 +19,7 @@ public class RunningGamePlayer : MonoBehaviour
     public float distancePerFrame = 0.4f;
 
     public float CurrentSpeed { get; private set; }
+    public bool IsAtMaxSpeed => CurrentSpeed >= Mathf.Max(0f, maxSpeed) - 0.05f;
 
     private float targetSpeed;
     private float animationDistance;
@@ -26,14 +31,24 @@ public class RunningGamePlayer : MonoBehaviour
 
         StopRunning();
     }
-
-    // Correct presses increase the target speed.
-    public void CorrectPress()
+    public void StartRunning()
     {
-        targetSpeed = Mathf.Min(targetSpeed + Mathf.Max(0f, speedPerCorrect), Mathf.Max(0f, maxSpeed));
+        CurrentSpeed = Mathf.Clamp(startingSpeed, 0f, Mathf.Max(0f, maxSpeed));
+        targetSpeed = CurrentSpeed;
+        animationDistance = 0f;
     }
 
-    // The manager calls this while the game is running.
+    // Three correct presses build from starting speed to maximum
+    public void CorrectPress()
+    {
+        float limit = Mathf.Max(0f, maxSpeed);
+        float baseSpeed = Mathf.Clamp(startingSpeed, 0f, limit);
+        float speedGain = (limit - baseSpeed) / Mathf.Max(1, correctPressesToMax);
+
+        targetSpeed = Mathf.Min(targetSpeed + speedGain, limit);
+    }
+
+    // Smoothly build toward the target speed
     public void MovePlayer(float finishX)
     {
         CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, targetSpeed, Mathf.Max(0f, acceleration) * Time.deltaTime);
@@ -47,7 +62,18 @@ public class RunningGamePlayer : MonoBehaviour
         UpdateAnimation(Mathf.Abs(position.x - previousX));
     }
 
-    // A mistake removes all momentum.
+    // Mistakes remove some momentum
+    // Lose less momentum at low speed and more at high speed
+    public void LoseMomentum()
+    {
+        float speedRatio = Mathf.Clamp01(CurrentSpeed / Mathf.Max(0.01f, maxSpeed));
+        float lossPercentage = Mathf.Lerp(0.05f, 0.35f, speedRatio);
+        float multiplier = 1f - lossPercentage;
+
+        CurrentSpeed *= multiplier;
+        targetSpeed *= multiplier;
+    }
+
     public void StopRunning()
     {
         CurrentSpeed = 0f;
@@ -57,7 +83,7 @@ public class RunningGamePlayer : MonoBehaviour
         ShowIdle();
     }
 
-    // Movement distance controls how quickly sprites swap.
+    // Swap sprites faster as movement gets faster
     private void UpdateAnimation(float distanceMoved)
     {
         if (playerRenderer == null)

@@ -1,0 +1,92 @@
+﻿title: scene9
+---
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+
+<<char_scale SceneController Spot 1.1>>
+<<char_scale SceneController Benji 1.1>>
+
+<<char_place SceneController Benji -130 -20>>
+<<char_place SceneController Spot 380 -136>>
+
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Spot Spot_Neutral>>
+
+<<char_show SceneController Benji>>
+<<char_show SceneController Spot>>
+
+<<wait 1.5>>
+
+<<char_hop SceneController Benji 10 0.3 false>>
+Benji: Good night Spot! I’m excited for tomorrow.
+
+Spot: Me too! Good night Benji.
+
+// ... time passes
+<<wait 3>>
+
+<<char_hop SceneController Benji 10 0.3 false>>
+Benji: Hey! Are you still awake?
+
+<<char_expression SceneController Spot Spot_Nervous>>
+Spot: Yeah, it’s been like 30 seconds.
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Benji: Do you think we’ve improved at all?
+
+-> Sort of.
+    Spot: Sort of.
+    Benji: Are you sure?
+    <<char_expression SceneController Benji Benji_Disappointed>>
+    Benji: I think you definitely have. But I’m not sure about myself.
+    <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_shake SceneController Spot 6 0.4 false>>
+    Spot: What?!
+    Benji: I don’t knowww…
+    <<char_expression SceneController Benji Benji_Disappointed>>
+    Benji: I just really look up to Cooper… I want to be like him.
+-> Definitely!
+    Spot: Definitely!
+    Benji: Okay that’s good. I think you’ve improved a lot too.
+    <<char_expression SceneController Benji Benji_Happy>>
+    <<char_hop SceneController Benji 10 0.3 false>>
+    Benji: Your hard work has really helped motivate me. I’m glad we could train together!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Even if we might not make the team… I think we should still practice at the park.
+
+<<char_expression SceneController Benji Benji_Happy>>
+<<char_hop SceneController Benji 10 0.3 false>>
+Benji: I’ve been having a lot of fun!
+
+<<char_hop SceneController Spot 10 0.3 false>>
+Spot: Me too!
+
+<<char_expression SceneController Benji Benji_Disappointed>>
+Benji: I’m worried though… If we don’t make it, will Sprocket and Blitz keep making fun of us?
+
+Spot: The two have always been annoying… I wouldn’t take it personally.
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: I know… I’ve been thinking about what Cooper said. What would it be like if we were on the team with them?
+Benji: Do you think they’d change their attitude?
+
+Spot: I dunno. We’d have to see.
+
+Benji: I guess you’re right.
+
+Spot: Don’t stress it… One thing at a time. Let’s do our best at tryouts!
+
+<<char_shake SceneController Benji 4 0.4 false>>
+Benji: You’re right… I’m going to focus on resting. My eyelids are heavyyy…
+
+Spot: Sounds like a good idea. Good night, Benji.
+
+<<char_hop SceneController Benji 8 0.3 false>>
+Benji: G’night Spot!
+
+<<wait 1.5>>
+
+<<load_story_scene SceneController scene10>>
+<<stop>>
+===

@@ -29,6 +29,16 @@ public class SceneController : MonoBehaviour
     public Character[] characters;
     private void Awake()
     {
+        // Hide any extra objects that are set to start hidden.
+        if (extras != null)
+        {
+            foreach (ExtraSceneObject extra in extras)
+            {
+                if (extra != null && extra.target != null && extra.hiddenAtStart)
+                    extra.target.SetActive(false);
+            }
+        }
+
         if (characters == null)
             return;
 
@@ -270,24 +280,152 @@ public class SceneController : MonoBehaviour
     }
 
     //sagunsss overlay controlll
-    // front overlay controlly (for example the blanket on top of spots bed
-    [Header("Front Control")]
-    public GameObject frontImage;   // the overlay object that sits in front of the characters
-
-    // <<front_show SceneController>>
-    [YarnCommand("front_show")]
-    public void ShowFront()
+    // front overlay controlly (for example the blanket on top of spots bed)
+    // ---------- Extra Scene Control ----------
+    // A list of extra UI objects (overlays, borders, blankets...) that yarn can show or hide..
+    [Serializable]
+    public class ExtraSceneObject
     {
-        if (frontImage != null)
-            frontImage.SetActive(true);
+        public string id;                // the name used in yarn
+        public GameObject target;        // the UI object to show / hide
+        public bool hiddenAtStart;       // tick to hide it when the scene begins
+        public bool fade;                // tick to fade in / out instead of popping
+        public float fadeSeconds = 1f;   // default fade time (yarn can override it)
+
+        [NonSerialized] public int fadeVersion;
     }
 
-    // <<front_hide SceneController>>
-    [YarnCommand("front_hide")]
-    public void HideFront()
+    [Header("Extra Scene Control")]
+    public ExtraSceneObject[] extras;
+
+    [Header("Old Front Control (still works as id \"Front\")")]
+    public GameObject frontImage;   // the overlay object that sits in front of the characters!!
+
+    // Find an extra object using its ID, similar to expression sheet and or movement sheet
+    private ExtraSceneObject FindExtra(string id)
     {
-        if (frontImage != null)
-            frontImage.SetActive(false);
+        if (extras != null)
+        {
+            foreach (ExtraSceneObject extra in extras)
+            {
+                if (extra != null && extra.target != null && extra.id == id)
+                    return extra;
+            }
+        }
+
+        // the old Front Image slot keeps working so older scenes need no relinking!! me lazysss
+        if (id == "Front" && frontImage != null)
+        {
+            ExtraSceneObject front = new ExtraSceneObject();
+            front.id = "Front";
+            front.target = frontImage;
+            return front;
+        }
+
+        Debug.LogWarning("Extra scene object not found: " + id, this);
+        return null;
+    }
+
+    // <<extra_show SceneController DreamBorder>>
+    // uses the fade box and time set on the list entry.
+    // Optional: <<extra_show SceneController DreamBorder 2>> overrides the fade time.!!!
+    // Add false at the end to not wait: <<extra_show SceneController DreamBorder 2 false>>
+    [YarnCommand("extra_show")]
+    public IEnumerator ShowExtra(string id, float seconds = -1f, bool wait = true)
+    {
+        return SetExtraVisible(id, true, seconds, wait);
+    }
+
+    // <<extra_hide SceneController DreamBorder>>!!!
+    [YarnCommand("extra_hide")]
+    public IEnumerator HideExtra(string id, float seconds = -1f, bool wait = true)
+    {
+        return SetExtraVisible(id, false, seconds, wait);
+    }
+
+    // this is technicaly old but it lowkey still works and im too lazy to relink stuff LOLLL
+    [YarnCommand("front_show")]
+    public IEnumerator ShowFront()
+    {
+        return SetExtraVisible("Front", true, -1f, true);
+    }
+
+    [YarnCommand("front_hide")]
+    public IEnumerator HideFront()
+    {
+        return SetExtraVisible("Front", false, -1f, true);
+    }
+
+    private IEnumerator SetExtraVisible(string id, bool visible, float seconds, bool wait)
+    {
+        ExtraSceneObject extra = FindExtra(id);
+        if (extra == null)
+            yield break;
+
+        GameObject target = extra.target;
+        CanvasGroup group = target.GetComponent<CanvasGroup>();
+        float duration = seconds >= 0f ? seconds : extra.fadeSeconds;
+
+        // a newer command cancels any fade still running on this object.
+        extra.fadeVersion++;
+
+        // no fade: just appear or disappear.
+        if (!extra.fade || duration <= 0f)
+        {
+            if (group != null)
+                group.alpha = 1f;
+
+            target.SetActive(visible);
+            yield break;
+        }
+
+        // fading out something that is already hidden.
+        if (!visible && !target.activeSelf)
+            yield break;
+
+        if (group == null)
+            group = target.AddComponent<CanvasGroup>();
+
+        group.blocksRaycasts = false;
+
+        // Fade in starts from invisible. Fade out starts from wherever it is now.
+        group.alpha = target.activeSelf ? group.alpha : 0f;
+        target.SetActive(true);
+
+        Coroutine fade = StartCoroutine(RunExtraFade(extra, group, visible ? 1f : 0f, duration, extra.fadeVersion));
+
+        if (wait)
+            yield return fade;
+    }
+
+    private IEnumerator RunExtraFade(ExtraSceneObject extra, CanvasGroup group, float targetAlpha, float seconds, int version)
+    {
+        float start = group.alpha;
+        float elapsed = 0f;
+
+        while (elapsed < seconds)
+        {
+            // stop if a newer command started on this object...
+            if (version != extra.fadeVersion)
+                yield break;
+
+            group.alpha = Mathf.Lerp(start, targetAlpha, elapsed / seconds);
+            elapsed += Time.unscaledDeltaTime;
+
+            yield return null;
+        }
+
+        if (version != extra.fadeVersion)
+            yield break;
+
+        group.alpha = targetAlpha;
+
+        // fully faded out: switch it off and reset the alpha for next time.
+        if (targetAlpha <= 0f)
+        {
+            extra.target.SetActive(false);
+            group.alpha = 1f;
+        }
     }
 
     // saguns black out fade :3
@@ -438,5 +576,17 @@ public class SceneController : MonoBehaviour
             if (character != null && character.image != null)
                 CancelMotion(character);
         }
+    }
+
+    // <<char_scale SceneController Spot 1.3>>!!!
+    // hai sagunn here!!! thjis scales the character so we can do certain things (like for example i scale all of them in scene 6) may be redundant but idk i wanted to add it for convenience /continuity
+    [YarnCommand("char_scale")]
+    public void ScaleCharacter(string id, float scale)
+    {
+        Character character = FindCharacter(id);
+        if (character == null)
+            return;
+
+        character.image.rectTransform.localScale = new Vector3(scale, scale, 1f);
     }
 }

@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BattingGameManager : MonoBehaviour
 {
@@ -33,6 +35,12 @@ public class BattingGameManager : MonoBehaviour
     public Vector2 imageSize = new Vector2(160f, 80f);
     public float popupDuration = 0.8f;
 
+    //hai sagunn touched this for pacing/story impementation keep eyeesss
+    [Header("Story Result")]
+    public int totalPitches = 10;         
+    public int strongHitsToWin = 4;       
+    public float finishDelay = 1f;
+
     private enum Phase
     {
         Waiting,
@@ -50,6 +58,10 @@ public class BattingGameManager : MonoBehaviour
     private float popupTimer;
     private Vector2 popupOffset;
 
+    private int pitchesDone;
+    private int strongHits;
+    private bool roundOver;
+
     // Start the automatic pitching cycle.
     void Start()
     {
@@ -64,6 +76,9 @@ public class BattingGameManager : MonoBehaviour
 
         player.gameManager = this;
 
+        // Yarn reads this: <<if $battingGood>>
+        StoryState.Storage.SetValue("$battingGood", false);
+
         phase = Phase.Waiting;
         phaseTimer = Mathf.Max(0f, pitchDelay);
     }
@@ -72,6 +87,18 @@ public class BattingGameManager : MonoBehaviour
     void Update()
     {
         popupTimer = Mathf.Max(0f, popupTimer - Time.deltaTime);
+
+        if (roundOver)
+            return;
+
+        // press R to skip. Counts as a loss!!! JUST LIKE THE FIELDINGGGG
+        Keyboard keyboard = Keyboard.current;
+
+        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        {
+            StartCoroutine(FinishRound(false, 0f));
+            return;
+        }
 
         if (phase == Phase.Pitching)
             return;
@@ -131,6 +158,8 @@ public class BattingGameManager : MonoBehaviour
             return;
         }
 
+        bool strongHit = timingError <= greatWindow;
+
         if (timingError <= perfectWindow)
             ShowResult(perfectImage);
         else if (timingError <= greatWindow)
@@ -140,6 +169,7 @@ public class BattingGameManager : MonoBehaviour
 
         currentBall.Hit(charge);
         BeginResult();
+        RecordResult(strongHit);
     }
 
     public void Miss()
@@ -150,6 +180,38 @@ public class BattingGameManager : MonoBehaviour
         currentBall.Miss();
         ShowResult(missImage);
         BeginResult();
+        RecordResult(false);
+    }
+
+    // win by getting enuff great or perfect pitches!!! (could lowkey simplify to perfect, good, miss...)
+    // ermmm implemented story tracking for dis!!!!
+    private void RecordResult(bool strongHit)
+    {
+        if (roundOver)
+            return;
+
+        pitchesDone++;
+
+        if (strongHit)
+            strongHits++;
+
+        if (pitchesDone >= Mathf.Max(1, totalPitches))
+            StartCoroutine(FinishRound(strongHits >= strongHitsToWin, finishDelay));
+    }
+
+    private IEnumerator FinishRound(bool won, float delay)
+    {
+        roundOver = true;
+
+        if (delay > 0f)
+            yield return new WaitForSeconds(delay);
+
+        StoryState.Storage.SetValue("$battingGood", won);
+
+        StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
+
+        if (storyMinigame != null)
+            storyMinigame.FinishMinigame(won);
     }
 
     private void BeginResult()

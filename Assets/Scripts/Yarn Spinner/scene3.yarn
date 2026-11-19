@@ -22,6 +22,7 @@ Spot: Ughhhh… I don’t want to think about it. I just want to sleep…
 <<blackout_in SceneController 1>>
 <<front_hide SceneController>>
 <<bg_change SceneController Hallway>>
+<<extra_show SceneController DreamBorder>>
 
 <<char_show SceneController Benji>>
 <<char_show SceneController Sprocket>>
@@ -99,6 +100,7 @@ Spot: Why are you guys so mean?! What did we do to you?!
 
 <<blackout_in SceneController 1>>
 
+<<extra_hide SceneController DreamBorder>>
 <<front_show SceneController>>
 <<bg_change SceneController Bedroom>>
 <<char_hide SceneController Benji>>

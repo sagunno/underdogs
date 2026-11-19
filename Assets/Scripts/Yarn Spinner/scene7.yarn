@@ -1,0 +1,154 @@
+﻿title: scene7
+---
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Blitz>>
+
+<<char_place SceneController Spot -100 0>>
+<<char_place SceneController Benji 200 0>>
+<<char_place SceneController Blitz -1200 0>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Blitz Blitz_Neutral>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<bg_scroll SceneController -0.09>>
+<<wait 1.5>>
+
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: Ooo I forgot to tell you. I got the new Dogémon game!
+
+<<char_hop SceneController Spot 20 0.3 false>>
+<<char_expression SceneController Spot Spot_Happy>>
+Spot: Woah!! We should play that tonight!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Did it come with the code to get the Ultra Rare Golden Growler??
+
+<<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
+Benji: You know it!
+
+<<char_hop SceneController Benji 25 0.3 false>>
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: AND! It comes with the Ancient Legendary Bone Crystal to max out its Ultimate Skill!
+
+<<bg_stop SceneController>>
+
+<<char_show SceneController Blitz>>
+<<char_move SceneController Blitz -450 0 1.5>>
+
+Blitz: You two sound like total nerds…
+
+<<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Angry>>
+Benji: Shut up!! You don’t know anything.
+
+<<char_expression SceneController Blitz Blitz_Smug>>
+Blitz: You think you can tell me to shut up?
+
+<<char_expression SceneController Blitz Blitz_Neutral>>
+Blitz: Someone really needs to put you in your place. Good thing we’re not at school…
+
+<<char_shake SceneController Blitz 4 0.6 false>>
+Blitz: Better start running your legs instead of your mouth. I’ll give you a headstart!
+
+<<char_shake SceneController Spot 6 0.4 false>>
+<<char_expression SceneController Spot Spot_Nervous>>
+Spot: Wha– Is he going to chase us??
+
+<<char_shake SceneController Blitz 5 0.5 false>>
+<<char_expression SceneController Blitz Blitz_Smug>>
+Blitz: 3…
+
+<<char_hop SceneController Benji 25 0.3 false>>
+Benji: RUN SPOT RUN!!
+
+<<char_hide SceneController Benji>>
+<<play_minigame SceneController RunningGame>>
+
+<<if $runningWon>>
+    <<char_hide SceneController Benji>>
+    <<char_place SceneController Spot 150 0>>
+    <<char_place SceneController Blitz -1200 0>>
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Neutral>>
+    Spot: *huff* I think I lost him...
+    <<char_move SceneController Blitz -350 0 1.5>>
+    <<char_shake SceneController Blitz 4 0.5 false>>
+    Blitz: Guhhh.. *HUFF*
+    Blitz: You— You’re actually pretty fast?
+    Blitz: How–
+    <<char_hop SceneController Spot 20 0.3 false>>
+    <<char_expression SceneController Spot Spot_Happy>>
+    Spot: I'm just built different!
+    <<char_expression SceneController Spot Spot_Neutral>>
+    Blitz: Tch. Whatever, you’re good at running I guess…
+    Blitz: Maybe he does have a chance after all…
+    Blitz: Ugh… I’m out of here. I don’t want to be seen with you two losers.
+    <<char_move SceneController Blitz -1600 0 1.3>>
+    <<char_hide SceneController Blitz>>
+    <<char_place SceneController Benji -1200 0>>
+    <<char_expression SceneController Benji Benji_Disappointed>>
+    <<char_show SceneController Benji>>
+    <<char_move SceneController Benji -150 0 1.5>>
+<<else>>
+    <<char_place SceneController Spot 150 0>>
+    <<char_place SceneController Blitz -900 0>>
+    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
+    <<char_move SceneController Blitz -150 0 0.4>>
+    <<char_hop SceneController Blitz 20 0.3 false>>
+    Blitz: HAH!! Caught you!!
+    Blitz: You should see the look on your face. Are you going to pass out or something?
+    <<char_shake SceneController Spot 6 0.4 false>>
+    Spot: *HUFF* Leave us alone!
+    <<char_expression SceneController Blitz Blitz_Neutral>>
+    Blitz: HAH! I will once you leave the baseball team alone. You aren’t getting in with THAT kind of running.
+    Blitz: You better work on that unless you’re TRYING to embarrass yourself!
+    <<char_place SceneController Benji -1200 0>>
+    <<char_expression SceneController Benji Benji_Disappointed>>
+    <<char_show SceneController Benji>>
+    <<char_move SceneController Benji -550 0 1.2>>
+    <<char_shake SceneController Benji 6 0.5 false>>
+    Benji: *HUFF* *GASP* *COUGH*
+    Blitz: Yeah… Benji too. You two are hopeless…
+    <<char_hop SceneController Blitz 15 0.3 false>>
+    Blitz: Well that was fun! I’m out of here. See you losers!
+    <<char_move SceneController Blitz -1600 0 1.3 false>>
+    <<char_move SceneController Benji -150 0 1.5>>
+    <<char_hide SceneController Blitz>>
+<<endif>>
+
+<<char_hop SceneController Spot 15 0.3 false>>
+<<char_expression SceneController Spot Spot_Nervous>>
+Spot: Benji are you okay?!
+
+<<char_shake SceneController Benji 5 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
+Benji: *GASP* Yes– I’m okay… *HUFF*
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Take it easy dude. You didn’t have to chase after us!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Well I thought he was chasing after me too!
+
+<<char_expression SceneController Benji Benji_Disappointed>>
+Benji: Guess he gave up on me.
+
+Spot: Lets just get to the park okay?
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Okay… Can I catch my breath?
+
+Spot: Yeah, let’s sit for a minute.
+
+<<wait 1.5>>
+
+<<load_story_scene SceneController scene8>>
+<<stop>>
+===

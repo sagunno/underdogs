@@ -1,0 +1,239 @@
+﻿title: scene8
+---
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Sprocket>>
+<<char_hide SceneController Peanut>>
+<<char_hide SceneController Cooper>>
+
+<<char_place SceneController Spot -500 0>>
+<<char_place SceneController Benji 100 0>>
+<<char_place SceneController Sprocket 1200 0>>
+<<char_place SceneController Peanut 1200 0>>
+<<char_place SceneController Cooper 1200 0>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+<<char_expression SceneController Cooper Cooper_Neutral>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<wait 1>>
+
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Alright! I’m going to throw this acorn! Pretend it’s a baseball, okay?
+
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: Okay! This stick is the bat!
+
+<<char_hop SceneController Spot 15 0.3 false>>
+Spot: Alright! First pitch of the night… Here it comes!
+
+sagunn: yo chud insert acorn shi here bra
+// ermm waiting for acorn minigme
+
+<<char_expression SceneController Spot Spot_Nervous>>
+Spot: Are you okay?
+
+<<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
+Benji: Urgh… That last one hurt a little.
+
+<<char_show SceneController Peanut>>
+<<char_move SceneController Peanut 450 0 1.5>>
+
+Peanut: What are you guys playing?
+
+<<char_shake SceneController Spot 6 0.4 false>>
+Spot: Oh ummm…
+
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: We’re playing baseball!
+
+<<char_hop SceneController Peanut 20 0.3 false>>
+Peanut: You two are silly! Those aren’t baseballs!
+
+<<char_shake SceneController Spot 6 0.4 false>>
+Spot: Uhhh well… We don’t have any right now.
+
+Peanut: My brother has some! You should ask to borrow them.
+Peanut: He’s really nice. I’m sure he’d share with you!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Aww… Who’s y–
+
+<<char_show SceneController Sprocket>>
+<<char_move SceneController Sprocket 800 0 1.5>>
+
+<<char_expression SceneController Spot Spot_Nervous>>
+<<char_shake SceneController Spot 5 0.4 false>>
+Sprocket: Peanut? Where did you run off to??
+
+<<char_hop SceneController Peanut 25 0.3 false>>
+<<char_move SceneController Peanut 680 0 0.5>>
+Peanut: Sprocket!!
+
+<<char_hop SceneController Sprocket 15 0.3 false>>
+Sprocket: Hey Pea! Why’d you run off? You scared me!
+
+<<char_move SceneController Peanut 450 0 0.5 false>>
+<<char_shake SceneController Spot 5 0.4 false>>
+Peanut: These two looked like they were having some fun playing a game!
+
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+Sprocket: Oh, did you make a new fr–
+
+<<char_shake SceneController Sprocket 6 0.4 false>>
+Sprocket: R-Right, um…
+
+<<char_shake SceneController Spot 5 0.4 false>>
+Peanut: Oh! Do you know them big bro?
+
+<<char_shake SceneController Sprocket 5 0.4 false>>
+Sprocket: Y-Yeah… We’re f…f-friends…
+
+<<char_hop SceneController Benji 10 0.25 false>>
+Benji: *Snickers*
+
+<<char_shake SceneController Spot 6 0.4 false>>
+Spot: Benji!
+
+Sprocket: Alright Peanut… Let’s get you back on the swings okay?
+
+Peanut: But I wanted mom to push me!
+
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+Sprocket: I told you pea… She’s working another shift. She won’t be home until Friday.
+
+<<char_move SceneController Sprocket 1600 0 1.3 false>>
+<<char_move SceneController Peanut 1600 0 1.3>>
+
+<<char_hide SceneController Sprocket>>
+<<char_hide SceneController Peanut>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Woah… Hard to believe that was Sprocket.
+Benji: Yeah. Who would’ve known he’s got a little sister.
+
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: Wait! I think I see Cooper over there!
+
+<<char_move SceneController Spot -400 0 0.5 false>>
+<<char_move SceneController Benji 0 0 0.5>>
+
+<<char_hop SceneController Benji 25 0.3 false>>
+Benji: HEY!! COOPER!!
+
+<<char_show SceneController Cooper>>
+<<char_move SceneController Cooper 500 0 1.5>>
+
+Cooper: Ah! There you guys are.
+Cooper: Was that your friend just now?
+
+<<char_expression SceneController Spot Spot_Nervous>>
+Spot: I guess…?
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Cooper: Oh okay. Well, I have good news! You guys ready to pick up some bats?
+
+<<char_hop SceneController Benji 25 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
+Benji: YES!!!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Cooper: Alright! You know what helps me hit the ball real hard?
+Cooper: Harness your anger! Anything that’s got you frustrated in life, picture it as the ball.
+
+<<char_shake SceneController Benji 8 0.4 false>>
+<<char_expression SceneController Benji Benji_Angry>>
+Benji: I’M PICTURING BLITZ!!
+
+<<char_expression SceneController Cooper Cooper_Hesitant>>
+Cooper: Good! But uh… Hitting people isn’t going to increase your chances of being on the team.
+
+<<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+Cooper: Alright, Spot. Do you want to start?
+
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: I got this!
+
+Cooper: Just focus on the ball. When it’s right in front of you, time to swing!
+Cooper: Let’s give it a try!
+
+<<play_minigame SceneController BaseballBatting>>
+
+<<if $battingGood>>
+    <<char_expression SceneController Cooper Cooper_Happy>>
+    <<char_hop SceneController Cooper 20 0.3 false>>
+    Cooper: That was perfect Spot! Really nice work.
+    Cooper: Seriously, your form looked great!
+    <<char_expression SceneController Spot Spot_Happy>>
+    <<char_hop SceneController Spot 20 0.3 false>>
+    Spot: Thank you!
+<<else>>
+    Cooper: Good! I know that was hard but don’t sweat it.
+<<endif>>
+<<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_expression SceneController Spot Spot_Neutral>>
+Cooper: It can take awhile to get used to the swing motion, but you don’t need to have it perfect yet.
+
+Cooper: Did you see that Benji? Think you’re ready?
+
+<<char_expression SceneController Benji Benji_Serious>>
+Benji: I was born ready.
+
+sagunn: filler filler spot watches as benji tries to bat and fails or whatever we gotta find a way to comm that
+<<wait 1>>
+
+Cooper: Good job, Ben! Wasn’t that fun?
+
+<<char_shake SceneController Benji 6 0.4 false>>
+<<char_expression SceneController Benji Benji_Disappointed>>
+Benji: Not with you nitpicking me!!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Cooper: Yeah yeah…
+Cooper: So how are you guys feeling about tryouts tomorrow?
+
+-> We got this!
+    Spot: We got this!
+    <<char_expression SceneController Benji Benji_Happy>>
+    <<char_hop SceneController Benji 20 0.3 false>>
+    Benji: What he said!
+-> Don’t remind me…
+    <<char_expression SceneController Spot Spot_Nervous>>
+    Spot: Don’t remind me…
+    <<char_expression SceneController Benji Benji_Neutral>>
+    Benji: Dude you’re so dramatic… No reason to be stressed!
+    Benji: We got this in the bag!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+Cooper: And it wouldn’t be the end of the world if it didn’t go the way you wanted, right?
+
+<<char_shake SceneController Benji 8 0.4 false>>
+Benji: Cooper stop you’re going to jinx us!!
+
+<<char_hop SceneController Cooper 15 0.3 false>>
+Cooper: I’m just joking! I know you guys will do great.
+Cooper: I should get you two home though, you two need your rest!
+Cooper: You’re staying over tonight, right Spot?
+
+Spot: Yep!! Thank you for having me over.
+
+<<char_expression SceneController Cooper Cooper_Happy>>
+<<char_hop SceneController Cooper 15 0.3 false>>
+Cooper: No problem at all, our family loves you!
+
+<<char_expression SceneController Cooper Cooper_Neutral>>
+Cooper: Let’s get going!
+
+<<wait 1.5>>
+
+<<load_story_scene SceneController scene9>>
+<<stop>>
+===

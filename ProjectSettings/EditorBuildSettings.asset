@@ -21,7 +21,22 @@ EditorBuildSettings:
     path: Assets/Scenes/scene5.unity
     guid: ab285487e73e0574bbd5b04c2554138d
   - enabled: 1
+    path: Assets/Scenes/scene6.unity
+    guid: 306cf24139c69674696ffb6efc49914a
+  - enabled: 1
+    path: Assets/Scenes/scene7.unity
+    guid: 7ea9aa8acbf78e9439443d14a72ec90f
+  - enabled: 1
+    path: Assets/Scenes/scene8.unity
+    guid: 73b90df2c027af9438c371af71a59fdc
+  - enabled: 1
     path: Assets/Scenes/CatchGame.unity
     guid: a1d1383dfa7c4d04794eb4c26e94604d
+  - enabled: 1
+    path: Assets/Scenes/RunningGame.unity
+    guid: 99cc6d28859c896449f6ff64e270192e
+  - enabled: 1
+    path: Assets/Scenes/BaseballBatting.unity
+    guid: 884481441d8ecad41ba4496b9df8cb48
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

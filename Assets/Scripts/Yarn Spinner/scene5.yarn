@@ -184,5 +184,6 @@ Spot: We will!!
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Spot>>
 
+<<load_story_scene SceneController scene6>>
 <<stop>>
 ===

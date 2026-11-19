@@ -1,0 +1,140 @@
+﻿title: scene6
+---
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Sprocket>>
+<<char_hide SceneController Blitz>>
+
+<<char_scale SceneController Spot 1.3>>
+<<char_scale SceneController Benji 1.3>>
+<<char_scale SceneController Sprocket 1.3>>
+<<char_scale SceneController Blitz 1.3>>
+
+<<char_place SceneController Spot -400 -60>>
+<<char_place SceneController Benji 160 -60>>
+<<char_place SceneController Sprocket 1600 -60>>
+<<char_place SceneController Blitz 1600 -60>>
+
+<<char_expression SceneController Spot Spot_Sad>>
+<<char_expression SceneController Benji Benji_Disappointed>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<wait 1>>
+
+<<char_shake SceneController Benji 6 0.4 false>>
+Benji: Urghhhh…
+
+<<char_shake SceneController Spot 6 0.4 false>>
+Spot: Meatloaf again… It looks like slop…
+
+Announcement: Good afternoon Houndsville Middle School! Hope everyone’s having a great HUMP DAY!!
+Announcement: Just a reminder! Tryouts for our one and only boy’s baseball team is this Saturday at noon!
+
+<<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
+Benji: Do you think they’ll say our names over the announcements if we make the team?
+
+<<char_hop SceneController Spot 20 0.3 false>>
+<<char_expression SceneController Spot Spot_Happy>>
+Spot: That would be so cool…
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Everyone would know our names!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Announcement: If you have any further questions. Reach out to Coach Gus in his office!
+
+<<char_shake SceneController Spot 5 0.5 false>>
+<<char_shake SceneController Benji 5 0.5 false>>
+Announcement: COACH GUS HERE!! EVERYONE SHOULD JOIN TRYOUTS THIS SATURDAY!! EVERYONE AT HOUNDSVILLE IS A WINNER!!
+
+<<char_show SceneController Sprocket>>
+<<char_show SceneController Blitz>>
+
+<<char_move SceneController Benji 90 -60 1 false>>
+<<char_move SceneController Sprocket 480 -60 1 false>>
+<<char_move SceneController Blitz 780 -60 1>>
+
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+<<char_expression SceneController Blitz Blitz_Neutral>>
+Sprocket: You nerds still going to try out?
+
+<<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Serious>>
+Benji: You bet!
+
+<<char_expression SceneController Sprocket Sprocket_Smug>>
+Sprocket: That’s cute. Hope you stick to your words and you guys don’t chicken out.
+
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+Blitz: What will you do if only one of you makes the team?
+
+-> I would leave if Benji didn’t make it!
+    Spot: I would leave if Benji didn’t make it!
+    <<char_hop SceneController Benji 15 0.25 false>>
+    Benji: No, don't do that! I’d cheer for you from the stands!
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
+    Sprocket: Haha. I think you guys would be better cheering for us!
+    <<char_expression SceneController Sprocket Sprocket_Neutral>>
+    Blitz: As if either one of you could get a spot.
+-> I would cheer Benji on!
+    Spot: I would cheer Benji on!
+    <<char_hop SceneController Benji 20 0.3 false>>
+    <<char_expression SceneController Benji Benji_Happy>>
+    Benji: And I’d do the same for Spot!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    Sprocket: Haha. I’ll admit, you guys have good spirits. But that’s not enough to secure you a spot.
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Sprocket: If one of you makes it, are you going to beg Coach Gus to be on the team?
+
+<<char_hop SceneController Blitz 20 0.3 false>>
+Blitz: Haha! I bet they would!
+
+-> Is that how you got on the team?
+    <<char_expression SceneController Spot Spot_Serious>>
+    Spot: Is that how you got on the team?
+    <<char_shake SceneController Blitz 8 0.4 false>>
+    Blitz: You think you’re so funny…
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
+    Sprocket: Blitz– Let them be. They’ll learn their lesson once we crush them on Saturday.
+    <<char_shake SceneController Blitz 6 0.4 false>>
+    Blitz: Grr.. Whatever.
+-> Whatever..
+    <<char_expression SceneController Spot Spot_Sad>>
+    Spot: Whatever..
+    <<char_expression SceneController Sprocket Sprocket_Smug>>
+    Sprocket: That’s what I thought.
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Sprocket Sprocket_Smug>>
+<<char_expression SceneController Blitz Blitz_Smug>>
+<<char_hop SceneController Sprocket 20 0.3 false>>
+Sprocket: See you twerps later! HAHA!!
+
+<<char_move SceneController Sprocket 1600 -60 1 false>>
+<<char_move SceneController Blitz 1600 -60 1.3>>
+
+<<char_hide SceneController Sprocket>>
+<<char_hide SceneController Blitz>>
+
+<<char_expression SceneController Spot Spot_Serious>>
+Spot: The audacity of those two…
+
+<<char_expression SceneController Benji Benji_Disappointed>>
+<<char_shake SceneController Benji 6 0.4 false>>
+Benji: Now my meatloaf is cold…
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Mine was always cold.
+
+Benji: sigh...
+
+<<wait 1.5>>
+
+<<load_story_scene SceneController scene7>>
+<<stop>>
+===

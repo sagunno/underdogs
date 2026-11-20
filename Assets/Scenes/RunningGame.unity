@@ -965,7 +965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunningGameChaser
   moveSpeed: 3
-  speedWhenPlayerIsMax: 3.7
+  speedWhenPlayerIsMax: 4
   acceleration: 5
   startDelay: 0
   caughtDistance: 0.5
@@ -1082,7 +1082,7 @@ MonoBehaviour:
   startingSpeed: 2.7
   maxSpeed: 4
   acceleration: 1
-  correctPressesToMax: 4
+  correctPressesToMax: 3
   speedKeptOnMistake: 0.5
   playerRenderer: {fileID: 1352745529}
   idleSprite: {fileID: 0}

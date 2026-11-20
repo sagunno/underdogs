@@ -36,7 +36,7 @@ public class MinigameInstructions : MonoBehaviour
             instructionPanel.SetActive(false);
     }
 
-    // Other scripts can check this before accepting gameplay input.
+    // Other scripts can check this before accepting gameplay input
     public static bool IsPaused => Time.timeScale == 0f;
 
     private void OnDestroy()

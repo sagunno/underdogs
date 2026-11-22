@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1708e8d346c3043f4a2327c26ad3d6bf
+guid: 5777896dbdd5f43cf882a655f3da24dd
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -23,6 +23,12 @@ TextureImporter:
   - first:
       213: 1134692188991093141
     second: Spot_Neutral_6
+  - first:
+      213: 7490734789285295735
+    second: Spot_Neutral_7
+  - first:
+      213: 1083140838044719762
+    second: Spot_Neutral_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,10 +140,10 @@ TextureImporter:
       name: Spot_Neutral_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 9
-        width: 994
-        height: 1598
+        x: 109
+        y: 74
+        width: 885
+        height: 1533
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -284,6 +290,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Spot_Neutral_7
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 41
+        width: 38
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776b20e6a9f64f760800000000000000
+      internalID: 7490734789285295735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spot_Neutral_8
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 28
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29adf5d7ad6180f00800000000000000
+      internalID: 1083140838044719762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -305,6 +355,8 @@ TextureImporter:
       Spot_Neutral_4: 463814462301086477
       Spot_Neutral_5: 9107753815449828161
       Spot_Neutral_6: 1134692188991093141
+      Spot_Neutral_7: 7490734789285295735
+      Spot_Neutral_8: 1083140838044719762
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

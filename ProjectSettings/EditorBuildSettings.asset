@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BackPackGame.unity
     guid: 53601dea05da2454c872ce8580b4f7c9
+  - enabled: 1
+    path: Assets/Scenes/scene9.unity
+    guid: a3514bb63df55ab44a48bb18e97943cc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

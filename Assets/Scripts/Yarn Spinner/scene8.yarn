@@ -164,7 +164,7 @@ Spot: I got this!
 Cooper: Just focus on the ball. When it’s right in front of you, time to swing!
 Cooper: Let’s give it a try!
 
-<<play_minigame BaseballBatting>>
+<<play_minigame SceneController BaseballBatting>>
 
 <<if $battingGood>>
     <<char_expression SceneController Cooper Cooper_Happy>>

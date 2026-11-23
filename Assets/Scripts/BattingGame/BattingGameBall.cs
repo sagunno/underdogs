@@ -3,17 +3,22 @@ using UnityEngine;
 public class BattingGameBall : MonoBehaviour
 {
     [Header("Pitch Curve")]
-    public float curveHeight = 0.5f;
+    public float curveHeight;
+    [Min(0f)] public float missedPitchTravelTime;
 
     [Header("Ring Settings")]
     public Material ringMaterial;
-    public float targetRadius = 0.3f;
-    public float startingRadius = 1.2f;
+    [Min(0f)] public float targetRadius;
+    [Min(0f)] public float startingRadius;
+    [Min(0f)] public float targetRingWidth;
+    [Min(0f)] public float closingRingWidth;
+    [Min(3)] public int ringSegments;
+    public float ringDepthOffset;
+    public int ringSortingOrder;
 
     [Header("Hit Movement")]
-    public float minimumHitSpeed = 7f;
-    public float maximumHitSpeed = 15f;
-    public float gravity = 12f;
+    [Min(0f)] public float gravity;
+    [Min(0f)] public float groundRollSpeed;
 
     public float TravelTime => Time.time - launchTime;
     public float Duration { get; private set; }
@@ -21,8 +26,8 @@ public class BattingGameBall : MonoBehaviour
     private enum BallState
     {
         Incoming,
-        Hit,
-        Miss
+        Missed,
+        Hit
     }
 
     private BallState state;
@@ -30,148 +35,199 @@ public class BattingGameBall : MonoBehaviour
 
     private Vector3 startPosition;
     private Vector3 targetPosition;
-    private Vector3 velocity;
+    private Vector3 exitVelocity;
+    private Vector3 hitVelocity;
 
     private float launchTime;
+    private float groundY;
+    private bool rolling;
+
     private LineRenderer targetRing;
     private LineRenderer closingRing;
     private Material generatedMaterial;
 
-    // Prepare the flight and create rings attached to the ball.
-    public void Initialize(BattingGameManager manager, Vector3 destination, float duration)
+    // Pitch setup and movement
+
+    public void Initialize(
+        BattingGameManager manager, Vector3 destination, float duration)
     {
         gameManager = manager;
         startPosition = transform.position;
         targetPosition = destination;
-
-        Duration = Mathf.Max(duration, 0.1f);
+        Duration = Mathf.Max(duration, Time.deltaTime, Mathf.Epsilon);
         launchTime = Time.time;
         state = BallState.Incoming;
 
-        if (ringMaterial == null)
-        {
-            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+        // Match the speed and direction at the end of the incoming arc.
+        exitVelocity =
+            (targetPosition - startPosition - Vector3.up * (4f * curveHeight))
+            / Duration;
 
-            if (shader == null)
-                shader = Shader.Find("Sprites/Default");
-
-            if (shader == null)
-            {
-                Debug.LogError("Assign Ring Material on the ball prefab.", this);
-                return;
-            }
-
-            generatedMaterial = new Material(shader);
-            ringMaterial = generatedMaterial;
-        }
-
-        targetRing = CreateRing("Target Ring", 0.025f);
-        closingRing = CreateRing("Closing Ring", 0.045f);
-
-        UpdateRings(0f);
+        SetUpRings();
     }
 
-    // Move the ball along a shallow arc.
-    void Update()
+    private void Update()
     {
         if (gameManager == null)
             return;
 
         if (state == BallState.Hit)
         {
-            velocity += Vector3.down * gravity * Time.deltaTime;
-            transform.position += velocity * Time.deltaTime;
+            MoveHitBall(Time.deltaTime);
             return;
         }
 
-        if (state == BallState.Miss)
+        transform.position = GetPitchPosition();
+
+        if (state == BallState.Missed)
         {
-            transform.position += new Vector3(4f, -3f, 0f) * Time.deltaTime;
+            if (TravelTime >= Duration + missedPitchTravelTime)
+                Destroy(gameObject);
+
             return;
         }
 
-        float progress = Mathf.Clamp01(TravelTime / Duration);
+        if (closingRing != null)
+        {
+            float progress = Mathf.Clamp01(TravelTime / Duration);
+            DrawRing(closingRing, Mathf.Lerp(startingRadius, targetRadius, progress));
+        }
 
+        gameManager.CheckPitchPassed(this);
+    }
+
+    // The manager uses the same position calculation when checking a swing.
+
+    public Vector3 GetPitchPosition()
+    {
+        float elapsed = TravelTime;
+
+        if (elapsed >= Duration)
+            return targetPosition + exitVelocity * (elapsed - Duration);
+
+        float progress = Mathf.Clamp01(elapsed / Duration);
         Vector3 position = Vector3.Lerp(startPosition, targetPosition, progress);
         position.y += 4f * curveHeight * progress * (1f - progress);
 
-        transform.position = position;
-
-        UpdateRings(progress);
-
-        if (TravelTime > Duration + Mathf.Max(gameManager.goodWindow, 0f))
-            gameManager.Miss();
+        return position;
     }
 
-    // Send the ball back in the opposite direction.
-    public void Hit(float charge)
+    // Contact, missed pitches, and ground rolling
+
+    public void Hit(float horizontalSpeed, float liftSpeed, float fieldGroundY)
     {
+        if (state != BallState.Incoming)
+            return;
+
+        transform.position = GetPitchPosition();
         state = BallState.Hit;
+        groundY = fieldGroundY;
+        rolling = false;
 
-        float power = Mathf.Lerp(minimumHitSpeed, maximumHitSpeed, Mathf.Clamp01(charge));
         float direction = targetPosition.x >= startPosition.x ? -1f : 1f;
-
-        velocity = new Vector3(direction * power, power * 0.7f, 0f);
+        hitVelocity = new Vector3(direction * horizontalSpeed, liftSpeed, 0f);
 
         HideRings();
     }
 
     public void Miss()
     {
-        state = BallState.Miss;
+        if (state != BallState.Incoming)
+            return;
+
+        state = BallState.Missed;
         HideRings();
     }
 
-    // Both rings follow the ball. The larger one shrinks.
-    private void UpdateRings(float progress)
+    private void MoveHitBall(float deltaTime)
     {
-        if (targetRing == null || closingRing == null)
-            return;
+        Vector3 position = transform.position + hitVelocity * deltaTime;
+
+        if (!rolling)
+        {
+            position.y -= gravity * deltaTime * deltaTime / 2f;
+            hitVelocity.y -= gravity * deltaTime;
+
+            if (position.y <= groundY && hitVelocity.y <= 0f)
+            {
+                position.y = groundY;
+                hitVelocity.x = Mathf.Sign(hitVelocity.x) * groundRollSpeed;
+                hitVelocity.y = 0f;
+                rolling = true;
+            }
+        }
+
+        transform.position = position;
+    }
+
+    // Rings are drawn in local space so they follow the ball.
+
+    private void SetUpRings()
+    {
+        Material material = ringMaterial;
+
+        if (material == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null)
+                shader = Shader.Find("Sprites/Default");
+
+            if (shader == null)
+            {
+                Debug.LogWarning("Assign Ring Material on the ball prefab.", this);
+                return;
+            }
+
+            generatedMaterial = new Material(shader);
+            material = generatedMaterial;
+        }
+
+        targetRing = CreateRing("Target Ring", material, targetRingWidth);
+        closingRing = CreateRing("Closing Ring", material, closingRingWidth);
 
         DrawRing(targetRing, targetRadius);
-        DrawRing(closingRing, Mathf.Lerp(startingRadius, targetRadius, progress));
+        DrawRing(closingRing, startingRadius);
+    }
+
+    private LineRenderer CreateRing(string objectName, Material material, float width)
+    {
+        GameObject ringObject = new GameObject(objectName);
+        ringObject.transform.SetParent(transform, false);
+        ringObject.transform.localPosition = Vector3.forward * ringDepthOffset;
+
+        LineRenderer ring = ringObject.AddComponent<LineRenderer>();
+        ring.sharedMaterial = material;
+        ring.useWorldSpace = false;
+        ring.loop = true;
+        ring.positionCount = Mathf.Max(3, ringSegments);
+        ring.widthMultiplier = width;
+        ring.sortingOrder = ringSortingOrder;
+
+        return ring;
+    }
+
+    private static void DrawRing(LineRenderer ring, float radius)
+    {
+        for (int i = 0; i < ring.positionCount; i++)
+        {
+            float angle = 2f * Mathf.PI * i / ring.positionCount;
+            ring.SetPosition(i, new Vector3(
+                Mathf.Cos(angle) * radius,
+                Mathf.Sin(angle) * radius,
+                0f));
+        }
     }
 
     private void HideRings()
     {
         if (targetRing != null)
-            targetRing.gameObject.SetActive(false);
+            targetRing.enabled = false;
 
         if (closingRing != null)
-            closingRing.gameObject.SetActive(false);
+            closingRing.enabled = false;
     }
 
-    private LineRenderer CreateRing(string objectName, float width)
-    {
-        GameObject ringObject = new GameObject(objectName);
-        ringObject.transform.SetParent(transform, false);
-
-        LineRenderer ring = ringObject.AddComponent<LineRenderer>();
-
-        ring.sharedMaterial = ringMaterial;
-        ring.useWorldSpace = true;
-        ring.loop = true;
-        ring.positionCount = 64;
-        ring.widthMultiplier = width;
-        ring.sortingOrder = 10;
-
-        return ring;
-    }
-
-    private void DrawRing(LineRenderer ring, float radius)
-    {
-        Vector3 center = transform.position + Vector3.back * 0.1f;
-
-        for (int i = 0; i < ring.positionCount; i++)
-        {
-            float angle = i * Mathf.PI * 2f / ring.positionCount;
-            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
-
-            ring.SetPosition(i, center + offset);
-        }
-    }
-
-    void OnDestroy()
+    private void OnDestroy()
     {
         if (generatedMaterial != null)
             Destroy(generatedMaterial);

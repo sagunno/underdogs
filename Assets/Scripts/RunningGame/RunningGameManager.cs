@@ -20,10 +20,14 @@ public class RunningGameManager : MonoBehaviour
     public Texture2D dImage;
     public Vector2 keyImageSize = new Vector2(50f, 50f);
 
+    [Header("Start Protection")]
+    [Min(0f)] public float protectionDuration = 3f;
+
     public bool IsPlaying { get; private set; }
 
     private float promptTimer;
     private float delayTimer;
+    private float protectionEndsAt;
     private bool expectA;
     private bool promptVisible;
 
@@ -46,19 +50,17 @@ public class RunningGameManager : MonoBehaviour
 
         player.StartRunning();
         SchedulePrompt();
+        protectionEndsAt = Time.time + protectionDuration;
         IsPlaying = true;
     }
 
     private void Update()
     {
-        if (!IsPlaying)
+        if (!IsPlaying || Time.timeScale <= 0f)
             return;
 
         UpdatePrompt();
-
         player.MovePlayer(finishLine.position.x);
-
-        // Give the chaser access to Spot's current speed
         chaser.MoveChaser(player);
 
         if (chaser.HasCaughtPlayer(player.transform))
@@ -71,7 +73,7 @@ public class RunningGameManager : MonoBehaviour
             FinishGame(true);
     }
 
-    // Handle key presses and prompt timing
+    // Handle key presses and prompt timing.
     private void UpdatePrompt()
     {
         Keyboard keyboard = Keyboard.current;
@@ -81,9 +83,8 @@ public class RunningGameManager : MonoBehaviour
 
         if (!promptVisible)
         {
-            // Early presses reduce momentum
             if (pressedA || pressedD)
-                player.LoseMomentum();
+                ApplyMomentumPenalty();
 
             delayTimer -= Time.deltaTime;
 
@@ -99,10 +100,9 @@ public class RunningGameManager : MonoBehaviour
 
         promptTimer -= Time.deltaTime;
 
-        // Missing a prompt reduces momentum
         if (promptTimer <= 0f)
         {
-            player.LoseMomentum();
+            ApplyMomentumPenalty();
             SchedulePrompt();
             return;
         }
@@ -115,12 +115,19 @@ public class RunningGameManager : MonoBehaviour
         if (correctKey)
             player.CorrectPress();
         else
-            player.LoseMomentum();
+            ApplyMomentumPenalty();
 
         SchedulePrompt();
     }
 
-    // Wait a random time
+    // Apply speed loss only after the protection period.
+    private void ApplyMomentumPenalty()
+    {
+        if (Time.time >= protectionEndsAt)
+            player.LoseMomentum();
+    }
+
+    // Wait a random time before showing the next prompt.
     private void SchedulePrompt()
     {
         promptVisible = false;
@@ -131,7 +138,7 @@ public class RunningGameManager : MonoBehaviour
         delayTimer = Random.Range(shortestDelay, longestDelay);
     }
 
-    // Save the result and resume the story
+    // Save the result and resume the story.
     public void FinishGame(bool won)
     {
         if (!IsPlaying)
@@ -169,7 +176,11 @@ public class RunningGameManager : MonoBehaviour
         float x = screenPoint.x + (expectA ? -promptOffset : promptOffset);
         float y = Screen.height - screenPoint.y;
 
-        Rect imageRect = new Rect(x - keyImageSize.x / 2f, y - keyImageSize.y / 2f, keyImageSize.x, keyImageSize.y);
+        Rect imageRect = new Rect(
+            x - keyImageSize.x / 2f,
+            y - keyImageSize.y / 2f,
+            keyImageSize.x,
+            keyImageSize.y);
 
         GUI.DrawTexture(imageRect, image, ScaleMode.ScaleToFit, true);
     }

@@ -105,9 +105,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddb90bd905d8114b8a8961b94a66600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattingGameBall
+  curveHeight: 0.5
+  missedPitchTravelTime: 3
   ringMaterial: {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
-  targetRadius: 0.45
-  startingRadius: 2.5
-  minimumHitSpeed: 7
-  maximumHitSpeed: 15
+  targetRadius: 0.3
+  startingRadius: 2
+  targetRingWidth: 0.025
+  closingRingWidth: 0.045
+  ringSegments: 64
+  ringDepthOffset: -0.1
+  ringSortingOrder: 10
   gravity: 12
+  groundRollSpeed: 2.5

@@ -1357,10 +1357,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatchGamePlayer
   gameManager: {fileID: 1109990995}
-  maxSpeed: 9
+  maxSpeed: 8
   acceleration: 18
-  braking: 16
-  friction: 8
+  braking: 18
+  friction: 10
   moveLimit: 8
   catchPoint: {fileID: 1278108221}
   catchRadius: 1

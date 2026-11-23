@@ -6,73 +6,138 @@ public class BattingGamePlayer : MonoBehaviour
     public BattingGameManager gameManager;
 
     [Header("Charging")]
-    public float fullChargeTime = 1.2f;
+    [Min(0f)] public float fullChargeTime;
+    [Min(0f)] public float fullPowerHoldTime;
+    [Min(0f)] public float overchargeDrainTime;
+    [Range(0f, 1f)] public float minimumOverchargePower;
 
     [Header("Charge Bar")]
-    public Vector2 barSize = new Vector2(100f, 12f);
-    public float barHeight = 1.5f;
+    public Vector2 barSize;
+    public float barHeight;
+    [Min(0f)] public float shakePixels;
+    [Min(0f)] public float shakeFrequency;
+    [Min(0f)] public float dividerWidth;
 
     private Camera gameCamera;
-    private float chargeTimer;
+    private float chargeStartedAt;
+    private bool charging;
 
-    public float Charge => Mathf.Clamp01(chargeTimer / Mathf.Max(fullChargeTime, 0.1f));
+    private float HeldTime => charging ? Time.time - chargeStartedAt : 0f;
+    private float OverchargeStart => fullChargeTime + fullPowerHoldTime;
+    private bool IsOvercharging => charging && HeldTime > OverchargeStart;
 
-    void Start()
+    // Charge fills, holds at full power, then drains during overcharge.
+
+    public float Charge
+    {
+        get
+        {
+            if (!charging)
+                return 0f;
+
+            float heldTime = HeldTime;
+
+            if (heldTime <= OverchargeStart)
+                return fullChargeTime > 0f ? Mathf.Clamp01(heldTime / fullChargeTime) : 1f;
+
+            float decay = overchargeDrainTime > 0f
+                ? (heldTime - OverchargeStart) / overchargeDrainTime
+                : 1f;
+
+            return Mathf.Lerp(1f, minimumOverchargePower, decay);
+        }
+    }
+
+    private void Start()
     {
         gameCamera = Camera.main;
     }
 
-    // Holding charges at any time. Releasing attempts a swing.
-    void Update()
+    // Hold left mouse to charge. Release to swing once.
+
+    private void Update()
     {
         Mouse mouse = Mouse.current;
 
-        if (mouse == null)
+        if (mouse == null || gameManager == null || !gameManager.CanCharge ||
+            Time.timeScale <= 0f)
         {
-            chargeTimer = 0f;
+            charging = false;
             return;
         }
 
-        if (mouse.leftButton.isPressed)
-            chargeTimer = Mathf.Min(chargeTimer + Time.deltaTime, Mathf.Max(fullChargeTime, 0.1f));
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
+            chargeStartedAt = Time.time;
+            charging = true;
+        }
+
+        if (!charging)
+            return;
 
         if (mouse.leftButton.wasReleasedThisFrame)
         {
-            float charge = Charge;
-            chargeTimer = 0f;
-
-            if (gameManager != null)
-                gameManager.Swing(charge);
+            float releasedCharge = Charge;
+            charging = false;
+            gameManager.Swing(releasedCharge);
+        }
+        else if (!mouse.leftButton.isPressed)
+        {
+            charging = false;
         }
     }
 
-    // Display a simple bar above the player while charging.
-    void OnGUI()
+    // Draw the bar above Spot with a divider at each grade threshold.
+
+    private void OnGUI()
     {
-        if (chargeTimer <= 0f || gameCamera == null)
+        if (!charging || gameCamera == null || gameManager == null ||
+            !gameManager.CanCharge || Time.timeScale <= 0f)
+        {
+            return;
+        }
+
+        Vector3 position = transform.position + Vector3.up * barHeight;
+        Vector3 screen = gameCamera.WorldToScreenPoint(position);
+
+        if (screen.z <= 0f)
             return;
 
-        Vector3 screenPosition = gameCamera.WorldToScreenPoint(transform.position + Vector3.up * barHeight);
+        float x = screen.x - barSize.x / 2f;
+        float y = Screen.height - screen.y - barSize.y / 2f;
+        bool overcharging = IsOvercharging;
 
-        if (screenPosition.z <= 0f)
-            return;
-
-        float x = screenPosition.x - barSize.x / 2f;
-        float y = Screen.height - screenPosition.y - barSize.y / 2f;
+        if (overcharging)
+            x += Mathf.Sin(Time.time * shakeFrequency * 2f * Mathf.PI) * shakePixels;
 
         Color previousColor = GUI.color;
+        Texture2D pixel = Texture2D.whiteTexture;
 
         GUI.color = Color.black;
-        GUI.DrawTexture(new Rect(x, y, barSize.x, barSize.y), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(x, y, barSize.x, barSize.y), pixel);
 
-        GUI.color = Color.white;
-        GUI.DrawTexture(new Rect(x, y, barSize.x * Charge, barSize.y), Texture2D.whiteTexture);
+        GUI.color = overcharging ? Color.red : Color.white;
+        GUI.DrawTexture(new Rect(x, y, barSize.x * Charge, barSize.y), pixel);
+
+        GUI.color = Color.gray;
+        DrawDivider(x, y, gameManager.GoodCharge);
+        DrawDivider(x, y, gameManager.GreatCharge);
+        DrawDivider(x, y, gameManager.ExcellentCharge);
+        DrawDivider(x, y, gameManager.PerfectCharge);
 
         GUI.color = previousColor;
     }
 
-    void OnDisable()
+    private void DrawDivider(float x, float y, float threshold)
     {
-        chargeTimer = 0f;
+        float dividerX = x + barSize.x * threshold;
+        GUI.DrawTexture(
+            new Rect(dividerX, y, dividerWidth, barSize.y),
+            Texture2D.whiteTexture);
+    }
+
+    private void OnDisable()
+    {
+        charging = false;
     }
 }

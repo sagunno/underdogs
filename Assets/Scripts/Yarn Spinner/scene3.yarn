@@ -7,7 +7,7 @@
 
 <<char_show SceneController Spot>>
 <<char_place SceneController Spot 0 0>>
-
+<<char_scale SceneController Spot 1.2>>
 <<char_expression SceneController Spot Spot_Sad>>
 <<wait 1.5>>
 <<blackout_out SceneController 1>>
@@ -23,6 +23,7 @@ Spot: Ughhhh… I don’t want to think about it. I just want to sleep…
 <<front_hide SceneController>>
 <<bg_change SceneController Hallway>>
 <<extra_show SceneController DreamBorder>>
+<<char_scale SceneController Spot 1>>
 
 <<char_show SceneController Benji>>
 <<char_show SceneController Sprocket>>
@@ -91,10 +92,10 @@ Spot: W-WHAT???
 <<char_expression SceneController Blitz Blitz_Smug>>
 Blitz: HAHA!! Look at him!!
 
-<<char_move SceneController Spot -900 0 1 false>>
+<<char_move SceneController Spot -800 0 1 false>>
 Spot: Benji!!
-
 <<char_shake SceneController Spot 8 0.4 false>>
+<<char_move SceneController Spot -500 0 1 false>>
 <<char_expression SceneController Spot Spot_Pantsed_Sad>>
 Spot: Why are you guys so mean?! What did we do to you?!
 
@@ -109,6 +110,7 @@ Spot: Why are you guys so mean?! What did we do to you?!
 <<char_place SceneController Spot 0 0>>
 
 <<wait 1>>
+<<char_scale SceneController Spot 1.2>>
 <<blackout_out SceneController 1>>
 
 <<char_shake SceneController Spot 8 0.4 false>>

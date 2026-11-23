@@ -1458,6 +1458,7 @@ MonoBehaviour:
       sprite: {fileID: 21300000, guid: bd6cbd4665f854cb39da1fa0817c89d4, type: 3}
   background: {fileID: 0}
   backgrounds: []
+  extras: []
   frontImage: {fileID: 0}
   blackout: {fileID: 972162980}
 --- !u!4 &1246814332
@@ -1492,6 +1493,7 @@ MonoBehaviour:
   - {fileID: 310932180}
   - {fileID: 1709911031}
   - {fileID: 1492515484}
+  - {fileID: 574518416}
 --- !u!1 &1492515484
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,11 +3,11 @@
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 
-<<char_scale SceneController Spot 1.1>>
-<<char_scale SceneController Benji 1.1>>
+<<char_scale SceneController Spot 1.2>>
+<<char_scale SceneController Benji 1.2>>
 
-<<char_place SceneController Benji -130 -20>>
-<<char_place SceneController Spot 380 -136>>
+<<char_place SceneController Benji -230 -20>>
+<<char_place SceneController Spot 380 -126>>
 
 <<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Spot Spot_Neutral>>

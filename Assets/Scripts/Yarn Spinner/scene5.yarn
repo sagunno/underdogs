@@ -45,9 +45,9 @@ Benji: COOPER!!!
 <<char_expression SceneController Cooper Cooper_Hesitant>>
 Cooper: Woah! Help me with the equipment, would you?
 <<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_move SceneController Benji 0 0 0.5>>
 Benji grabs a bat, and immediately starts swinging it through the air.
 
-<<char_move SceneController Benji 0 0 0.5>>
 <<char_expression SceneController Spot Spot_Nervous>>
 Spot: Be careful with that Benji…
 <<char_expression SceneController Spot Spot_Neutral>>

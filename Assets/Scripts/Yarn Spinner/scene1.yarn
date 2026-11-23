@@ -122,7 +122,7 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Later losers!
 
-<<play_minigame BackpackMinigame>>
+<<play_minigame SceneController BackPackGame>>
 
 <<char_expression SceneController Benji Benji_Angry>>
 <<char_move SceneController Sprocket 1300 0 1 false>>

@@ -1271,6 +1271,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bec29c0a230741bdac901dba8da47ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1404506559 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3416868783655305253, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 1404506554}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1426222115
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,6 +1693,7 @@ GameObject:
   - component: {fileID: 2100474238}
   - component: {fileID: 2100474240}
   - component: {fileID: 2100474241}
+  - component: {fileID: 2100474242}
   m_Layer: 0
   m_Name: SceneController
   m_TagString: Untagged
@@ -1750,6 +1756,7 @@ MonoBehaviour:
       sprite: {fileID: 21300000, guid: aaf10ce5f7720402b8e7ef73e8b47938, type: 3}
   background: {fileID: 0}
   backgrounds: []
+  extras: []
   frontImage: {fileID: 0}
   blackout: {fileID: 0}
 --- !u!4 &2100474239
@@ -1793,6 +1800,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneSSetup
   dialogueRunner: {fileID: 1404506558}
   startNode: scene1
+--- !u!114 &2100474242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100474237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 112556c83d1ec054ca464b0cf7e55435, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryMinigame
+  dialogueRunner: {fileID: 1404506558}
+  hideDuringGame:
+  - {fileID: 408611181}
+  - {fileID: 1404506559}
+  - {fileID: 519420028}
+  - {fileID: 1543030421}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -61,6 +61,9 @@ public class CatchGameManager : MonoBehaviour
         BallsThrown = 0;
         BallsFinished = 0;
 
+        // Yarn reads this: <<if $catchPracticeGood>>
+        StoryState.Storage.SetValue("$catchPracticeGood", false);
+
         UpdateCounter();
         IsPlaying = true;
     }
@@ -128,6 +131,7 @@ public class CatchGameManager : MonoBehaviour
         yield return new WaitForSeconds(finishDelay);
 
         bool goodResult = Score > goodThreshold;
+        StoryState.Storage.SetValue("$catchPracticeGood", goodResult);
         StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
 
         if (storyMinigame != null)

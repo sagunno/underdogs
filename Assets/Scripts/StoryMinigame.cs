@@ -39,8 +39,6 @@ public class StoryMinigame : MonoBehaviour
         running = true;
         finished = false;
         goodResult = false;
-        dialogueRunner.VariableStorage.SetValue("$catchPracticeGood", false);
-
         Scene storyScene = SceneManager.GetActiveScene();
 
         bool[] previousVisibility = new bool[hideDuringGame.Length];
@@ -76,8 +74,6 @@ public class StoryMinigame : MonoBehaviour
         }
 
         // Get outcome before Yarn next command (outcome might get lost or resumed)
-        dialogueRunner.VariableStorage.SetValue("$catchPracticeGood", goodResult);
-
         SetChangingScenes(true);
         SceneManager.SetActiveScene(storyScene);
         yield return SceneManager.UnloadSceneAsync(minigameScene);

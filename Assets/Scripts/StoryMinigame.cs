@@ -12,8 +12,11 @@ public class StoryMinigame : MonoBehaviour
     private bool running;
     private bool finished;
     private bool goodResult;
+    private bool changingScenes;
 
-    // Open the minigame and pause the dialogue
+    // The pause menu checks this
+    public static bool IsChangingScenes { get; private set; }
+
     [YarnCommand("play_minigame")]
     public IEnumerator PlayMinigame(string sceneName)
     {
@@ -26,6 +29,7 @@ public class StoryMinigame : MonoBehaviour
         if (SceneManager.GetSceneByName(sceneName).isLoaded)
             yield break;
 
+        // Hiding a parent of this object or the runner would stop the story flow
         foreach (GameObject obj in hideDuringGame)
         {
             if (obj != null && (transform.IsChildOf(obj.transform) || dialogueRunner.transform.IsChildOf(obj.transform)))
@@ -35,45 +39,47 @@ public class StoryMinigame : MonoBehaviour
         running = true;
         finished = false;
         goodResult = false;
-
         dialogueRunner.VariableStorage.SetValue("$catchPracticeGood", false);
 
-        Scene previousScene = SceneManager.GetActiveScene();
+        Scene storyScene = SceneManager.GetActiveScene();
 
-        // Hide the story visuals and remember
         bool[] previousVisibility = new bool[hideDuringGame.Length];
 
         for (int i = 0; i < hideDuringGame.Length; i++)
         {
-            if (hideDuringGame[i] == null)
+            GameObject obj = hideDuringGame[i];
+
+            if (obj == null)
                 continue;
 
-            previousVisibility[i] = hideDuringGame[i].activeSelf;
-            hideDuringGame[i].SetActive(false);
+            previousVisibility[i] = obj.activeSelf;
+            obj.SetActive(false);
         }
 
-        // Load the minigame while keeping the story scene
+        // Add the minigame scene while keeping the story scene loaded
+        SetChangingScenes(true);
         yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
 
         Scene minigameScene = SceneManager.GetSceneByName(sceneName);
         SceneManager.SetActiveScene(minigameScene);
+        SetChangingScenes(false);
 
-        // Press R to skip
-        while (!finished)
+        // Wait for the result. R still skips the minigame with a false result just for testing (remember to get rid of this!!!!!!!!!
+        while (!finished || PauseMenu.IsOpen)
         {
             Keyboard keyboard = Keyboard.current;
 
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            if (!PauseMenu.IsOpen && keyboard != null && keyboard.rKey.wasPressedThisFrame)
                 FinishMinigame(false);
 
             yield return null;
         }
 
+        // Get outcome before Yarn next command (outcome might get lost or resumed)
         dialogueRunner.VariableStorage.SetValue("$catchPracticeGood", goodResult);
 
-        // Close the minigame and return to the dialogue
-        SceneManager.SetActiveScene(previousScene);
-
+        SetChangingScenes(true);
+        SceneManager.SetActiveScene(storyScene);
         yield return SceneManager.UnloadSceneAsync(minigameScene);
 
         for (int i = 0; i < hideDuringGame.Length; i++)
@@ -82,9 +88,11 @@ public class StoryMinigame : MonoBehaviour
                 hideDuringGame[i].SetActive(previousVisibility[i]);
         }
 
+        SetChangingScenes(false);
         running = false;
     }
 
+    // The minigame manager calls this
     public void FinishMinigame(bool good)
     {
         if (!running || finished)
@@ -92,5 +100,17 @@ public class StoryMinigame : MonoBehaviour
 
         goodResult = good;
         finished = true;
+    }
+
+    private void SetChangingScenes(bool value)
+    {
+        changingScenes = value;
+        IsChangingScenes = value;
+    }
+
+    private void OnDestroy()
+    {
+        if (changingScenes)
+            SetChangingScenes(false);
     }
 }

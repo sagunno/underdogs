@@ -1,6 +1,6 @@
 ﻿title: scene1
 ---
-<<declare $stoodUpToBullies = false>>
+<<declare $confident = false>>
 
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>

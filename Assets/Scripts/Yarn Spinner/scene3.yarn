@@ -1,5 +1,6 @@
 ﻿title: scene3
 ---
+<<music_play midnight>>
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Sprocket>>
@@ -10,7 +11,7 @@
 <<char_scale SceneController Spot 1.2>>
 <<char_expression SceneController Spot Spot_Sad>>
 <<wait 1.5>>
-<<blackout_out SceneController 1>>
+<<fade_in SceneController 1>>
 
 <<char_shake SceneController Spot 8 0.4 false>>
 Spot: Ughhh… I can’t fall asleep.
@@ -19,7 +20,7 @@ Spot: What if I’m too tired to train? What if I don’t have what it takes?
 Spot: What if Sprocket and Blitz are right?
 Spot: Ughhhh… I don’t want to think about it. I just want to sleep…
 
-<<blackout_in SceneController 1>>
+<<fade_out SceneController 1>>
 <<front_hide SceneController>>
 <<bg_change SceneController Hallway>>
 <<extra_show SceneController DreamBorder>>
@@ -37,7 +38,7 @@ Spot: Ughhhh… I don’t want to think about it. I just want to sleep…
 
 <<char_expression SceneController Spot Spot_Neutral>>
 <<wait 1>>
-<<blackout_out SceneController 1>>
+<<fade_in SceneController 1>>
 
 <<char_hop SceneController Sprocket 20 0.3 false>>
 <<char_expression SceneController Sprocket Sprocket_Smug>>
@@ -99,7 +100,7 @@ Spot: Benji!!
 <<char_expression SceneController Spot Spot_Pantsed_Sad>>
 Spot: Why are you guys so mean?! What did we do to you?!
 
-<<blackout_in SceneController 1>>
+<<fade_out SceneController 1>>
 
 <<extra_hide SceneController DreamBorder>>
 <<front_show SceneController>>
@@ -111,7 +112,7 @@ Spot: Why are you guys so mean?! What did we do to you?!
 
 <<wait 1>>
 <<char_scale SceneController Spot 1.2>>
-<<blackout_out SceneController 1>>
+<<fade_in SceneController 1>>
 
 <<char_shake SceneController Spot 8 0.4 false>>
 <<char_expression SceneController Spot Spot_Sad>>
@@ -124,7 +125,8 @@ Spot: I need to give it my all. I need to stand up to them. For both Benji and I
 <<char_expression SceneController Spot Spot_Neutral>>
 Spot: Once I get some actual sleep… 
 
-<<blackout_in SceneController 1>>
+<<music_stop 1>>
+<<fade_out SceneController 1>>
 <<wait 0.5>>
 
 <<load_story_scene SceneController scene4>>

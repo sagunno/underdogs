@@ -1,0 +1,70 @@
+﻿title: ending2
+---
+<<music_play goodbye>>
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+
+<<char_place SceneController Spot -300 0>>
+<<char_place SceneController Benji 100 0>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<wait 1>>
+
+<<char_expression SceneController Benji Benji_Happy>>
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: Woahhh! Look at that sunset Spot! I think it’s congratulating you!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Anyways, I think Cooper is going to order us pizza. Want to practice your swings in the meantime?
+
+<<char_expression SceneController Spot Spot_Serious>>
+Spot: Let’s do it!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: I know it was just for fun, but I started to imagine you on the baseball field for a second!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: I wish I’d be the one pitching to you for real!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+Spot: Wouldn’t that put you on the opposing team?
+
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_hop SceneController Benji 15 0.3 false>>
+Benji: Oh yeah… I guess so! Maybe I should try out for another school so we could still play against each other!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Hey Spot…
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: You’ll keep practicing with me even after the season starts, right?
+
+<<char_expression SceneController Spot Spot_Serious>>
+Spot: Of course! You’re the one who helped me get on the team!
+
+<<char_expression SceneController Benji Benji_Serious>>
+Benji: You better live up to that! I want to get better so I can join you next year!
+
+<<char_expression SceneController Benji Benji_Happy>>
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: I’m so excited for you Spot! I think the pizza is almost here. Want to watch the rest of the sunset?
+
+<<char_expression SceneController Spot Spot_Happy>>
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Yeah!!
+
+
+<<music_stop 1.5>>
+<<fade_out SceneController 1.5>>
+<<wait 0.5>>
+
+<<stop>>
+===

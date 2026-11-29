@@ -45,6 +45,24 @@ EditorBuildSettings:
     path: Assets/Scenes/scene9.unity
     guid: a3514bb63df55ab44a48bb18e97943cc
   - enabled: 1
+    path: Assets/Scenes/scene10.unity
+    guid: 528c2749148b3dd468c78cf2530c4442
+  - enabled: 1
+    path: Assets/Scenes/scene11.unity
+    guid: c6c7846afe2428f458f2febedb1d640f
+  - enabled: 1
+    path: Assets/Scenes/Ending1.unity
+    guid: bd88fef3122386a4782984f7ab0cd7fa
+  - enabled: 1
+    path: Assets/Scenes/Ending2.unity
+    guid: b85cc6c5d3f689d4eb6aab1b611d0ea1
+  - enabled: 1
+    path: Assets/Scenes/Ending3.unity
+    guid: 2d67332a1473ff543a9771a9fc28edb2
+  - enabled: 1
+    path: Assets/Scenes/Ending4.unity
+    guid: 4dd563fad06ca5f459e40926bcc99b8c
+  - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 17cf1374ba72b7c4e8e99a27d491a892
   m_configObjects:

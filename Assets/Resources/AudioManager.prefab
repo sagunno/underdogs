@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7766218768555873615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4824214018478264796}
+  - component: {fileID: 6482957792280573278}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4824214018478264796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7766218768555873615}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 441.31213, y: 313.66724, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6482957792280573278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7766218768555873615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9644861c95eee34ab8dc3271e015da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  music:
+  - id: maintheme
+    clip: {fileID: 8300000, guid: 6d060024646185c4f812f4b0106c8514, type: 3}
+    volume: 1
+  - id: towball6am
+    clip: {fileID: 8300000, guid: 8c997c31a9a61fa4dbe171398a5bd145, type: 3}
+    volume: 1
+  - id: towball3pm
+    clip: {fileID: 8300000, guid: b9917d152ec7fbd48a929d9c97f4fcd4, type: 3}
+    volume: 1
+  - id: midnight
+    clip: {fileID: 8300000, guid: 9b6d7940a84a49d42b9f7a7473eee9e7, type: 3}
+    volume: 1
+  - id: towball7am
+    clip: {fileID: 8300000, guid: dd3194a1ac8f3d04c93dc95de04e8167, type: 3}
+    volume: 1
+  - id: towball5pm
+    clip: {fileID: 8300000, guid: a23c9204135308b47bf4adf2304b0f5c, type: 3}
+    volume: 1
+  - id: towballnoon
+    clip: {fileID: 8300000, guid: d56bb4e512dbd2b4b9fd7ff99640a73f, type: 3}
+    volume: 1
+  - id: towball4pm
+    clip: {fileID: 8300000, guid: 961bae985c6c74f44b1fd50cc1da989c, type: 3}
+    volume: 1
+  - id: towball6pm
+    clip: {fileID: 8300000, guid: 4eda0bdb1fa60c84a8f95023233400eb, type: 3}
+    volume: 1
+  - id: towball11pm
+    clip: {fileID: 8300000, guid: f9b8ae5073f81734a9b1c29552be3207, type: 3}
+    volume: 1
+  - id: cookingtime
+    clip: {fileID: 8300000, guid: 814ef0c618cd0754883f18431eac5657, type: 3}
+    volume: 1
+  - id: towball3am
+    clip: {fileID: 8300000, guid: b8fe40b915b7bc842aa730344bc033a0, type: 3}
+    volume: 1
+  - id: goodbye
+    clip: {fileID: 8300000, guid: ba0aa6da364a4e5488c98e441044a310, type: 3}
+    volume: 1
+  - id: bully
+    clip: {fileID: 8300000, guid: 70c403ce834c38b4e9690dd546ea3709, type: 3}
+    volume: 1
+  sfx:
+  - id: goodchoice
+    clip: {fileID: 8300000, guid: b290e75c39e7183448f00bda2e334bd4, type: 3}
+    volume: 0.8
+  - id: textboxclick
+    clip: {fileID: 8300000, guid: 12dc31132401d8046aace275f8bd4db5, type: 3}
+    volume: 0.439
+  musicVolume: 0.247
+  sfxVolume: 0.882
+  defaultFade: 1.26
+  interruptFade: 0.6

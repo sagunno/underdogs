@@ -1772,7 +1772,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972162978}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -1905,6 +1905,8 @@ MonoBehaviour:
       sprite: {fileID: 21300000, guid: 96de18950d4d24c06abb3805be9bb7bd, type: 3}
     - name: Benji_Angry
       sprite: {fileID: 21300000, guid: 47214b76ef41a44d9800a6707a7d8f30, type: 3}
+    - name: Benji_Realistic
+      sprite: {fileID: 21300000, guid: 3bbf66c98176f4198822c4b43b69cab5, type: 3}
   - id: Cooper
     image: {fileID: 1543080070}
     visibleAtStart: 0

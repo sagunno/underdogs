@@ -1,0 +1,224 @@
+﻿title: scene11
+---
+<<music_play towball3am>>
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController Cooper>>
+
+<<char_place SceneController Spot -520 0>>
+<<char_place SceneController Benji -120 0>>
+<<char_place SceneController Cooper 400 0>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Cooper Cooper_Neutral>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+<<char_show SceneController Cooper>>
+
+<<wait 1>>
+
+<<char_expression SceneController Benji Benji_Serious>>
+<<char_shake SceneController Benji 8 0.4 false>>
+Benji: Aghhh! Spot how did you get so good at this game??
+
+<<char_expression SceneController Spot Spot_Serious>>
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: A magician never reveals his secret…
+
+<<char_expression SceneController Benji Benji_Angry>>
+<<char_shake SceneController Benji 10 0.4 false>>
+Benji: Your “SECRET” is just button spamming!!
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_hop SceneController Spot 15 0.3 false>>
+Spot: Well there’s your answer!
+
+<<char_expression SceneController Cooper Cooper_Happy>>
+<<char_hop SceneController Cooper 20 0.3 false>>
+Cooper: Hey guys, over here! Tryout results are in!
+
+<<char_expression SceneController Spot Spot_Serious>>
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: Really?!
+
+<<char_expression SceneController Benji Benji_Happy>>
+<<char_hop SceneController Benji 25 0.3 false>>
+Benji: WHAT?!?! LEMME SEE!!!
+<<char_shake SceneController Cooper 10 0.4 false>>
+
+// ---- BIG SPLIT ----
+// friend axis: $friendScore (max 9), good = 7+
+// skill axis: $skillScore (max 9: training wins 1 each, tryout wins 2 each), good = 7+
+
+<<if $friendScore >= 7>>
+    <<if $skillScore >= 7>>
+        // ===== ENDING 4 (true ending): good friend + good skill =====
+        <<char_expression SceneController Cooper Cooper_Hesitant>>
+        <<char_shake SceneController Cooper 6 0.4 false>>
+        Cooper: Benji–! I’m trying to read–
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: Spot. Our names are at the top!!
+        <<char_expression SceneController Spot Spot_Happy>>
+        <<char_hop SceneController Spot 25 0.3 false>>
+        Spot: We made it!!
+        <<char_expression SceneController Cooper Cooper_Happy>>
+        <<char_hop SceneController Cooper 15 0.3 false>>
+        Cooper: Woah!! Congrats you two, I knew you could do it! My team’s going to be so excited for you two!
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 20 0.3 false>>
+        Benji: I can’t believe it… We did it!
+        <<char_expression SceneController Spot Spot_Nervous>>
+        <<char_shake SceneController Spot 6 0.4 false>>
+        Spot: Awww Benji… Wait– are you crying?!
+        <<char_expression SceneController Benji Benji_Disappointed>>
+        <<char_shake SceneController Benji 6 0.4 false>>
+        Benji: *sob* This is just such a beautiful moment… *sob*
+        <<char_expression SceneController Cooper Cooper_Happy>>
+        <<char_hop SceneController Cooper 15 0.3 false>>
+        Cooper: I think it’s time to celebrate! Why don’t I take you guys to Daisy’s Diner?
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: YES! Can we split the fudge sundae?!
+        <<char_expression SceneController Cooper Cooper_Neutral>>
+        Cooper: You don’t want your own? Come on, let’s go!
+
+        <<music_stop 1.5>>
+        <<fade_out SceneController 1.5>>
+        <<wait 0.5>>
+
+        <<load_story_scene SceneController Ending4>>
+        <<stop>>
+    <<else>>
+        // ===== ENDING 3: good friend, bad skill (Benji made it, Spot didn't) =====
+        <<char_expression SceneController Cooper Cooper_Happy>>
+        <<char_hop SceneController Cooper 15 0.3 false>>
+        Cooper: Benji! Your name is at the top!
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: REALLY?! WOOO YEAH!!
+        <<char_expression SceneController Benji Benji_Happy>>
+        Benji: Is Spot at the end?!?!
+        <<char_expression SceneController Cooper Cooper_Sad>>
+        Cooper: Oh no… Spot… I don’t see your name here.
+        <<char_expression SceneController Benji Benji_Angry>>
+        <<char_shake SceneController Benji 10 0.4 false>>
+        Benji: NO!!! LET ME TAKE A LOOK
+        <<char_expression SceneController Benji Benji_Disappointed>>
+        <<char_shake SceneController Benji 8 0.4 false>>
+        Benji: NOOO! SPOOOTTTTT…!
+        <<char_expression SceneController Benji Benji_Angry>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: I’M GOING TO HAVE A TALK WITH COACH GUS!!
+        <<char_expression SceneController Spot Spot_Neutral>>
+        Spot: Benjiiii! It’s okay, I’m not upset about it.
+        -> You deserve to be on the team!
+            <<char_expression SceneController Spot Spot_Neutral>>
+            Spot: You deserve to be on the team!
+            <<char_expression SceneController Benji Benji_Disappointed>>
+            Benji: You do too!
+            <<char_expression SceneController Benji Benji_Neutral>>
+            Benji: You’re such a positive team player… I can’t believe it!
+            <<char_expression SceneController Spot Spot_Happy>>
+            Spot: So are you! That’s part of the reason you made it.
+        -> I still get to cheer you on, right?
+            <<char_expression SceneController Spot Spot_Neutral>>
+            Spot: I still get to cheer you on, right?
+            <<char_expression SceneController Benji Benji_Neutral>>
+            Benji: Spottt! Don’t say sappy things like that!
+            <<char_expression SceneController Benji Benji_Disappointed>>
+            Benji: Of course you do! I’ll dedicate every home run to you. My best friend!!
+            <<char_expression SceneController Spot Spot_Neutral>>
+            Spot: Aww… Benji!
+        <<char_expression SceneController Spot Spot_Neutral>>
+        Spot: Wanna play a quick game in the backyard for fun?
+        <<char_expression SceneController Benji Benji_Neutral>>
+        Benji: Yeah!
+
+        <<music_stop 1.5>>
+        <<fade_out SceneController 1.5>>
+        <<wait 0.5>>
+
+        <<load_story_scene SceneController Ending3>>
+        <<stop>>
+    <<endif>>
+<<else>>
+    <<if $skillScore >= 7>>
+        // ===== ENDING 2: bad friend, good skill (Spot made it, Benji didn't) =====
+        <<char_expression SceneController Cooper Cooper_Happy>>
+        <<char_hop SceneController Cooper 15 0.3 false>>
+        Cooper: Ah! Looks like Spot made it!
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: AM I THERE?! AM I THERE?!
+        <<char_expression SceneController Cooper Cooper_Sad>>
+        Cooper: Oh no… Ben… I don’t see your name.
+        <<char_expression SceneController Benji Benji_Disappointed>>
+        <<char_shake SceneController Benji 8 0.4 false>>
+        Benji: WHAT?! Really…?
+        <<char_expression SceneController Spot Spot_Sad>>
+        Spot: Benji…
+        <<char_expression SceneController Benji Benji_Neutral>>
+        Benji: It’s okay… I’m happy you made it though!
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 20 0.3 false>>
+        Benji: I’m still so pumped to see you on the field! I’ll be cheering for you every step of the way!!
+        <<char_expression SceneController Spot Spot_Sad>>
+        Spot: You deserve to be on the team! You have all the spirit.
+        <<char_expression SceneController Benji Benji_Neutral>>
+        Benji: It is what it is. Maybe I was born to be your fan! Don’t sweat it.
+        <<char_expression SceneController Spot Spot_Sad>>
+        Spot: Well… What do we do now?
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 20 0.3 false>>
+        Benji: Wanna play a quick game in the backyard? Just for fun… Don’t go “baseball pro” on me!
+        <<char_expression SceneController Spot Spot_Neutral>>
+        Spot: Yeah!
+
+        <<music_stop 1.5>>
+        <<fade_out SceneController 1.5>>
+        <<wait 0.5>>
+
+        <<load_story_scene SceneController Ending2>>
+        <<stop>>
+    <<else>>
+        // ===== ENDING 1: bad friend, bad skill (neither made it) =====
+        <<char_expression SceneController Benji Benji_Angry>>
+        <<char_shake SceneController Benji 10 0.4 false>>
+        Benji: WHAT?!?! THIS IS AN OUTRAGE!!!
+        <<char_expression SceneController Cooper Cooper_Sad>>
+        Cooper: I’m really sorry you two… I don’t see your names on the roster…
+        <<char_expression SceneController Spot Spot_Sad>>
+        <<char_shake SceneController Spot 6 0.4 false>>
+        Spot: What…? But we worked so hard…
+        <<char_expression SceneController Benji Benji_Disappointed>>
+        Benji: I can’t believe it…
+        <<char_expression SceneController Cooper Cooper_Sad>>
+        Cooper: Oh you two… I’m so sorry. I know you two worked real hard.
+        <<char_expression SceneController Cooper Cooper_Neutral>>
+        Cooper: You should know that this doesn’t say anything about who you two are, as a player or a person. Don’t be harsh on yourselves okay? You did great!
+        <<char_expression SceneController Cooper Cooper_Neutral>>
+        Cooper: Why don’t I take you guys to get some food?
+        <<char_expression SceneController Benji Benji_Neutral>>
+        Benji: That would be nice…
+        <<char_expression SceneController Cooper Cooper_Happy>>
+        <<char_hop SceneController Cooper 15 0.3 false>>
+        Cooper: How about Daisy’s? If you two are down to split the fudge sundae!
+        <<char_expression SceneController Benji Benji_Happy>>
+        <<char_hop SceneController Benji 25 0.3 false>>
+        Benji: I’M IN!!
+
+        <<music_stop 1.5>>
+        <<fade_out SceneController 1.5>>
+        <<wait 0.5>>
+
+        <<load_story_scene SceneController Ending1>>
+        <<stop>>
+    <<endif>>
+<<endif>>
+===

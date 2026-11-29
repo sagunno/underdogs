@@ -1,14 +1,26 @@
 ﻿title: scene1
 ---
+<<music_play towball6am>>
 <<declare $confident = false>>
+<<declare $friendScore = 0>>
+<<set $friendScore = 0>>
+<<declare $skillScore = 0>>
+<<set $skillScore = 0>>
+<<declare $runningTryoutsGood = false>>
+<<declare $catchTryoutsGood = false>>
+<<declare $battingTryoutsGood = false>>
 
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
+<<char_hide SceneController Backpack>>
 
 <<char_place SceneController Spot -1600 0>>
 <<char_place SceneController Benji -1600 0>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
 
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
@@ -51,6 +63,7 @@ Sprocket: HEY!
 <<char_place SceneController Sprocket 1600 0>>
 <<char_place SceneController Blitz 1600 0>>
 
+<<music_interrupt bully>>
 <<char_show SceneController Sprocket>>
 <<char_show SceneController Blitz>>
 
@@ -74,6 +87,8 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
 <<char_expression SceneController Benji Benji_Neutral>>
 -> Yeah
     <<set $confident = true>>
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
     Spot: Yeah, what about it?
     Sprocket: You think you got what it takes, pipsqueak?
     <<char_hop SceneController Benji 20 0.25 false>>
@@ -122,11 +137,40 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Later losers!
 
-<<play_minigame SceneController BackPackGame>>
-
 <<char_expression SceneController Benji Benji_Angry>>
-<<char_move SceneController Sprocket 1300 0 1 false>>
-<<char_move SceneController Blitz 1300 0 1>>
+
+//blitz moves stage left...
+<<char_move SceneController Blitz -1600 0 5.5 false>>
+
+//sprocket does as well but then moves near spot
+<<char_move SceneController Sprocket -470 0 1.8>>
+<<wait 0.2>>
+
+// the "shove"
+<<char_shake SceneController Sprocket 10 0.4 false>>
+<<char_expression SceneController Spot Spot_Nervous>>
+<<char_shake SceneController Spot 22 0.5 false>>
+
+// Spot's backpack falls off and lands on the floor near him
+<<char_place SceneController Backpack -700 115>>
+<<char_show SceneController Backpack>>
+<<char_move SceneController Backpack -700 -210 0.3>>
+<<char_shake SceneController Backpack 30 0.5>>
+<<wait 0.6>>
+
+Spot: Hey! What was that for?!
+Sprocket: Watch where you're headed, loser!
+
+// then Sprocket keeps walking out left
+<<char_move SceneController Sprocket -1600 0 1.6>>
+<<char_hide SceneController Sprocket>>
+<<wait 0.3>>
+Spot: Aw man. My backpack...
+<<char_hide SceneController Blitz>>
+
+<<music_resume>>
+<<play_minigame SceneController BackPackGame>>
+<<char_hide SceneController Backpack>>
 
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
@@ -136,6 +180,8 @@ Benji: Ugh! I can’t believe he pushed you like that. I’m sorry Spot!
 Benji: I can’t stand the older kids!! They’re so awful for no reason!!
 
 -> Don’t let it get to you.
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
     Spot: Don’t let it get to you.
     <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: I won’t… But they’re so annoying!
@@ -179,6 +225,10 @@ Spot: Bye Benji!! See you after school!
 
 <<char_move SceneController Spot -1400 0 1>>
 <<char_hide SceneController Spot>>
+
+<<music_stop>>
+<<fade_out SceneController 1.5>>
+<<wait 0.5>>
 
 <<load_story_scene SceneController scene2>>
 <<stop>>

@@ -433,18 +433,18 @@ public class SceneController : MonoBehaviour
     public CanvasGroup blackout;   // the canvasGroup on the black image
     private int blackoutVersion;
 
-    // <<blackout_in SceneController 1>> /// the number is the time it takes yo
-    // Fades the black IN (screen goes black). add false at the end to not wait.
-    [YarnCommand("blackout_in")]
-    public IEnumerator BlackoutIn(float seconds, bool wait = true)
+    // <<fade_out SceneController 1>> /// the number is the time it takes in seconds
+    // Fades the screen OUT to black. Add false at the end to not wait.
+    [YarnCommand("fade_out")]
+    public IEnumerator FadeOut(float seconds, bool wait = true)
     {
         return FadeBlackout(1f, seconds, wait);
     }
 
-    // <<blackout_out SceneController 1>>
-    // Fades the black OUT (screen becomes visible). Add false at the end to not wait.
-    [YarnCommand("blackout_out")]
-    public IEnumerator BlackoutOut(float seconds, bool wait = true)
+    // <<fade_in SceneController 1>>
+    // Fades the screen IN from black (the scene becomes visible). Add false at the end to not wait.
+    [YarnCommand("fade_in")]
+    public IEnumerator FadeIn(float seconds, bool wait = true)
     {
         return FadeBlackout(0f, seconds, wait);
     }

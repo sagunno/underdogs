@@ -1,5 +1,6 @@
 ﻿title: scene9
 ---
+<<music_play towball11pm>>
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 
@@ -11,6 +12,9 @@
 
 <<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Spot Spot_Neutral>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
 
 <<char_show SceneController Benji>>
 <<char_show SceneController Spot>>
@@ -46,6 +50,8 @@ Benji: Do you think we’ve improved at all?
     <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: I just really look up to Cooper… I want to be like him.
 -> Definitely!
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
     Spot: Definitely!
     Benji: Okay that’s good. I think you’ve improved a lot too.
     <<char_expression SceneController Benji Benji_Happy>>
@@ -85,7 +91,9 @@ Spot: Sounds like a good idea. Good night, Benji.
 <<char_hop SceneController Benji 8 0.3 false>>
 Benji: G’night Spot!
 
-<<wait 1.5>>
+<<music_stop 1.5>>
+<<fade_out SceneController 1.5>>
+<<wait 0.5>>
 
 <<load_story_scene SceneController scene10>>
 <<stop>>

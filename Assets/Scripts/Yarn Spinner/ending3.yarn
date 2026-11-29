@@ -1,0 +1,68 @@
+﻿title: ending3
+---
+<<music_play goodbye>>
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+
+<<char_place SceneController Spot -300 0>>
+<<char_place SceneController Benji 100 0>>
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Benji Benji_Neutral>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
+
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+
+<<wait 1>>
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Phew… It’s a little chilly.
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Hmm… What do you think we should do Spot?
+
+-> I want to practice catching!
+    <<char_expression SceneController Spot Spot_Neutral>>
+    Spot: I want to practice catching!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    Benji: Alright! I won’t go easy!
+-> I want to practice my swings!
+    <<char_expression SceneController Spot Spot_Neutral>>
+    Spot: I want to practice my swings!
+    <<char_expression SceneController Benji Benji_Neutral>>
+    Benji: Alright! I’ll pitch to you.
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: That was so much fun! I’m going to miss you at practice…
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Spot… I’m sorry you didn’t make the team. Would you still want to practice with me after school?
+
+<<char_expression SceneController Spot Spot_Happy>>
+<<char_hop SceneController Spot 20 0.3 false>>
+Spot: I’d love to! Maybe you can teach me all the tips and tricks you get from Coach Gus!
+
+<<char_expression SceneController Benji Benji_Happy>>
+<<char_hop SceneController Benji 20 0.3 false>>
+Benji: You know I will! That way, you’ll have the upperhand for tryouts next year!
+
+<<char_expression SceneController Spot Spot_Happy>>
+Spot: Good thinking! Let’s take a break though. The sunset looks so pretty!
+
+<<char_expression SceneController Benji Benji_Neutral>>
+Benji: Yeah, why don’t we sit and watch?
+
+<<char_expression SceneController Spot Spot_Neutral>>
+<<char_hop SceneController Spot 15 0.3 false>>
+Spot: Yeah!!
+
+
+<<music_stop 1.5>>
+<<fade_out SceneController 1.5>>
+<<wait 0.5>>
+
+<<stop>>
+===

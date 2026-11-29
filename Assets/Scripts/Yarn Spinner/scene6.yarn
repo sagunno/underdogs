@@ -1,5 +1,6 @@
 ﻿title: scene6
 ---
+<<music_play towballnoon>>
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Sprocket>>
@@ -18,6 +19,9 @@
 <<char_expression SceneController Spot Spot_Sad>>
 <<char_expression SceneController Benji Benji_Disappointed>>
 
+<<wait 1>>
+<<fade_in SceneController 1.5>>
+
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
 
@@ -29,8 +33,8 @@ Benji: Urghhhh…
 <<char_shake SceneController Spot 6 0.4 false>>
 Spot: Meatloaf again… It looks like slop…
 
-Announcement: Good afternoon Houndsville Middle School! Hope everyone’s having a great HUMP DAY!!
-Announcement: Just a reminder! Tryouts for our one and only boy’s baseball team is this Saturday at noon!
+PA System: Good afternoon Houndsville Middle School! Hope everyone’s having a great HUMP DAY!!
+PA System: Just a reminder! Tryouts for our one and only boy’s baseball team is this Saturday at noon!
 
 <<char_hop SceneController Benji 20 0.3 false>>
 <<char_expression SceneController Benji Benji_Happy>>
@@ -44,12 +48,13 @@ Spot: That would be so cool…
 Benji: Everyone would know our names!
 
 <<char_expression SceneController Spot Spot_Neutral>>
-Announcement: If you have any further questions. Reach out to Coach Gus in his office!
+PA System: If you have any further questions. Reach out to Coach Gus in his office!
 
 <<char_shake SceneController Spot 5 0.5 false>>
 <<char_shake SceneController Benji 5 0.5 false>>
-Announcement: COACH GUS HERE!! EVERYONE SHOULD JOIN TRYOUTS THIS SATURDAY!! EVERYONE AT HOUNDSVILLE IS A WINNER!!
+PA System: AHEM!! COACH GUS HERE!! EVERYONE SHOULD JOIN TRYOUTS THIS SATURDAY!! EVERYONE AT HOUNDSVILLE IS A WINNER!!
 
+<<music_interrupt bully>>
 <<char_show SceneController Sprocket>>
 <<char_show SceneController Blitz>>
 
@@ -81,6 +86,8 @@ Blitz: What will you do if only one of you makes the team?
     <<char_expression SceneController Sprocket Sprocket_Neutral>>
     Blitz: As if either one of you could get a spot.
 -> I would cheer Benji on!
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
     Spot: I would cheer Benji on!
     <<char_hop SceneController Benji 20 0.3 false>>
     <<char_expression SceneController Benji Benji_Happy>>
@@ -95,6 +102,8 @@ Sprocket: If one of you makes it, are you going to beg Coach Gus to be on the te
 Blitz: Haha! I bet they would!
 
 -> Is that how you got on the team?
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
     <<char_expression SceneController Spot Spot_Serious>>
     Spot: Is that how you got on the team?
     <<char_shake SceneController Blitz 8 0.4 false>>
@@ -120,6 +129,7 @@ Sprocket: See you twerps later! HAHA!!
 
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
+<<music_resume>>
 
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: The audacity of those two…
@@ -133,7 +143,9 @@ Spot: Mine was always cold.
 
 Benji: sigh...
 
-<<wait 1.5>>
+<<music_stop 1.5>>
+<<fade_out SceneController 1.5>>
+<<wait 0.5>>
 
 <<load_story_scene SceneController scene7>>
 <<stop>>

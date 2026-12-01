@@ -586,6 +586,7 @@ MonoBehaviour:
   aImage: {fileID: 2800000, guid: 1a9e33a36d762754db791009dd23ae7e, type: 3}
   dImage: {fileID: 2800000, guid: 3b43609749b0b89478eb75561364c6bd, type: 3}
   keyImageSize: {x: 50, y: 50}
+  protectionDuration: 3
 --- !u!4 &431007887
 Transform:
   m_ObjectHideFlags: 0
@@ -971,8 +972,8 @@ MonoBehaviour:
   caughtDistance: 0.5
   chaserRenderer: {fileID: 987680753}
   idleSprite: {fileID: 0}
-  runSprite1: {fileID: 21300000, guid: 129dc3814c2044557bfa4ba98cf17230, type: 3}
-  runSprite2: {fileID: 21300000, guid: 2e7693a2028b245f8b1c681bc41b8193, type: 3}
+  runSprite1: {fileID: 21300000, guid: e41f6ff658a5b4daaa08dc8a80bc4560, type: 3}
+  runSprite2: {fileID: 21300000, guid: 30cf6ad3eb04d46a98e82c5218498490, type: 3}
   distancePerFrame: 0.7
 --- !u!212 &987680753
 SpriteRenderer:
@@ -1023,7 +1024,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 129dc3814c2044557bfa4ba98cf17230, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e41f6ff658a5b4daaa08dc8a80bc4560, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1086,8 +1087,8 @@ MonoBehaviour:
   speedKeptOnMistake: 0.5
   playerRenderer: {fileID: 1352745529}
   idleSprite: {fileID: 0}
-  runSprite1: {fileID: 21300000, guid: 99c95982563374d2e98914d7da99143d, type: 3}
-  runSprite2: {fileID: 21300000, guid: 32cbe35f01ff64d2ba8835a38011de9a, type: 3}
+  runSprite1: {fileID: 21300000, guid: 2788057dc466c4fb797307638e921876, type: 3}
+  runSprite2: {fileID: 21300000, guid: 8b2fb631cb3044c9d8a7a04ffeef3458, type: 3}
   distancePerFrame: 0.8
 --- !u!212 &1352745529
 SpriteRenderer:
@@ -1138,7 +1139,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 116966908fbe34513b498d23bfe62db0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8b2fb631cb3044c9d8a7a04ffeef3458, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

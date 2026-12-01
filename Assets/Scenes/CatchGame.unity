@@ -969,10 +969,10 @@ MonoBehaviour:
   spawnSpeed: 0.3
   landingRange: 8
   throwerRenderer: {fileID: 1507085906}
-  idleImage: {fileID: 21300000, guid: 0b12e835364cf461fb4bfe4f9f45b594, type: 3}
-  throwFrame1: {fileID: 21300000, guid: 4ed31b8283c1a47c0b88580df2b3e46a, type: 3}
-  throwFrame2: {fileID: 21300000, guid: 62fd068df2906415682274662e1fb489, type: 3}
-  throwFrame3: {fileID: 21300000, guid: 8703da37564df4a2d9108c7b9bc82112, type: 3}
+  idleImage: {fileID: 21300000, guid: b980472fedc024e6f903da3e2f9eba04, type: 3}
+  throwFrame1: {fileID: 21300000, guid: 3b826d988d6544bb8ad0db11e3b2b6cb, type: 3}
+  throwFrame2: {fileID: 21300000, guid: 71c9094c162e543508be136fe8b1769e, type: 3}
+  throwFrame3: {fileID: 21300000, guid: afed453a27ab64ea497966f07078e05d, type: 3}
   frameDuration: 0.15
 --- !u!4 &1507085905
 Transform:
@@ -1038,7 +1038,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0b12e835364cf461fb4bfe4f9f45b594, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b980472fedc024e6f903da3e2f9eba04, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2054,9 +2054,9 @@ MonoBehaviour:
   catchPoint: {fileID: 1278108221}
   catchRadius: 1
   playerRenderer: {fileID: 2112520162}
-  moveImage1: {fileID: 21300000, guid: 116966908fbe34513b498d23bfe62db0, type: 3}
-  moveImage2: {fileID: 21300000, guid: 94515c5c25bbb42738a0b538f101ab20, type: 3}
-  catchImage: {fileID: 21300000, guid: 5129669e6ff3a4dbc9a83c077239bd15, type: 3}
+  moveImage1: {fileID: 21300000, guid: e925e2626020447e6b6faa4f8b8ba36a, type: 3}
+  moveImage2: {fileID: 21300000, guid: 01f160e984089486dad0d27b9ad445fc, type: 3}
+  catchImage: {fileID: 21300000, guid: 74177387a17f347d6a96fdd3c3abeed5, type: 3}
   missImage: {fileID: 0}
   artworkFacesRight: 1
   distancePerFrame: 0.8
@@ -2110,7 +2110,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c09bc521edab948ccafc7fa2a60adf4e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5777896dbdd5f43cf882a655f3da24dd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

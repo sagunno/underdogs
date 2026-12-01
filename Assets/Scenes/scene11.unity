@@ -225,8 +225,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.000061035156}
-  m_SizeDelta: {x: 350, y: 470}
+  m_AnchoredPosition: {x: 0, y: -78.82001}
+  m_SizeDelta: {x: 350, y: 520.36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &339110102
 MonoBehaviour:
@@ -1258,7 +1258,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -104}
   m_SizeDelta: {x: 350, y: 470}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1411256008
@@ -1508,7 +1508,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.000061035156}
+  m_AnchoredPosition: {x: 0, y: -104}
   m_SizeDelta: {x: 350, y: 470}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1742624351
@@ -1539,7 +1539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5777896dbdd5f43cf882a655f3da24dd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1612,15 +1612,15 @@ MonoBehaviour:
     visibleAtStart: 0
     expressions:
     - name: Spot_Neutral
-      sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+      sprite: {fileID: 21300000, guid: 5777896dbdd5f43cf882a655f3da24dd, type: 3}
     - name: Spot_Nervous
-      sprite: {fileID: 21300000, guid: c67435dc327944bacbb86e57b2ff70c4, type: 3}
+      sprite: {fileID: 21300000, guid: d0d3f204b08224e74b0c20659cb09695, type: 3}
     - name: Spot_Sad
-      sprite: {fileID: 21300000, guid: 483508d04b0c04fddbb73fc3d1f4a611, type: 3}
+      sprite: {fileID: 21300000, guid: 84065172815c0446ab0c38221b4e9207, type: 3}
     - name: Spot_Happy
-      sprite: {fileID: 21300000, guid: 58912b962184244348cb72d199a06306, type: 3}
+      sprite: {fileID: 21300000, guid: 4f196ad15cac24d07ac4c9daddfdc4e8, type: 3}
     - name: Spot_Serious
-      sprite: {fileID: 21300000, guid: 955c7b6202a154d2886b8df833dc7e88, type: 3}
+      sprite: {fileID: 21300000, guid: aab8c3276573447f196871b525c123dd, type: 3}
   - id: Benji
     image: {fileID: 1411256009}
     visibleAtStart: 0

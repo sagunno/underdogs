@@ -1090,7 +1090,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5777896dbdd5f43cf882a655f3da24dd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2304,11 +2304,11 @@ MonoBehaviour:
     visibleAtStart: 0
     expressions:
     - name: Spot_Neutral
-      sprite: {fileID: 21300000, guid: 1708e8d346c3043f4a2327c26ad3d6bf, type: 3}
+      sprite: {fileID: 21300000, guid: 5777896dbdd5f43cf882a655f3da24dd, type: 3}
     - name: Spot_Nervous
-      sprite: {fileID: 21300000, guid: c67435dc327944bacbb86e57b2ff70c4, type: 3}
+      sprite: {fileID: 21300000, guid: d0d3f204b08224e74b0c20659cb09695, type: 3}
     - name: Spot_Sad
-      sprite: {fileID: 21300000, guid: 483508d04b0c04fddbb73fc3d1f4a611, type: 3}
+      sprite: {fileID: 21300000, guid: 84065172815c0446ab0c38221b4e9207, type: 3}
     - name: Spot_Happy
       sprite: {fileID: 21300000, guid: 58912b962184244348cb72d199a06306, type: 3}
     - name: Spot_Serious

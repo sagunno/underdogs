@@ -6,14 +6,13 @@ title: scene4
 
 <<char_place SceneController Spot -100 0>>
 <<char_place SceneController Benji 200 0>>
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+<<bg_scroll SceneController -0.09>>
 
 <<wait 1>>
 <<fade_in SceneController 1.5>>
 
-<<char_show SceneController Spot>>
-<<char_show SceneController Benji>>
-
-<<bg_scroll SceneController -0.09>>
 <<wait 1.5>>
 
 <<char_shake SceneController Benji 8 0.4 false>>

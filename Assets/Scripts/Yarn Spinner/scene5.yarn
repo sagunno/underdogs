@@ -17,8 +17,9 @@
 
 <<char_move SceneController Spot -400 0 1.5 false>>
 <<char_move SceneController Benji 0 0 1.5>>
+
+<<wait 0.5>>
 <<char_expression SceneController Benji Benji_Serious>>
-<<wait 1>>
 
 <<char_hop SceneController Benji 20 0.3 false>>
 Benji: Alright! Ready to FINALLY play some ball?
@@ -50,16 +51,18 @@ Benji: COOPER!!!
 Cooper: Woah! Help me with the equipment, would you?
 <<char_expression SceneController Cooper Cooper_Neutral>>
 <<char_move SceneController Benji 0 0 0.5>>
-Benji grabs a bat, and immediately starts swinging it through the air.
+<<char_hop SceneController Benji 30 0.3>>
+<<char_hop SceneController Benji 30 0.3>>
+<<char_hop SceneController Benji 30 0.3>>
+Spot: Woah there Benji!
 
 <<char_expression SceneController Spot Spot_Nervous>>
-Spot: Be careful with that Benji…
+Spot: Be careful with where you're swinging that thing...
 <<char_expression SceneController Spot Spot_Neutral>>
 
 <<char_expression SceneController Benji Benji_Serious>>
 <<char_shake SceneController Benji 12 0.6 false>>
 Benji: Woosh! Pew! Woosh…!
-He's pretending to hit an imaginary ball...
 
 <<char_expression SceneController Cooper Cooper_Hesitant>>
 Cooper: Ah… He’s in his own world now.
@@ -75,7 +78,7 @@ Benji: Awww we’re not using bats yet??
 
 Cooper: No… I don’t trust you swinging that thing around yet.
 
-Benji groans and goes back to swinging his bat.
+Benji: Aw man...
 
 <<char_shake SceneController Benji 8 0.5>>
 
@@ -99,6 +102,7 @@ Spot: Hit me!!
 
 <<if $catchPracticeGood>>
     <<set $skillScore += 1>>
+     <<sfx_play goodchoice>>
     <<char_hop SceneController Cooper 20 0.3 false>>
     <<char_expression SceneController Cooper Cooper_Happy>>
     Cooper: Woah! That was great Spot!

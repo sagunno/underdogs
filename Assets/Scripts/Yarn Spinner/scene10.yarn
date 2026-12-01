@@ -18,13 +18,13 @@
 <<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Sprocket Sprocket_Neutral>>
 <<char_expression SceneController Blitz Blitz_Neutral>>
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
+<<char_show SceneController "Coach Gus">>
 
 <<wait 1>>
 <<fade_in SceneController 1.5>>
 
-<<char_show SceneController Spot>>
-<<char_show SceneController Benji>>
-<<char_show SceneController "Coach Gus">>
 
 <<wait 1>>
 

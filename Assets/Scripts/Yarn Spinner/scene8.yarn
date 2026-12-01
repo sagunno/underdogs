@@ -18,12 +18,11 @@
 <<char_expression SceneController Sprocket Sprocket_Neutral>>
 <<char_expression SceneController Peanut Peanut_Neutral>>
 <<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_show SceneController Spot>>
+<<char_show SceneController Benji>>
 
 <<wait 1>>
 <<fade_in SceneController 1.5>>
-
-<<char_show SceneController Spot>>
-<<char_show SceneController Benji>>
 
 <<wait 1>>
 

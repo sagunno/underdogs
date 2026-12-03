@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 98b2bd08f165148eb9795af9698ae677
+guid: 6f029067e52de4de4b1f70c95a2a5ac8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -297944002100602137
-    second: Sprocket_Throw_Idle_01_0
+      213: -6203540406112508040
+    second: Exclamation_01_01_0
+  - first:
+      213: 661423409957108010
+    second: Exclamation_01_01_1
+  - first:
+      213: -2912628216451293603
+    second: Exclamation_01_01_2
+  - first:
+      213: -2430925524174665076
+    second: Exclamation_01_01_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +55,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +122,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprocket_Throw_Idle_01_0
+      name: Exclamation_01_01_0
       rect:
         serializedVersion: 2
-        x: 108
-        y: 66
-        width: 1096
-        height: 1432
+        x: 2
+        y: 86
+        width: 148
+        height: 251
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +137,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ead5d7328d7ddbf0800000000000000
-      internalID: -297944002100602137
+      spriteID: 877a1ef4ed898e9a0800000000000000
+      internalID: -6203540406112508040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Exclamation_01_01_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 166
+        width: 104
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a29fe944619dd2900800000000000000
+      internalID: 661423409957108010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Exclamation_01_01_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 111
+        width: 51
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e14a3a1144497d0800000000000000
+      internalID: -2912628216451293603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Exclamation_01_01_3
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 30
+        width: 66
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a83288d1e934ed0800000000000000
+      internalID: -2430925524174665076
       vertices: []
       indices: 
       edges: []
@@ -138,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sprocket_Throw_Idle_01_0: -297944002100602137
+      Exclamation_01_01_0: -6203540406112508040
+      Exclamation_01_01_1: 661423409957108010
+      Exclamation_01_01_2: -2912628216451293603
+      Exclamation_01_01_3: -2430925524174665076
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

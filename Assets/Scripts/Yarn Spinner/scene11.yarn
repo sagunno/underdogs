@@ -208,7 +208,7 @@ Benji: WHAT?!?! LEMME SEE!!!
         Benji: That would be nice…
         <<char_expression SceneController Cooper Cooper_Happy>>
         <<char_hop SceneController Cooper 15 0.3 false>>
-        Cooper: How about Daisy’s? If you two are down to split the fudge sundae!
+        Cooper: How about Daisy’s? They're open late.
         <<char_expression SceneController Benji Benji_Happy>>
         <<char_hop SceneController Benji 25 0.3 false>>
         Benji: I’M IN!!

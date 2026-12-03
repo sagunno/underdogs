@@ -22,7 +22,7 @@
 <<wait 1.5>>
 
 <<char_hop SceneController Benji 20 0.3 false>>
-Benji: Ooo I forgot to tell you. I got the new Dogémon game!
+Benji: Ooo I forgot to tell you. I got the new Dogemon game!
 
 <<char_hop SceneController Spot 20 0.3 false>>
 <<char_expression SceneController Spot Spot_Happy>>
@@ -36,11 +36,9 @@ Spot: Did it come with the code to get the Ultra Rare Golden Growler??
 Benji: You know it!
 
 <<char_hop SceneController Benji 25 0.3 false>>
-<<char_expression SceneController Benji Benji_Neutral>>
 Benji: AND! It comes with the Ancient Legendary Bone Crystal to max out its Ultimate Skill!
 
 <<bg_stop SceneController>>
-
 <<music_interrupt bully>>
 <<char_show SceneController Blitz>>
 <<char_move SceneController Blitz -450 0 1.5>>
@@ -71,6 +69,7 @@ Blitz: 3…
 <<char_hop SceneController Benji 25 0.3 false>>
 Benji: RUN SPOT RUN!!
 
+Blitz: 2…
 <<char_hide SceneController Benji>>
 <<play_minigame SceneController RunningGame>>
 
@@ -85,14 +84,11 @@ Benji: RUN SPOT RUN!!
     <<char_move SceneController Blitz -350 0 1.5>>
     <<char_shake SceneController Blitz 4 0.5 false>>
     Blitz: Guhhh.. *HUFF*
-    Blitz: You— You’re actually pretty fast?
-    Blitz: How–
-    <<char_hop SceneController Spot 20 0.3 false>>
-    <<char_expression SceneController Spot Spot_Happy>>
-    Spot: I'm just built different!
-    <<char_expression SceneController Spot Spot_Neutral>>
+    Blitz: You— You’re actually pretty fast...
+    <<char_expression SceneController Blitz Blitz_Flustered>>
     Blitz: Tch. Whatever, you’re good at running I guess…
     Blitz: Maybe he does have a chance after all…
+    <<char_expression SceneController Blitz Blitz_Angry>>
     Blitz: Ugh… I’m out of here. I don’t want to be seen with you two losers.
     <<char_move SceneController Blitz -1600 0 1.3>>
     <<char_hide SceneController Blitz>>
@@ -104,7 +100,7 @@ Benji: RUN SPOT RUN!!
 <<else>>
     <<char_place SceneController Spot 150 0>>
     <<char_place SceneController Blitz -900 0>>
-    <<char_expression SceneController Spot Spot_Neutral>>
+    <<char_expression SceneController Spot Spot_Sad>>
     <<char_expression SceneController Blitz Blitz_Smug>>
     <<char_move SceneController Blitz -150 0 0.4>>
     <<char_hop SceneController Blitz 20 0.3 false>>
@@ -120,9 +116,11 @@ Benji: RUN SPOT RUN!!
     <<char_show SceneController Benji>>
     <<char_move SceneController Benji -550 0 1.2>>
     <<char_shake SceneController Benji 6 0.5 false>>
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: *HUFF* *GASP* *COUGH*
     Blitz: Yeah… Benji too. You two are hopeless…
     <<char_hop SceneController Blitz 15 0.3 false>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Well that was fun! I’m out of here. See you losers!
     <<char_move SceneController Blitz -1600 0 1.3 false>>
     <<char_move SceneController Benji -150 0 1.5>>

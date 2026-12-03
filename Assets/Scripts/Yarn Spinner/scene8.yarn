@@ -70,9 +70,12 @@ Peanut: He’s really nice. I’m sure he’d share with you!
 
 <<char_expression SceneController Spot Spot_Neutral>>
 Spot: Aww… Who’s y–
+<<char_move SceneController Spot -600 0 0.5>>
+<<char_move SceneController Benji -200 0 0.5>>
+<<char_move SceneController Peanut 350 0 0.3>>
 
 <<char_show SceneController Sprocket>>
-<<char_move SceneController Sprocket 800 0 1.5>>
+<<char_move SceneController Sprocket 675 0 1.5>>
 
 <<char_expression SceneController Spot Spot_Nervous>>
 <<char_shake SceneController Spot 5 0.4 false>>
@@ -80,7 +83,7 @@ Sprocket: Peanut? Where did you run off to??
 
 <<char_expression SceneController Peanut Peanut_Happy>>
 <<char_hop SceneController Peanut 25 0.3 false>>
-<<char_move SceneController Peanut 680 0 0.5>>
+<<char_move SceneController Peanut 500 0 0.3>>
 Peanut: Sprocket!!
 
 <<char_hop SceneController Sprocket 15 0.3 false>>
@@ -112,7 +115,7 @@ Spot: Benji!
 
 Sprocket: Alright Peanut… Let’s get you back on the swings okay?
 
-Peanut: But I wanted mom to push me!
+Peanut: But I want mom to push me!
 
 <<char_expression SceneController Sprocket Sprocket_Neutral>>
 Sprocket: I told you pea… She’s working another shift. She won’t be home until Friday.
@@ -161,15 +164,14 @@ Cooper: Harness your anger! Anything that’s got you frustrated in life, pictur
 Benji: I’M PICTURING BLITZ!!
 
 <<char_expression SceneController Cooper Cooper_Hesitant>>
-Cooper: Good! But uh… Hitting people isn’t going to increase your chances of being on the team.
-
-<<char_expression SceneController Cooper Cooper_Neutral>>
 <<char_expression SceneController Benji Benji_Neutral>>
-Cooper: Alright, Spot. Do you want to start?
+Cooper: Oh uh... Right. Spot, do you want to start?
+<<char_expression SceneController Cooper Cooper_Neutral>>
 
 <<char_hop SceneController Spot 20 0.3 false>>
+<<char_expression SceneController Spot Spot_Serious>>
 Spot: I got this!
-
+<<char_expression SceneController Cooper Cooper_Happy>>
 Cooper: Just focus on the ball. When it’s right in front of you, time to swing!
 Cooper: Let’s give it a try!
 
@@ -185,6 +187,7 @@ Cooper: Let’s give it a try!
     <<char_hop SceneController Spot 20 0.3 false>>
     Spot: Thank you!
 <<else>>
+    <<char_expression SceneController Cooper Cooper_Neutral>>
     Cooper: Good! I know that was hard but don’t sweat it.
 <<endif>>
 <<char_expression SceneController Cooper Cooper_Neutral>>

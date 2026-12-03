@@ -89,24 +89,9 @@ Spot: Yeah. I have to defrost the steak before my mom gets home from work.
 <<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Ughhhhh… I wish I could have some steak… I don’t want to read!!
 
--> You can do it!
-    <<set $friendScore += 1>>
-    <<sfx_play goodchoice>>
+-> It’s not that much!
     <<char_expression SceneController Benji Benji_Neutral>>
-    <<char_expression SceneController Spot Spot_Serious>>
-    Spot: You can do it! Maybe if you finish fast enough, you can come over to have some.
-    <<char_expression SceneController Spot Spot_Neutral>>
-    Benji: Ughhhhhhhh… I don’t know if I’ll finish in time. I’ll probably fall asleep reading it again.
-    Benji: I guess 80 pages isn’t that much.
-    Spot: What page are you on?
-    Benji: I fell asleep on page… 5?
-    <<char_expression SceneController Spot Spot_Nervous>>
-    Spot: Oh… You better get on that, ASAP.
-    <<char_expression SceneController Spot Spot_Neutral>>
-    Benji: Yeahhh I know… Ughhhhh…
--> It’s not that much.
-    <<char_expression SceneController Benji Benji_Neutral>>
-    Spot: It’s not that much.
+    Spot: It’s not that much!
     <<char_shake SceneController Benji 8 0.4 false>>
     <<char_expression SceneController Benji Benji_Angry>>
     Benji: Ughhhh not that much for you!
@@ -121,6 +106,21 @@ Benji: Ughhhhh… I wish I could have some steak… I don’t want to read!!
     <<char_hop SceneController Benji 25 0.3 false>>
     Benji: I will!! Mark my words. I'll be done in an hour.
     <<char_expression SceneController Benji Benji_Neutral>>
+-> I think you got it!
+    <<set $friendScore += 1>>
+    <<sfx_play goodchoice>>
+    <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_expression SceneController Spot Spot_Serious>>
+    Spot: I think you can do it! Maybe if you finish fast enough, you can come over to have some.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    Benji: Ughhhhhhhh… I don’t know if I’ll finish in time. I’ll probably fall asleep reading it again.
+    Benji: I guess 80 pages isn’t that much.
+    Spot: What page are you on?
+    Benji: I fell asleep on page… 5?
+    <<char_expression SceneController Spot Spot_Nervous>>
+    Spot: Oh… You better get on that, ASAP.
+    <<char_expression SceneController Spot Spot_Neutral>>
+    Benji: Yeahhh I know… Ughhhhh…
 
 Benji: Well, I’ll see you tomorrow!! Hopefully Cooper can come with us to the park.
 Spot: Yeah let me know at school!

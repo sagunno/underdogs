@@ -1,5 +1,6 @@
 ﻿title: scene6
 ---
+<<declare $talkBack = false>>
 <<music_play towballnoon>>
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
@@ -78,43 +79,61 @@ Sprocket: That’s cute. Hope you stick to your words and you guys don’t chick
 Blitz: What will you do if only one of you makes the team?
 
 -> I would leave if Benji didn’t make it!
+    <<char_expression SceneController Spot Spot_Serious>>
     Spot: I would leave if Benji didn’t make it!
     <<char_hop SceneController Benji 15 0.25 false>>
+    <<char_expression SceneController Spot Spot_Neutral>>
     Benji: No, don't do that! I’d cheer for you from the stands!
     <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: Haha. I think you guys would be better cheering for us!
-    <<char_expression SceneController Sprocket Sprocket_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: As if either one of you could get a spot.
+    <<char_expression SceneController Sprocket Sprocket_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Neutral>>
 -> I would cheer Benji on!
     <<set $friendScore += 1>>
     <<sfx_play goodchoice>>
+    <<char_expression SceneController Spot Spot_Serious>>
     Spot: I would cheer Benji on!
     <<char_hop SceneController Benji 20 0.3 false>>
     <<char_expression SceneController Benji Benji_Happy>>
     Benji: And I’d do the same for Spot!
     <<char_expression SceneController Benji Benji_Neutral>>
+    <<char_expression SceneController Spot Spot_Neutral>>
     Sprocket: Haha. I’ll admit, you guys have good spirits. But that’s not enough to secure you a spot.
 
 <<char_expression SceneController Benji Benji_Neutral>>
 Sprocket: If one of you makes it, are you going to beg Coach Gus to be on the team?
 
 <<char_hop SceneController Blitz 20 0.3 false>>
+<<char_expression SceneController Blitz Blitz_Smug>>
 Blitz: Haha! I bet they would!
+<<char_expression SceneController Blitz Blitz_Neutral>>
 
 -> Is that how you got on the team?
-    <<set $friendScore += 1>>
-    <<sfx_play goodchoice>>
-    <<char_expression SceneController Spot Spot_Serious>>
+    <<set $friendScore -= 1>>
+    <<set $talkBack to true>>
     Spot: Is that how you got on the team?
     <<char_shake SceneController Blitz 8 0.4 false>>
-    Blitz: You think you’re so funny…
-    <<char_expression SceneController Sprocket Sprocket_Smug>>
+    <<char_expression SceneController Blitz Blitz_Angry>>
+    Blitz: You think you’re so funny… What's got you all confident?
+    Blitz: Look at yourself-- Benji, you have meatloaf all over your shirt!
+    <<char_expression SceneController Benji Benji_Disappointed>>
+    <<char_expression SceneController Spot Spot_Nervous>>
+    Benji: Wha-! Spot why didn't you say anything?!
+    <<char_expression SceneController Sprocket Sprocket_Neutral>>
+    <<char_expression SceneController Blitz Blitz_Neutral>>
     Sprocket: Blitz– Let them be. They’ll learn their lesson once we crush them on Saturday.
     <<char_shake SceneController Blitz 6 0.4 false>>
+    <<char_expression SceneController Blitz Blitz_Flustered>>
     Blitz: Grr.. Whatever.
+    <<char_expression SceneController Spot Spot_Serious>>
+    <<char_expression SceneController Blitz Blitz_Neutral>>
+    <<char_expression SceneController Benji Benji_Neutral>>
 -> Whatever..
-    <<char_expression SceneController Spot Spot_Sad>>
-    Spot: Whatever..
+    <<sfx_play goodchoice>>
+    <<set $friendScore += 1>>
+    Spot: Whatever...
     <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: That’s what I thought.
 
@@ -131,12 +150,16 @@ Sprocket: See you twerps later! HAHA!!
 <<char_hide SceneController Blitz>>
 <<music_resume>>
 
-<<char_expression SceneController Spot Spot_Serious>>
+<<char_expression SceneController Spot Spot_Sad>>
 Spot: The audacity of those two…
 
 <<char_expression SceneController Benji Benji_Disappointed>>
 <<char_shake SceneController Benji 6 0.4 false>>
-Benji: Now my meatloaf is cold…
+<<if $talkBack>> 
+Benji: Now my meatloaf is cold… And it's on my shirt! 
+<<else>>
+Benji: Now my meatloaf is cold… 
+<<endif>>
 
 <<char_expression SceneController Spot Spot_Neutral>>
 Spot: Mine was always cold.

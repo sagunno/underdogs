@@ -189,6 +189,7 @@ Benji: WHAT?!?! LEMME SEE!!!
     <<else>>
         // ===== ENDING 1: bad friend, bad skill (neither made it) =====
         <<char_expression SceneController Benji Benji_Angry>>
+        <<char_expression SceneController Cooper Cooper_Neutral>>
         <<char_shake SceneController Benji 10 0.4 false>>
         Benji: WHAT?!?! THIS IS AN OUTRAGE!!!
         <<char_expression SceneController Cooper Cooper_Sad>>

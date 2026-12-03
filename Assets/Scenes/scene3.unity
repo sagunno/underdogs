@@ -2545,6 +2545,8 @@ MonoBehaviour:
       sprite: {fileID: 21300000, guid: bd96c1e0fc0c840d3af4b6e892b1aca3, type: 3}
     - name: Blitz_Smug
       sprite: {fileID: 21300000, guid: aaf10ce5f7720402b8e7ef73e8b47938, type: 3}
+    - name: Blitz_Angry
+      sprite: {fileID: 21300000, guid: 9a013540441fb46668e1740ed7eba20b, type: 3}
   background: {fileID: 1207451449}
   backgrounds:
   - id: Bedroom

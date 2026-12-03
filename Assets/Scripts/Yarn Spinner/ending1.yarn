@@ -5,9 +5,9 @@
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Cooper>>
 
-<<char_place SceneController Spot -520 0>>
-<<char_place SceneController Benji -120 0>>
-<<char_place SceneController Cooper 400 0>>
+<<char_place SceneController Spot -420 30>>
+<<char_place SceneController Benji -50 120>>
+<<char_place SceneController Cooper 465 30>>
 
 <<char_expression SceneController Spot Spot_Neutral>>
 <<char_expression SceneController Benji Benji_Neutral>>
@@ -26,11 +26,11 @@
 <<char_shake SceneController Benji 10 0.4 false>>
 Benji: I can’t believe it… How did we not make the team!
 
-<<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_expression SceneController Cooper Cooper_Sad>>
 Cooper: I know… I’m sorry Ben. There’s always next year!
 
 <<char_expression SceneController Cooper Cooper_Neutral>>
-Cooper: You’ll be ahead of the game for next year. You only knew about tryouts a few days before, with little experience.
+Cooper: You’ll be ahead of the game next time. You only knew about tryouts a few days before, with little experience.
 
 <<char_expression SceneController Spot Spot_Sad>>
 Spot: I guess that’s true…
@@ -54,12 +54,13 @@ Cooper: They’ll leave you alone eventually, plus they have practice to distrac
 <<char_expression SceneController Cooper Cooper_Neutral>>
 Cooper: Maybe it’s a relief that you aren’t on the team!
 
+<<char_expression SceneController Spot Spot_Neutral>>
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: Yeah, we’re probably having more fun when it’s just us!
 
-<<char_expression SceneController Cooper Cooper_Happy>>
+<<char_expression SceneController Cooper Cooper_Sad>>
 <<char_hop SceneController Cooper 15 0.3 false>>
-Cooper: Ooo that sundae is huge!
+Cooper: Hey! You are all the fries!
 
 <<char_expression SceneController Benji Benji_Happy>>
 <<char_hop SceneController Benji 25 0.3 false>>
@@ -69,7 +70,7 @@ Benji: Don’t you dare touch it, Cooper! This is ours!
 <<char_shake SceneController Cooper 6 0.4 false>>
 Cooper: Jeez! Are you the one paying for it?
 
-<<char_expression SceneController Spot Spot_Neutral>>
+<<char_expression SceneController Spot Spot_Happy>>
 Spot: Haha it's okay, we can share.
 
 

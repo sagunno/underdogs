@@ -82,8 +82,8 @@ Spot: Aww… Who’s y–
 Sprocket: Peanut? Where did you run off to??
 
 <<char_expression SceneController Peanut Peanut_Happy>>
-<<char_hop SceneController Peanut 25 0.3 false>>
 <<char_move SceneController Peanut 500 0 0.3>>
+<<char_hop SceneController Peanut 25 0.3 false>>
 Peanut: Sprocket!!
 
 <<char_hop SceneController Sprocket 15 0.3 false>>
@@ -99,7 +99,7 @@ Sprocket: Oh, did you make a new fr–
 
 <<char_expression SceneController Sprocket Sprocket_Flustered>>
 <<char_shake SceneController Sprocket 6 0.4 false>>
-Sprocket: R-Right, um…
+Sprocket: Oh- R-Right, um…
 
 <<char_shake SceneController Spot 5 0.4 false>>
 Peanut: Oh! Do you know them big bro?
@@ -144,9 +144,11 @@ Benji: HEY!! COOPER!!
 
 Cooper: Ah! There you guys are.
 Cooper: Was that your friend just now?
-
-<<char_expression SceneController Spot Spot_Nervous>>
-Spot: I guess…?
+-> Yeah
+    Spot: Yeah, sort of?
+-> No...
+    <<char_expression SceneController Spot Spot_Nervous>>
+    Spot: No not really...
 
 <<char_expression SceneController Spot Spot_Neutral>>
 Cooper: Oh okay. Well, I have good news! You guys ready to pick up some bats?
@@ -156,6 +158,7 @@ Cooper: Oh okay. Well, I have good news! You guys ready to pick up some bats?
 Benji: YES!!!
 
 <<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Cooper Cooper_Happy>>
 Cooper: Alright! You know what helps me hit the ball real hard?
 Cooper: Harness your anger! Anything that’s got you frustrated in life, picture it as the ball.
 
@@ -165,7 +168,7 @@ Benji: I’M PICTURING BLITZ!!
 
 <<char_expression SceneController Cooper Cooper_Hesitant>>
 <<char_expression SceneController Benji Benji_Neutral>>
-Cooper: Oh uh... Right. Spot, do you want to start?
+Cooper: Oh uh... That's great. Spot, do you want to start?
 <<char_expression SceneController Cooper Cooper_Neutral>>
 
 <<char_hop SceneController Spot 20 0.3 false>>
@@ -214,6 +217,7 @@ Cooper: So how are you guys feeling about tryouts tomorrow?
 
 -> We got this!
     <<set $friendScore += 1>>
+    <<char_expression SceneController Spot Spot_Serious>>
     <<sfx_play goodchoice>>
     Spot: We got this!
     <<char_expression SceneController Benji Benji_Happy>>

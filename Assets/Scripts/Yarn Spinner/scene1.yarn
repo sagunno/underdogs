@@ -172,6 +172,7 @@ Spot: Aw man. My backpack...
 <<play_minigame SceneController BackPackGame>>
 <<char_hide SceneController Backpack>>
 
+<<char_expression SceneController Spot Spot_Neutral>>
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
 

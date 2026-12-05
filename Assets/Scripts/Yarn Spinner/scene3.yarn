@@ -1,5 +1,7 @@
 ﻿title: scene3
 ---
+<<declare $pantsGameWon = false>>
+
 <<music_play midnight>>
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
@@ -88,18 +90,27 @@ Blitz: What did you say?! Don’t you bring my mom into this!
 Students: *Gasp!!!*
 Spot: W-WHAT???
 
-<<char_hop SceneController Blitz 20 0.3 false>>
-<<char_move SceneController Blitz 650 0 1.5 false>>
-<<char_move SceneController Benji -1500 0 1.5 false>>
-<<char_expression SceneController Blitz Blitz_Smug>>
-Blitz: HAHA!! Look at him!!
+<<play_minigame SceneController PantsGame>>
 
-<<char_move SceneController Spot -800 0 1 false>>
-Spot: Benji!!
-<<char_shake SceneController Spot 8 0.4 false>>
-<<char_move SceneController Spot -500 0 1 false>>
-<<char_expression SceneController Spot Spot_Pantsed_Sad>>
-Spot: Why are you guys so mean?! What did we do to you?!
+<<if $pantsGameWon>>
+    <<char_expression SceneController Spot Spot_Sad>>
+    Spot: Benji…!
+    <<char_move SceneController Benji -1500 0 1.5 false>>
+    Spot: You guys are so mean… We didn’t do anything!
+<<else>>
+    <<char_expression SceneController Spot Spot_Pantsed_Sad>>
+    <<char_hop SceneController Blitz 20 0.3 false>>
+    <<char_move SceneController Blitz 650 0 1.5 false>>
+    <<char_move SceneController Benji -1500 0 1.5 false>>
+    <<char_expression SceneController Blitz Blitz_Smug>>
+    Blitz: HAHA!! Look at him!!
+
+    <<char_move SceneController Spot -800 0 1 false>>
+    Spot: Benji!!
+    <<char_shake SceneController Spot 8 0.4 false>>
+    <<char_move SceneController Spot -500 0 1 false>>
+    Spot: Why are you guys so mean?! What did we do to you?!
+<<endif>>
 
 <<fade_out SceneController 1>>
 
@@ -124,7 +135,7 @@ Spot: But Benji would never do that!
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: I need to give it my all. I need to stand up to them. For both Benji and I!
 <<char_expression SceneController Spot Spot_Neutral>>
-Spot: Once I get some actual sleep… 
+Spot: Once I get some actual sleep…
 
 <<music_stop 1>>
 <<fade_out SceneController 1>>

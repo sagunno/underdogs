@@ -18,6 +18,8 @@ public class BattingGamePlayer : MonoBehaviour
     [Min(0f)] public float shakeFrequency;
     [Min(0f)] public float dividerWidth;
 
+    [SerializeField] private BattingSpriteAnimation spotAnimation;
+
     private Camera gameCamera;
     private float chargeStartedAt;
     private bool charging;
@@ -62,6 +64,9 @@ public class BattingGamePlayer : MonoBehaviour
         if (mouse == null || gameManager == null || !gameManager.CanCharge ||
             Time.timeScale <= 0f)
         {
+            if (charging)
+                spotAnimation?.ReturnToIdle();
+
             charging = false;
             return;
         }
@@ -70,6 +75,7 @@ public class BattingGamePlayer : MonoBehaviour
         {
             chargeStartedAt = Time.time;
             charging = true;
+            spotAnimation?.BeginWindUp(fullChargeTime);
         }
 
         if (!charging)
@@ -79,12 +85,20 @@ public class BattingGamePlayer : MonoBehaviour
         {
             float releasedCharge = Charge;
             charging = false;
+            spotAnimation?.Release();
             gameManager.Swing(releasedCharge);
         }
         else if (!mouse.leftButton.isPressed)
         {
             charging = false;
+            spotAnimation?.ReturnToIdle();
         }
+    }
+
+    private void OnDisable()
+    {
+        charging = false;
+        spotAnimation?.ReturnToIdle();
     }
 
     // Draw the bar above Spot with a divider at each grade threshold.
@@ -136,8 +150,4 @@ public class BattingGamePlayer : MonoBehaviour
             Texture2D.whiteTexture);
     }
 
-    private void OnDisable()
-    {
-        charging = false;
-    }
 }

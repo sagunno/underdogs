@@ -65,5 +65,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 17cf1374ba72b7c4e8e99a27d491a892
+  - enabled: 1
+    path: Assets/Scenes/PantsGame.unity
+    guid: 32bf5d22ca1707e4fbd7b98e4ce8eba6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

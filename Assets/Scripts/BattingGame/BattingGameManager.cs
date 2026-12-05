@@ -23,6 +23,7 @@ public class BattingGameManager : MonoBehaviour
     [Header("Pitch Timing")]
     [Min(0f)] public float pitchDelay;
     [Min(0f)] public float readyDuration;
+    [SerializeField, Min(0f)] private float ballReleaseDelay = 0.2f;
     [Min(0f)] public float pitchDuration;
     [Min(0f)] public float resultDuration;
 
@@ -63,6 +64,8 @@ public class BattingGameManager : MonoBehaviour
     [Min(1)] public int strongHitsToWin;
     [Min(0f)] public float finishDelay;
 
+    [SerializeField] private BattingSpriteAnimation pitcherAnimation;
+
     public bool CanCharge => isActiveAndEnabled && !roundOver;
     public float GoodCharge => good.minimumCharge;
     public float GreatCharge => great.minimumCharge;
@@ -73,6 +76,7 @@ public class BattingGameManager : MonoBehaviour
     {
         Waiting,
         Ready,
+        WindUp,
         Pitching,
         Result
     }
@@ -106,14 +110,10 @@ public class BattingGameManager : MonoBehaviour
             hitPoint == null || hitZone == null || fieldGround == null ||
             gameCamera == null)
         {
-            Debug.LogError(
-                "Assign the batting references and tag the camera MainCamera.", this);
+            Debug.LogError("Assign the batting references");
             enabled = false;
             return;
         }
-
-        if (!hitZone.OverlapPoint(hitPoint.position))
-            Debug.LogWarning("Place Hit Point inside Hit Zone.", this);
 
         player.gameManager = this;
         StoryState.Storage.SetValue("$battingGood", false);
@@ -154,6 +154,18 @@ public class BattingGameManager : MonoBehaviour
                 break;
 
             case Phase.Ready:
+                if (pitcherAnimation != null && pitcherAnimation.isActiveAndEnabled)
+                {
+                    pitcherAnimation.Release();
+                    phase = Phase.WindUp;
+                    phaseTimer = ballReleaseDelay;
+                    break;
+                }
+
+                ThrowBall();
+                break;
+
+            case Phase.WindUp:
                 ThrowBall();
                 break;
 

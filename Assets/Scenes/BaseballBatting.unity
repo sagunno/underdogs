@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 327383744}
   - component: {fileID: 327383745}
   - component: {fileID: 327383743}
+  - component: {fileID: 327383746}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -159,6 +160,7 @@ MonoBehaviour:
   shakePixels: 4
   shakeFrequency: 20
   dividerWidth: 0
+  spotAnimation: {fileID: 327383746}
 --- !u!4 &327383744
 Transform:
   m_ObjectHideFlags: 0
@@ -168,7 +170,7 @@ Transform:
   m_GameObject: {fileID: 327383742}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.92, y: -0.98, z: 0}
+  m_LocalPosition: {x: -4.84, y: -0.98, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1.4773}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -235,6 +237,31 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &327383746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327383742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6f82a56250c98478ca7e7716afeaa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattingSpriteAnimation
+  spriteRenderer: {fileID: 327383745}
+  idleFrames:
+  - {fileID: 21300000, guid: 10d8ba897be374ed583a476bc58c7351, type: 3}
+  - {fileID: 21300000, guid: de05fbed668324cb7a1f914f2bce01f0, type: 3}
+  windUpFrames:
+  - {fileID: 21300000, guid: 7bc219376b3284a638c8757113680fc6, type: 3}
+  - {fileID: 21300000, guid: 9cdf164094ba248cb84d01c83b30c863, type: 3}
+  - {fileID: 21300000, guid: 6c528f629024446bdb9bbaab01cb0e79, type: 3}
+  releaseFrames:
+  - {fileID: 21300000, guid: 5c6e7eb52320a4cbab6070cb0a2733b0, type: 3}
+  - {fileID: 21300000, guid: 2c1f89cafc05c4ab4aa66e98af6f8243, type: 3}
+  idleFrameTime: 0.5
+  releaseFrameTime: 0.1
 --- !u!1 &475250533
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,6 +299,7 @@ MonoBehaviour:
   fieldGround: {fileID: 1797068974}
   pitchDelay: 2
   readyDuration: 0.6
+  ballReleaseDelay: 0.45
   pitchDuration: 1.2
   resultDuration: 3
   ok:
@@ -316,6 +344,7 @@ MonoBehaviour:
   totalPitches: 10
   strongHitsToWin: 4
   finishDelay: 1
+  pitcherAnimation: {fileID: 504627604}
 --- !u!4 &475250535
 Transform:
   m_ObjectHideFlags: 0
@@ -342,6 +371,7 @@ GameObject:
   - component: {fileID: 504627602}
   - component: {fileID: 504627601}
   - component: {fileID: 504627603}
+  - component: {fileID: 504627604}
   m_Layer: 0
   m_Name: PitchPoint
   m_TagString: Untagged
@@ -418,7 +448,7 @@ Transform:
   m_GameObject: {fileID: 504627600}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.5, y: -0.8, z: 0}
+  m_LocalPosition: {x: 4.8, y: -0.8, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -470,6 +500,32 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 12, y: 18.6}
   m_EdgeRadius: 0
+--- !u!114 &504627604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504627600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6f82a56250c98478ca7e7716afeaa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattingSpriteAnimation
+  spriteRenderer: {fileID: 504627601}
+  idleFrames:
+  - {fileID: 21300000, guid: 935b0d3d6fb744d17806fac62c4b5878, type: 3}
+  - {fileID: 21300000, guid: 6ac772bcf69504e2084aaa572fe68551, type: 3}
+  - {fileID: 21300000, guid: 7acce4845114d4940969b064a5375999, type: 3}
+  - {fileID: 21300000, guid: 00ba3d10f605440da989f8ecb3c6c446, type: 3}
+  windUpFrames: []
+  releaseFrames:
+  - {fileID: 21300000, guid: b0cc39d9799cf46b1910925623eb4adc, type: 3}
+  - {fileID: 21300000, guid: 2874c54db08254930afdb90ce453b46e, type: 3}
+  - {fileID: 21300000, guid: 5f87a4f2e99b540499b834404f9614d4, type: 3}
+  - {fileID: 21300000, guid: 5f87a4f2e99b540499b834404f9614d4, type: 3}
+  idleFrameTime: 0.2
+  releaseFrameTime: 0.15
 --- !u!1 &691516515
 GameObject:
   m_ObjectHideFlags: 0
@@ -557,7 +613,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.64, y: 0.68, z: 0}
-  m_LocalScale: {x: 1.1140623, y: 1.1140623, z: 1.1140623}
+  m_LocalScale: {x: 1.0615454, y: 1.0615454, z: 1.0615454}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -648,7 +704,7 @@ Transform:
   m_GameObject: {fileID: 1466750313}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.31, y: -1.25, z: 0}
+  m_LocalPosition: {x: -4.23, y: -1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

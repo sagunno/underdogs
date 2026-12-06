@@ -18,18 +18,24 @@ public class BattingGamePlayer : MonoBehaviour
     [Min(0f)] public float shakeFrequency;
     [Min(0f)] public float dividerWidth;
 
+    [Header("Spot Animation")]
     [SerializeField] private BattingSpriteAnimation spotAnimation;
+
+    [Header("Overcharge Sprite Shake")]
+    [SerializeField] private Transform spotVisual;
+    [SerializeField, Min(0f)] private float spriteShakeDistance = 0.05f;
 
     private Camera gameCamera;
     private float chargeStartedAt;
     private bool charging;
+    private Vector3 spotVisualStart;
+    private bool hasSpotVisualStart;
 
     private float HeldTime => charging ? Time.time - chargeStartedAt : 0f;
     private float OverchargeStart => fullChargeTime + fullPowerHoldTime;
     private bool IsOvercharging => charging && HeldTime > OverchargeStart;
 
     // Charge fills, holds at full power, then drains during overcharge.
-
     public float Charge
     {
         get
@@ -53,10 +59,15 @@ public class BattingGamePlayer : MonoBehaviour
     private void Start()
     {
         gameCamera = Camera.main;
+
+        if (spotVisual != null)
+        {
+            spotVisualStart = spotVisual.localPosition;
+            hasSpotVisualStart = true;
+        }
     }
 
     // Hold left mouse to charge. Release to swing once.
-
     private void Update()
     {
         Mouse mouse = Mouse.current;
@@ -95,14 +106,34 @@ public class BattingGamePlayer : MonoBehaviour
         }
     }
 
+    // Shake the sprite around its original position during overcharge.
+    private void LateUpdate()
+    {
+        if (!hasSpotVisualStart || spotVisual == null)
+            return;
+
+        float offsetX = 0f;
+
+        if (IsOvercharging && Time.timeScale > 0f)
+        {
+            float overchargeTime = HeldTime - OverchargeStart;
+            float wave = Mathf.Sin(overchargeTime * shakeFrequency * 2f * Mathf.PI);
+            offsetX = wave * spriteShakeDistance;
+        }
+
+        spotVisual.localPosition = spotVisualStart + Vector3.right * offsetX;
+    }
+
     private void OnDisable()
     {
         charging = false;
         spotAnimation?.ReturnToIdle();
+
+        if (hasSpotVisualStart && spotVisual != null)
+            spotVisual.localPosition = spotVisualStart;
     }
 
     // Draw the bar above Spot with a divider at each grade threshold.
-
     private void OnGUI()
     {
         if (!charging || gameCamera == null || gameManager == null ||
@@ -149,5 +180,4 @@ public class BattingGamePlayer : MonoBehaviour
             new Rect(dividerX, y, dividerWidth, barSize.y),
             Texture2D.whiteTexture);
     }
-
 }

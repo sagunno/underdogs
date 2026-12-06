@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class RunningGameManager : MonoBehaviour
 {
@@ -23,6 +25,11 @@ public class RunningGameManager : MonoBehaviour
     [Header("Start Protection")]
     [Min(0f)] public float protectionDuration = 3f;
 
+    [Header("Finish Run-Out")]
+    [SerializeField] private Image whiteFade;
+    [SerializeField, Min(0f)] private float maxRunOutTime = 3f;
+    [SerializeField, Min(0f)] private float whiteFadeTime = 0.45f;
+
     public bool IsPlaying { get; private set; }
 
     private float promptTimer;
@@ -30,6 +37,7 @@ public class RunningGameManager : MonoBehaviour
     private float protectionEndsAt;
     private bool expectA;
     private bool promptVisible;
+    private bool finishing;
 
     private void Start()
     {
@@ -46,6 +54,12 @@ public class RunningGameManager : MonoBehaviour
         if (player == null || chaser == null || finishLine == null)
             return;
 
+        if (whiteFade != null)
+        {
+            whiteFade.color = new Color(1f, 1f, 1f, 0f);
+            whiteFade.raycastTarget = false;
+        }
+
         StoryState.Storage.SetValue("$runningWon", false);
 
         player.StartRunning();
@@ -56,7 +70,7 @@ public class RunningGameManager : MonoBehaviour
 
     private void Update()
     {
-        if (!IsPlaying || Time.timeScale <= 0f)
+        if (!IsPlaying || finishing || Time.timeScale <= 0f)
             return;
 
         UpdatePrompt();
@@ -70,7 +84,7 @@ public class RunningGameManager : MonoBehaviour
         }
 
         if (player.transform.position.x >= finishLine.position.x)
-            FinishGame(true);
+            StartCoroutine(PlayFinishSequence());
     }
 
     // Handle key presses and prompt timing.
@@ -136,6 +150,73 @@ public class RunningGameManager : MonoBehaviour
         float longestDelay = Mathf.Max(shortestDelay, maximumDelay);
 
         delayTimer = Random.Range(shortestDelay, longestDelay);
+    }
+
+    // Freeze the camera and let both characters run out of the shot.
+    private IEnumerator PlayFinishSequence()
+    {
+        finishing = true;
+        promptVisible = false;
+
+        if (gameCamera != null &&
+            gameCamera.TryGetComponent(out RunningCameraFollow cameraFollow))
+        {
+            cameraFollow.enabled = false;
+        }
+
+        // The race already moved both characters on the finish frame.
+        yield return null;
+
+        float elapsed = 0f;
+
+        while (elapsed < maxRunOutTime && !BothRunnersOffScreen())
+        {
+            MoveRunnersPastFinish();
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (whiteFade != null)
+        {
+            elapsed = 0f;
+
+            while (elapsed < whiteFadeTime)
+            {
+                MoveRunnersPastFinish();
+                elapsed += Time.deltaTime;
+
+                float alpha = Mathf.Clamp01(elapsed / whiteFadeTime);
+                whiteFade.color = new Color(1f, 1f, 1f, alpha);
+
+                yield return null;
+            }
+
+            whiteFade.color = Color.white;
+            yield return null;
+        }
+
+        FinishGame(true);
+    }
+
+    private void MoveRunnersPastFinish()
+    {
+        if (Time.timeScale <= 0f)
+            return;
+
+        // Remove Spot's finish-line clamp for the exit shot.
+        player.MovePlayer(float.PositiveInfinity);
+        chaser.MoveChaser(player);
+    }
+
+    private bool BothRunnersOffScreen()
+    {
+        if (gameCamera == null)
+            return false;
+
+        float spotX = gameCamera.WorldToViewportPoint(player.transform.position).x;
+        float blitzX = gameCamera.WorldToViewportPoint(chaser.transform.position).x;
+
+        return spotX > 1.1f && blitzX > 1.1f;
     }
 
     // Save the result and resume the story.

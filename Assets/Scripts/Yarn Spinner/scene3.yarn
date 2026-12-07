@@ -87,7 +87,6 @@ Blitz: What did you say?! Don’t you bring my mom into this!
 <<char_hop SceneController Benji 20 0.3 false>>
 
 <<char_expression SceneController Spot Spot_Pantsed_Shock>>
-Students: *Gasp!!!*
 Spot: W-WHAT???
 
 <<play_minigame SceneController PantsGame>>

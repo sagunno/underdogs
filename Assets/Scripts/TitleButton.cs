@@ -8,6 +8,12 @@ public class TitleButton : MonoBehaviour
     [SerializeField] private string firstStoryScene;
     [SerializeField] private Button continueButton;
 
+    [Header("Settings menu")]
+    [SerializeField] private GameObject settingsPanel;
+
+    [Header("Credits menu")]
+    [SerializeField] private GameObject creditsPanel;
+
     [Header("Fade out when a button is clicked")]
     [SerializeField] private GameObject blackFade;
     [SerializeField] private float fadeSeconds = 1.5f;
@@ -20,6 +26,14 @@ public class TitleButton : MonoBehaviour
         // Grey out Continue when so save
         if (continueButton != null)
             continueButton.interactable = StorySave.HasSave;
+
+        // Settings always starts closed
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        // Credits too
+        if (creditsPanel != null)
+            creditsPanel.SetActive(false);
     }
 
     public void NewGame()
@@ -62,6 +76,63 @@ public class TitleButton : MonoBehaviour
 
         Time.timeScale = 1f;
         StartCoroutine(FadeAndLoad(scene));
+    }
+
+    // close close close
+    public void QuitGame()
+    {
+        if (leaving)
+            return;
+
+        Application.Quit();
+    }
+
+    //for the gear button (settings)
+    public void OpenSettings()
+    {
+        if (leaving || settingsPanel == null)
+            return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(clickSoundId);
+
+        settingsPanel.SetActive(true);
+    }
+
+    // the x on the gear button closes ts)
+    public void CloseSettings()
+    {
+        if (settingsPanel == null)
+            return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(clickSoundId);
+
+        settingsPanel.SetActive(false);
+    }
+
+    // same shi but credits yo
+    public void OpenCredits()
+    {
+        if (leaving || creditsPanel == null)
+            return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(clickSoundId);
+
+        creditsPanel.SetActive(true);
+    }
+
+    // blah blah blah
+    public void CloseCredits()
+    {
+        if (creditsPanel == null)
+            return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(clickSoundId);
+
+        creditsPanel.SetActive(false);
     }
 
     // Fades the screen to black and the music out together, then loads the scene

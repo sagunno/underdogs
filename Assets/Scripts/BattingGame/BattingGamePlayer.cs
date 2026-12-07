@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class BattingGamePlayer : MonoBehaviour
 {
@@ -12,11 +13,14 @@ public class BattingGamePlayer : MonoBehaviour
     [Range(0f, 1f)] public float minimumOverchargePower;
 
     [Header("Charge Bar")]
-    public Vector2 barSize;
-    public float barHeight;
+    [SerializeField] private RectTransform barRoot;
+    [SerializeField] private Image fillImage;
+    [SerializeField] private Color fillColor = Color.white;
+    [SerializeField] private Color overchargeColor = Color.red;
+    [Tooltip("Good, Great, Excellent, Perfect markers, in that order. Optional.")]
+    [SerializeField] private RectTransform[] dividers;
     [Min(0f)] public float shakePixels;
     [Min(0f)] public float shakeFrequency;
-    [Min(0f)] public float dividerWidth;
 
     [Header("Spot Animation")]
     [SerializeField] private BattingSpriteAnimation spotAnimation;
@@ -25,7 +29,7 @@ public class BattingGamePlayer : MonoBehaviour
     [SerializeField] private Transform spotVisual;
     [SerializeField, Min(0f)] private float spriteShakeDistance = 0.05f;
 
-    private Camera gameCamera;
+    private Vector2 barStart;
     private float chargeStartedAt;
     private bool charging;
     private Vector3 spotVisualStart;
@@ -58,12 +62,16 @@ public class BattingGamePlayer : MonoBehaviour
 
     private void Start()
     {
-        gameCamera = Camera.main;
-
         if (spotVisual != null)
         {
             spotVisualStart = spotVisual.localPosition;
             hasSpotVisualStart = true;
+        }
+
+        if (barRoot != null)
+        {
+            barStart = barRoot.anchoredPosition;
+            PlaceDividers();
         }
     }
 
@@ -71,8 +79,9 @@ public class BattingGamePlayer : MonoBehaviour
     private void Update()
     {
         Mouse mouse = Mouse.current;
+        Keyboard keyboard = Keyboard.current;
 
-        if (mouse == null || gameManager == null || !gameManager.CanCharge ||
+        if ((mouse == null && keyboard == null) || gameManager == null || !gameManager.CanCharge ||
             Time.timeScale <= 0f)
         {
             if (charging)
@@ -82,7 +91,14 @@ public class BattingGamePlayer : MonoBehaviour
             return;
         }
 
-        if (mouse.leftButton.wasPressedThisFrame)
+        bool pressed = (mouse != null && mouse.leftButton.wasPressedThisFrame) ||
+                       (keyboard != null && keyboard.spaceKey.wasPressedThisFrame);
+        bool released = (mouse != null && mouse.leftButton.wasReleasedThisFrame) ||
+                        (keyboard != null && keyboard.spaceKey.wasReleasedThisFrame);
+        bool held = (mouse != null && mouse.leftButton.isPressed) ||
+                    (keyboard != null && keyboard.spaceKey.isPressed);
+
+        if (pressed && !charging)
         {
             chargeStartedAt = Time.time;
             charging = true;
@@ -92,14 +108,15 @@ public class BattingGamePlayer : MonoBehaviour
         if (!charging)
             return;
 
-        if (mouse.leftButton.wasReleasedThisFrame)
+        if (released)
         {
             float releasedCharge = Charge;
             charging = false;
+            AudioManager.Instance.PlaySfx("woosh");
             spotAnimation?.Release();
             gameManager.Swing(releasedCharge);
         }
-        else if (!mouse.leftButton.isPressed)
+        else if (!held)
         {
             charging = false;
             spotAnimation?.ReturnToIdle();
@@ -109,6 +126,8 @@ public class BattingGamePlayer : MonoBehaviour
     // Shake the sprite around its original position during overcharge.
     private void LateUpdate()
     {
+        UpdateBar();
+
         if (!hasSpotVisualStart || spotVisual == null)
             return;
 
@@ -131,53 +150,54 @@ public class BattingGamePlayer : MonoBehaviour
 
         if (hasSpotVisualStart && spotVisual != null)
             spotVisual.localPosition = spotVisualStart;
+
+        if (barRoot != null)
+            barRoot.gameObject.SetActive(false);
     }
 
-    // Draw the bar above Spot with a divider at each grade threshold.
-    private void OnGUI()
+    // Show the bar while charging, fill it, and shake it during overcharge.
+    private void UpdateBar()
     {
-        if (!charging || gameCamera == null || gameManager == null ||
-            !gameManager.CanCharge || Time.timeScale <= 0f)
-        {
-            return;
-        }
-
-        Vector3 position = transform.position + Vector3.up * barHeight;
-        Vector3 screen = gameCamera.WorldToScreenPoint(position);
-
-        if (screen.z <= 0f)
+        if (barRoot == null || fillImage == null)
             return;
 
-        float x = screen.x - barSize.x / 2f;
-        float y = Screen.height - screen.y - barSize.y / 2f;
+        barRoot.gameObject.SetActive(charging);
+
+        if (!charging)
+            return;
+
         bool overcharging = IsOvercharging;
+        float shake = overcharging
+            ? Mathf.Sin(Time.time * shakeFrequency * 2f * Mathf.PI) * shakePixels
+            : 0f;
 
-        if (overcharging)
-            x += Mathf.Sin(Time.time * shakeFrequency * 2f * Mathf.PI) * shakePixels;
-
-        Color previousColor = GUI.color;
-        Texture2D pixel = Texture2D.whiteTexture;
-
-        GUI.color = Color.black;
-        GUI.DrawTexture(new Rect(x, y, barSize.x, barSize.y), pixel);
-
-        GUI.color = overcharging ? Color.red : Color.white;
-        GUI.DrawTexture(new Rect(x, y, barSize.x * Charge, barSize.y), pixel);
-
-        GUI.color = Color.gray;
-        DrawDivider(x, y, gameManager.GoodCharge);
-        DrawDivider(x, y, gameManager.GreatCharge);
-        DrawDivider(x, y, gameManager.ExcellentCharge);
-        DrawDivider(x, y, gameManager.PerfectCharge);
-
-        GUI.color = previousColor;
+        fillImage.fillAmount = Charge;
+        fillImage.color = overcharging ? overchargeColor : fillColor;
+        barRoot.anchoredPosition = barStart + Vector2.right * shake;
     }
 
-    private void DrawDivider(float x, float y, float threshold)
+    // Slide each marker along the bar to its grade threshold.
+    private void PlaceDividers()
     {
-        float dividerX = x + barSize.x * threshold;
-        GUI.DrawTexture(
-            new Rect(dividerX, y, dividerWidth, barSize.y),
-            Texture2D.whiteTexture);
+        if (gameManager == null || dividers == null)
+            return;
+
+        float[] thresholds =
+        {
+            gameManager.GoodCharge,
+            gameManager.GreatCharge,
+            gameManager.ExcellentCharge,
+            gameManager.PerfectCharge
+        };
+
+        for (int i = 0; i < dividers.Length && i < thresholds.Length; i++)
+        {
+            if (dividers[i] == null)
+                continue;
+
+            dividers[i].anchorMin = new Vector2(thresholds[i], dividers[i].anchorMin.y);
+            dividers[i].anchorMax = new Vector2(thresholds[i], dividers[i].anchorMax.y);
+            dividers[i].anchoredPosition = new Vector2(0f, dividers[i].anchoredPosition.y);
+        }
     }
 }

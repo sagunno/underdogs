@@ -34,6 +34,11 @@ Benji: Urghhhh…
 <<char_shake SceneController Spot 6 0.4 false>>
 Spot: Meatloaf again… It looks like slop…
 
+<<sfx_play pasystem>>
+<<char_hop SceneController Spot 20 0.3 false>>
+<<char_hop SceneController Benji 20 0.3 false>>
+<<wait 2>>
+
 PA System: Good afternoon Houndsville Middle School! Hope everyone’s having a great HUMP DAY!!
 PA System: Just a reminder! Tryouts for our one and only boy’s baseball team is this Saturday at noon!
 
@@ -79,6 +84,7 @@ Sprocket: That’s cute. Hope you stick to your words and you guys don’t chick
 Blitz: What will you do if only one of you makes the team?
 
 -> I would leave if Benji didn’t make it!
+    <<sfx_play badchoice>>
     <<char_expression SceneController Spot Spot_Serious>>
     Spot: I would leave if Benji didn’t make it!
     <<char_hop SceneController Benji 15 0.25 false>>
@@ -111,6 +117,7 @@ Blitz: Haha! I bet they would!
 <<char_expression SceneController Blitz Blitz_Neutral>>
 
 -> Is that how you got on the team?
+    <<sfx_play badchoice>>
     <<set $friendScore -= 1>>
     <<set $talkBack to true>>
     Spot: Is that how you got on the team?

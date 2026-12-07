@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,9 @@ public class BattingGameManager : MonoBehaviour
         [Range(0f, 1f)] public float minimumCharge;
         [Min(0f)] public float horizontalSpeed;
         public float liftSpeed;
+        public Color color = new Color(0.2f, 0.2f, 0.2f, 1f);
+        public string sound;
+        public bool showCutIn;
     }
 
     [Header("References")]
@@ -28,29 +32,24 @@ public class BattingGameManager : MonoBehaviour
     [Min(0f)] public float resultDuration;
 
     [Header("Hit Grades")]
-    public HitSettings ok = new HitSettings();
-    public HitSettings good = new HitSettings();
+    public HitSettings ok = new HitSettings { sound = "weakhit" };
+    public HitSettings good = new HitSettings { sound = "weakhit" };
     public HitSettings great = new HitSettings();
-    public HitSettings excellent = new HitSettings();
-    public HitSettings perfect = new HitSettings();
+    public HitSettings excellent = new HitSettings { color = new Color(0.2f, 0.75f, 0.3f, 1f), sound = "stronghit", showCutIn = true };
+    public HitSettings perfect = new HitSettings { color = new Color(0.2f, 0.75f, 0.3f, 1f), sound = "stronghit", showCutIn = true };
 
-    [Header("PNG Images")]
-    public Texture2D readyImage;
-    public Texture2D okImage;
-    public Texture2D goodImage;
-    public Texture2D greatImage;
-    public Texture2D excellentImage;
-    public Texture2D perfectImage;
-    public Texture2D missImage;
-
-    [Header("Popup Layout")]
-    public Vector2 imageSize;
+    [Header("Popups")]
+    public HitPopup resultPopupPrefab;
+    public HitPopup readyPopupPrefab;
     [Min(0f)] public float popupDuration;
     [Min(0f)] public float resultWorldHeight;
-    public Vector2 readyOffset;
-    [Min(0f)] public float popupMinDistance;
-    [Min(0f)] public float popupMaxDistance;
-    [Min(0)] public int popupFontSize;
+    [Min(0f)] public float popupScatter = 0.5f;
+    public Vector2 readyWorldOffset;
+    public CutInAnimation cutInAnimation;
+    public Color missColor = new Color(0.85f, 0.15f, 0.15f, 1f);
+
+    [Header("Pitch Counter")]
+    public TMP_Text pitchesLeftText;
 
     [Header("Camera Shake")]
     [Min(0f)] public float regularCameraShake;
@@ -63,6 +62,7 @@ public class BattingGameManager : MonoBehaviour
     [Min(1)] public int totalPitches;
     [Min(1)] public int strongHitsToWin;
     [Min(0f)] public float finishDelay;
+    public string resultVariable = "$battingGood";
 
     [SerializeField] private BattingSpriteAnimation pitcherAnimation;
 
@@ -86,12 +86,6 @@ public class BattingGameManager : MonoBehaviour
     private Camera gameCamera;
     private BattingGameBall currentBall;
 
-    private Texture2D resultImage;
-    private string resultText;
-    private Vector2 popupOffset;
-    private float popupTimer;
-    private GUIStyle popupStyle;
-
     private float cameraShakeStartedAt;
     private float cameraShakeStrength;
     private Vector3 cameraShakeOffset;
@@ -99,6 +93,8 @@ public class BattingGameManager : MonoBehaviour
     private int pitchesDone;
     private int strongHits;
     private bool roundOver;
+    private bool lastHitHadCutIn;
+    private int pitchesThrown;
 
     // Setup and pitch cycle
 
@@ -116,18 +112,17 @@ public class BattingGameManager : MonoBehaviour
         }
 
         player.gameManager = this;
-        StoryState.Storage.SetValue("$battingGood", false);
+        StoryState.Storage.SetValue(resultVariable, false);
 
         phase = Phase.Waiting;
         phaseTimer = pitchDelay;
+        ShowPitchesLeft();
     }
 
     private void Update()
     {
         if (Time.timeScale <= 0f)
             return;
-
-        popupTimer = Mathf.Max(0f, popupTimer - Time.deltaTime);
 
         if (roundOver)
             return;
@@ -151,6 +146,11 @@ public class BattingGameManager : MonoBehaviour
             case Phase.Waiting:
                 phase = Phase.Ready;
                 phaseTimer = readyDuration;
+                AudioManager.Instance.PlaySfx("bark");
+
+                if (readyPopupPrefab != null)
+                    Instantiate(readyPopupPrefab, pitchPoint.position + (Vector3)readyWorldOffset, Quaternion.identity).Show("READY!", readyDuration);
+
                 break;
 
             case Phase.Ready:
@@ -185,6 +185,14 @@ public class BattingGameManager : MonoBehaviour
         currentBall = Instantiate(ballPrefab, pitchPoint.position, Quaternion.identity);
         currentBall.Initialize(this, hitPoint.position, pitchDuration);
         phase = Phase.Pitching;
+        pitchesThrown++;
+        ShowPitchesLeft();
+    }
+
+    private void ShowPitchesLeft()
+    {
+        if (pitchesLeftText != null)
+            pitchesLeftText.text = ": " + Mathf.Max(0, totalPitches - pitchesThrown);
     }
 
     // The hit zone decides contact. Released charge decides the grade.
@@ -203,20 +211,19 @@ public class BattingGameManager : MonoBehaviour
         charge = Mathf.Clamp01(charge);
 
         if (charge >= perfect.minimumCharge)
-            ApplyHit(perfect, perfectImage, "PERFECT", true, perfectCameraShake);
+            ApplyHit(perfect, "PERFECT", true, perfectCameraShake);
         else if (charge >= excellent.minimumCharge)
-            ApplyHit(excellent, excellentImage, "EXCELLENT", true, excellentCameraShake);
+            ApplyHit(excellent, "EXCELLENT", true, excellentCameraShake);
         else if (charge >= great.minimumCharge)
-            ApplyHit(great, greatImage, "GREAT", true, regularCameraShake);
+            ApplyHit(great, "GREAT", true, regularCameraShake);
         else if (charge >= good.minimumCharge)
-            ApplyHit(good, goodImage, "GOOD", false, regularCameraShake);
+            ApplyHit(good, "GOOD", false, regularCameraShake);
         else
-            ApplyHit(ok, okImage, "OK", false, regularCameraShake);
+            ApplyHit(ok, "OK", false, regularCameraShake);
     }
 
     private void ApplyHit(
         HitSettings settings,
-        Texture2D image,
         string label,
         bool strongHit,
         float shakeStrength)
@@ -226,7 +233,21 @@ public class BattingGameManager : MonoBehaviour
             settings.liftSpeed,
             fieldGround.position.y);
 
-        ShowResult(image, label);
+        ShowResult(label, settings.color);
+
+        if (!string.IsNullOrEmpty(settings.sound))
+            AudioManager.Instance.PlaySfx(settings.sound);
+
+        bool playCutIn = settings.showCutIn && !lastHitHadCutIn;
+        lastHitHadCutIn = playCutIn;
+
+        if (playCutIn)
+        {
+            AudioManager.Instance.PlaySfx("superpositive");
+
+            if (cutInAnimation != null)
+                cutInAnimation.Play();
+        }
 
         cameraShakeStartedAt = Time.time;
         cameraShakeStrength = Mathf.Max(regularCameraShake, shakeStrength);
@@ -255,11 +276,13 @@ public class BattingGameManager : MonoBehaviour
         currentBall.Miss();
         currentBall = null;
 
-        ShowResult(missImage, "MISS");
+        ShowResult("MISS", missColor);
+        lastHitHadCutIn = false;
+        AudioManager.Instance.PlaySfx("badchoice");
         RecordPitch(false);
     }
 
-    // Great, Excellent, and Perfect count toward the Yarn win.
+    // yarn winnn state for story graa
 
     private void RecordPitch(bool strongHit)
     {
@@ -294,7 +317,7 @@ public class BattingGameManager : MonoBehaviour
         if (delay > 0f)
             yield return new WaitForSeconds(delay);
 
-        StoryState.Storage.SetValue("$battingGood", won);
+        StoryState.Storage.SetValue(resultVariable, won);
 
         StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
         if (storyMinigame != null)
@@ -341,63 +364,15 @@ public class BattingGameManager : MonoBehaviour
         cameraShakeStrength = 0f;
     }
 
-    // Popups use the camera's unshaken position for their screen placement.
-
-    private void ShowResult(Texture2D image, string label)
+    private void ShowResult(string label, Color color)
     {
-        resultImage = image;
-        resultText = label;
-        popupTimer = popupDuration;
+        if (resultPopupPrefab == null)
+            return;
 
         float angle = Random.Range(0f, Mathf.PI);
-        float distance = Random.Range(popupMinDistance, popupMaxDistance);
-        popupOffset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
-    }
+        Vector3 scatter = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * Random.Range(popupScatter * 0.5f, popupScatter);
+        Vector3 position = player.transform.position + Vector3.up * resultWorldHeight + scatter;
 
-    private void OnGUI()
-    {
-        if (!isActiveAndEnabled || gameCamera == null)
-            return;
-
-        if (!roundOver && phase == Phase.Ready && readyImage != null)
-            DrawPopup(readyImage, null, pitchPoint.position, readyOffset);
-
-        if (popupTimer <= 0f || player == null)
-            return;
-
-        Vector3 position = player.transform.position + Vector3.up * resultWorldHeight;
-        DrawPopup(resultImage, resultText, position, popupOffset);
-    }
-
-    private void DrawPopup(
-        Texture2D image, string label, Vector3 position, Vector2 offset)
-    {
-        Vector3 screen = gameCamera.WorldToScreenPoint(position + cameraShakeOffset);
-        if (screen.z <= 0f)
-            return;
-
-        Rect rect = new Rect(
-            screen.x + offset.x - imageSize.x / 2f,
-            Screen.height - screen.y - offset.y - imageSize.y / 2f,
-            imageSize.x,
-            imageSize.y);
-
-        if (image != null)
-        {
-            GUI.DrawTexture(rect, image, ScaleMode.ScaleToFit, true);
-            return;
-        }
-
-        if (popupStyle == null)
-        {
-            popupStyle = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleCenter,
-                fontStyle = FontStyle.Bold
-            };
-        }
-
-        popupStyle.fontSize = popupFontSize;
-        GUI.Label(rect, label, popupStyle);
+        Instantiate(resultPopupPrefab, position, Quaternion.identity).Show(label, popupDuration, color);
     }
 }

@@ -47,6 +47,9 @@ MonoBehaviour:
   defaultBox: {fileID: 21300000, guid: 600aa2a1d26f2eb41ae3bd10c372613a, type: 3}
   defaultNameColor: {r: 1, g: 1, b: 1, a: 1}
   choicesSpeaker: Spot
+  nextButtonSprite: {fileID: 5377394364116594699, guid: af43b2f206a437c41ba19dd462d33e3b, type: 3}
+  nextButtonSize: {x: 80, y: 80}
+  nextButtonOffset: {x: -25.4, y: 25}
   boxes:
   - speaker: Spot
     aliases: []
@@ -67,11 +70,11 @@ MonoBehaviour:
   - speaker: Cooper
     aliases: []
     box: {fileID: 21300000, guid: 5b7d52ca02b4b9e4cba0068fe88bc7ef, type: 3}
-    nameColor: {r: 0.8632076, g: 0.92704403, b: 1, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
   - speaker: Peanut
     aliases: []
     box: {fileID: 21300000, guid: 05b8b854aeadd48458a50790cc5dd6a7, type: 3}
-    nameColor: {r: 1, g: 0.701961, b: 0.85098, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
   - speaker: Coach Gus
     aliases: []
     box: {fileID: 21300000, guid: 2a02017992ea1d942882dfff9248eeb5, type: 3}

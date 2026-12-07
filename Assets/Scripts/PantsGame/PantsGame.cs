@@ -155,6 +155,7 @@ public class PantsGameController : MonoBehaviour
                 return;
 
             grabbed = true;
+            AudioManager.Instance.PlaySfx("rustle");
             grabOffsetY = point.y - top.position.y;
         }
 

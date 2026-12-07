@@ -5,20 +5,20 @@
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Cooper>>
 
-<<char_place SceneController Spot -520 0>>
-<<char_place SceneController Benji -120 0>>
-<<char_place SceneController Cooper 400 0>>
+<<char_place SceneController Spot -420 30>>
+<<char_place SceneController Benji -50 120>>
+<<char_place SceneController Cooper 465 30>>
 
 <<char_expression SceneController Spot Spot_Neutral>>
 <<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Cooper Cooper_Neutral>>
 
-<<wait 1>>
-<<fade_in SceneController 1.5>>
-
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
 <<char_show SceneController Cooper>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
 
 <<wait 1>>
 
@@ -65,7 +65,14 @@ Benji: Yeah! I wanna practice our skills in the backyard and get ahead of the te
 <<char_expression SceneController Cooper Cooper_Happy>>
 Cooper: Haha! Okay you two…
 
+<<fade_out SceneController 1>>
 <<char_hide SceneController Cooper>>
+<<bg_change SceneController Backyard>>
+<<extra_hide SceneController table>>
+<<char_place SceneController Spot -300 0>>
+<<char_place SceneController Benji 100 0>>
+<<wait 0.5>>
+<<fade_in SceneController 1>>
 
 <<char_expression SceneController Spot Spot_Happy>>
 Spot: Woahhh Benji! Look at that sunset!
@@ -127,6 +134,9 @@ Spot: Okay!!
 <<music_stop 1.5>>
 <<fade_out SceneController 1.5>>
 <<wait 0.5>>
+
+<<load_story_scene SceneController EndCredits>>
+<<stop>>
 
 <<stop>>
 ===

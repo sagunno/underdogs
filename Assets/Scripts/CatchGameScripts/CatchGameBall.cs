@@ -8,7 +8,9 @@ public class CatchGameBall : MonoBehaviour
     public float nearSize;
 
     public float missSpeed;
+    public float spinSpeed = 360f;
 
+    private SpriteRenderer spriteRenderer;
     private CatchGamePlayer player;
     private CatchGameManager gameManager;
 
@@ -18,6 +20,11 @@ public class CatchGameBall : MonoBehaviour
     private float travelTimer;
     private bool missed;
     private bool caught;
+
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     public void Initialize(
         CatchGamePlayer catchingPlayer,
@@ -34,6 +41,9 @@ public class CatchGameBall : MonoBehaviour
         caught = false;
 
         SetSize(farSize);
+
+        // Start at a random angle so every ball looks different.
+        transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
     }
 
     void Update()
@@ -45,6 +55,9 @@ public class CatchGameBall : MonoBehaviour
         {
             return;
         }
+
+        // SPIN IN THE AIR BITCH!!!!
+        transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
 
         // A missed ball falls away.
         if (missed)
@@ -103,6 +116,8 @@ public class CatchGameBall : MonoBehaviour
 
     void SetSize(float size)
     {
-        transform.localScale = new Vector3(size, size, 1f);
+        // Divide by the sprite's width so any sprite ends up the same on-screen size.
+        float scale = size / spriteRenderer.sprite.bounds.size.x;
+        transform.localScale = new Vector3(scale, scale, 1f);
     }
 }

@@ -14,11 +14,11 @@
 <<char_expression SceneController Blitz Blitz_Neutral>>
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
+<<bg_scroll SceneController -0.09>>
 
 <<wait 1>>
 <<fade_in SceneController 1.5>>
 
-<<bg_scroll SceneController -0.09>>
 <<wait 1.5>>
 
 <<char_hop SceneController Benji 20 0.3 false>>

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,8 +14,17 @@ public class Backpackgame : MonoBehaviour
     [Header("Return to Story")]
     [SerializeField] private StoryMinigame storyMinigame;
     [SerializeField] private string returnSceneName;
+    [Tooltip("Seconds to wait after the last item is packed before returning to the story")]
+    [SerializeField] private float finishDelay = 1.5f;
+
+    [Header("Hover Feedback")]
+    [Tooltip("1 = normal size, 1.08 = 8% bigger while the mouse is over an item")]
+    [SerializeField] private float hoverScale = 1.08f;
+    [Tooltip("Higher = snappier, lower = floatier")]
+    [SerializeField] private float hoverSpeed = 12f;
 
     private readonly List<Collider2D> unpackedItems = new List<Collider2D>();
+    private readonly Dictionary<Collider2D, Vector3> baseScales = new Dictionary<Collider2D, Vector3>();
 
     private Collider2D draggedItem;
     private Vector3 startingPosition;
@@ -39,6 +49,7 @@ public class Backpackgame : MonoBehaviour
                     !unpackedItems.Contains(item))
                 {
                     unpackedItems.Add(item);
+                    baseScales[item] = item.transform.localScale;
                 }
             }
         }
@@ -68,6 +79,8 @@ public class Backpackgame : MonoBehaviour
 
         Vector2 screenPosition = mouse.position.ReadValue();
 
+        UpdateHover(screenPosition);
+
         if (draggedItem == null && mouse.leftButton.wasPressedThisFrame)
             TryPickUp(screenPosition);
 
@@ -87,6 +100,36 @@ public class Backpackgame : MonoBehaviour
         {
             ReturnDraggedItem();
         }
+    }
+
+    // the item under the mouse (or the one being dragged) grows a little, the rest ease back to normal!!! yayyyy!!!
+    private void UpdateHover(Vector2 screenPosition)
+    {
+        Collider2D hovered = draggedItem != null ? draggedItem : ItemUnderMouse(screenPosition);
+        float t = 1f - Mathf.Exp(-hoverSpeed * Time.deltaTime);
+
+        foreach (Collider2D item in unpackedItems)
+        {
+            float target = item == hovered ? hoverScale : 1f;
+            item.transform.localScale = Vector3.Lerp(item.transform.localScale, baseScales[item] * target, t);
+        }
+    }
+
+    // same check TryPickUp uses, so the item that grows is the one you would pick up
+    private Collider2D ItemUnderMouse(Vector2 screenPosition)
+    {
+        foreach (Collider2D item in unpackedItems)
+        {
+            Plane itemPlane = new Plane(Vector3.forward, item.transform.position);
+
+            if (TryGetWorldPoint(screenPosition, itemPlane, out Vector3 point) &&
+                item.OverlapPoint(point))
+            {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     private void TryPickUp(Vector2 screenPosition)
@@ -126,9 +169,10 @@ public class Backpackgame : MonoBehaviour
         draggedItem = null;
         unpackedItems.Remove(packedItem);
         packedItem.gameObject.SetActive(false);
+        AudioManager.Instance.PlaySfx("rustle");
 
         if (unpackedItems.Count == 0)
-            FinishGame();
+            StartCoroutine(FinishAfterDelay());
     }
 
     private bool TryGetWorldPoint(
@@ -161,6 +205,13 @@ public class Backpackgame : MonoBehaviour
     }
 
     // Return through the story system or load a scene for standalone testing.
+    private IEnumerator FinishAfterDelay()
+    {
+        finished = true;
+        yield return new WaitForSeconds(finishDelay);
+        FinishGame();
+    }
+
     private void FinishGame()
     {
         finished = true;

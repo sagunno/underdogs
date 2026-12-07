@@ -4,6 +4,7 @@
 <<char_hide SceneController Spot>>
 <<char_hide SceneController Benji>>
 <<char_hide SceneController Cooper>>
+<<char_hide SceneController bat>>
 
 <<char_place SceneController Spot -1600 0>>
 <<char_place SceneController Benji -1600 0>>
@@ -50,10 +51,13 @@ Benji: COOPER!!!
 <<char_expression SceneController Cooper Cooper_Hesitant>>
 Cooper: Woah! Help me with the equipment, would you?
 <<char_expression SceneController Cooper Cooper_Neutral>>
+<<char_attach SceneController bat Benji 95 -10 5>>
+<<char_show SceneController bat>>
 <<char_move SceneController Benji 0 0 0.5>>
 <<char_hop SceneController Benji 30 0.3>>
 <<char_hop SceneController Benji 30 0.3>>
 <<char_hop SceneController Benji 30 0.3>>
+<<char_rumble SceneController bat 0>>
 Spot: Woah there Benji!
 
 <<char_expression SceneController Spot Spot_Nervous>>
@@ -99,6 +103,7 @@ Cooper hands spot a glove. He readies his stance and tosses the ball in the air.
 Spot: Hit me!!
 
 <<play_minigame SceneController CatchGame>>
+<<char_hide SceneController bat>>
 
 <<if $catchPracticeGood>>
     <<set $skillScore += 1>>
@@ -123,9 +128,6 @@ Spot: Hit me!!
 <<endif>>
 <<char_expression SceneController Cooper Cooper_Neutral>>
 Cooper: Alright, let's regroup you two!
-
-<<char_move SceneController Spot -400 -60 0.4 false>>
-<<char_move SceneController Benji 0 -60 0.4>>
 
 Cooper: So tell me about these kids that have been picking on you.
 

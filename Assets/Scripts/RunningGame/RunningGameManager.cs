@@ -29,6 +29,7 @@ public class RunningGameManager : MonoBehaviour
     [SerializeField] private Image whiteFade;
     [SerializeField, Min(0f)] private float maxRunOutTime = 3f;
     [SerializeField, Min(0f)] private float whiteFadeTime = 0.45f;
+    [SerializeField, Min(0f)] private float finishDelay = 1f;
 
     public bool IsPlaying { get; private set; }
 
@@ -58,6 +59,8 @@ public class RunningGameManager : MonoBehaviour
         {
             whiteFade.color = new Color(1f, 1f, 1f, 0f);
             whiteFade.raycastTarget = false;
+            if (whiteFade.TryGetComponent(out CanvasGroup group))
+                group.alpha = 1f;
         }
 
         StoryState.Storage.SetValue("$runningWon", false);
@@ -127,9 +130,14 @@ public class RunningGameManager : MonoBehaviour
         bool correctKey = expectA ? pressedA && !pressedD : pressedD && !pressedA;
 
         if (correctKey)
+        {
             player.CorrectPress();
+            AudioManager.Instance.PlaySfx("goodchoice");
+        }
         else
+        {
             ApplyMomentumPenalty();
+        }
 
         SchedulePrompt();
     }
@@ -137,6 +145,8 @@ public class RunningGameManager : MonoBehaviour
     // Apply speed loss only after the protection period.
     private void ApplyMomentumPenalty()
     {
+        AudioManager.Instance.PlaySfx("badchoice");
+
         if (Time.time >= protectionEndsAt)
             player.LoseMomentum();
     }
@@ -195,6 +205,8 @@ public class RunningGameManager : MonoBehaviour
             yield return null;
         }
 
+        yield return new WaitForSeconds(finishDelay);
+
         FinishGame(true);
     }
 
@@ -241,7 +253,7 @@ public class RunningGameManager : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!IsPlaying || !promptVisible || gameCamera == null || player == null)
+        if (PauseMenu.IsOpen || !IsPlaying || !promptVisible || gameCamera == null || player == null)
             return;
 
         Texture2D image = expectA ? aImage : dImage;

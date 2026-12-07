@@ -62,12 +62,14 @@ public class BenjiAcornAI : MonoBehaviour
             swingRemaining = reactionTime;
             recoveryRemaining = recoveryTime;
             UpdatePose();
+            AudioManager.Instance.PlaySfx("weakhit");
             return true;
         }
 
         // A new bonk refreshes the hurt pose, even if Benji is already hurt.
         hurtRemaining = hurtTime;
         UpdatePose();
+        AudioManager.Instance.PlaySfx("womp");
         return false;
     }
 

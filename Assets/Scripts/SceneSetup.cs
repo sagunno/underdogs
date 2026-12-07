@@ -30,6 +30,10 @@ public class SceneSetup : MonoBehaviour
         if (!dialogueRunner.DialoguePresenters.Contains(speakerBox))
             dialogueRunner.DialoguePresenters = dialogueRunner.DialoguePresenters.Append(speakerBox);
 
+        // these lines bypass the esq keycode clashing with our FUCKAHHH pause bruh
+        foreach (Yarn.Unity.LineAdvancerInput.KeyCodes keys in dialogueRunner.GetComponentsInChildren<Yarn.Unity.LineAdvancerInput.KeyCodes>(true))
+            keys.nextLineKeyCode = KeyCode.None;
+
         string scene = gameObject.scene.name;
         string node = StorySave.RestoreIfRequested(scene, startNode);
 

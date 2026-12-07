@@ -30,14 +30,26 @@ public class TitleScreenManager : MonoBehaviour
     [Tooltip("Tick this to make layers move WITH the mouse instead of against it")]
     [SerializeField] private bool moveWithMouse = false;
 
+    [Header("Sprite animation (swaps frames on a timer)")]
+    [Tooltip("The sprite in the scene that gets its image swapped")]
+    [SerializeField] private SpriteRenderer animatedSprite;
+    [Tooltip("The frames in order. Loops back to the first one at the end")]
+    [SerializeField] private Sprite[] frames;
+    [SerializeField] private float secondsPerFrame = 0.25f;
+
     private readonly Dictionary<Transform, Vector2> startAnchored = new Dictionary<Transform, Vector2>();
     private readonly Dictionary<Transform, Vector3> startLocal = new Dictionary<Transform, Vector3>();
     private Vector2 look;   // smoothed mouse offset, -1 to 1 on each axis
+    private int frameIndex;
+    private float frameTimer;
 
     private void Start()
     {
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayMusic(musicId, 0f);   // 0 = no fade, starts instantly
+
+        if (frames != null && frames.Length > 0)
+            SetFrame(frames[0]);
 
         Remember(titleImage);
         if (layers != null)
@@ -99,12 +111,36 @@ public class TitleScreenManager : MonoBehaviour
             }
         }
 
-        //title isn't in the parallax list: it just floats
         if (!titleHandled && titleImage != null)
         {
             bool isUI = titleImage is RectTransform;
             Place(titleImage, Vector2.up * (wave * (isUI ? uiDistance : worldDistance)));
         }
+
+        AnimateFrames();
+    }
+
+    // yayyy
+    private void AnimateFrames()
+    {
+        if (frames == null || frames.Length < 2)
+            return;
+
+        float interval = Mathf.Max(0.02f, secondsPerFrame);
+        frameTimer += Time.unscaledDeltaTime;
+
+        if (frameTimer < interval)
+            return;
+
+        frameTimer -= interval;
+        frameIndex = (frameIndex + 1) % frames.Length;
+        SetFrame(frames[frameIndex]);
+    }
+
+    private void SetFrame(Sprite sprite)
+    {
+        if (animatedSprite != null)
+            animatedSprite.sprite = sprite;
     }
 
     private void Place(Transform t, Vector2 offset)

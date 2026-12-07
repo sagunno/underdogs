@@ -38,6 +38,7 @@ Spot: Yeah, it’s been like 30 seconds.
 Benji: Do you think we’ve improved at all?
 
 -> Sort of.
+    <<sfx_play badchoice>>
     Spot: Sort of.
     Benji: Are you sure?
     <<char_expression SceneController Benji Benji_Disappointed>>

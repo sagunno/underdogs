@@ -24,6 +24,7 @@ public class DialogueSpeakerBox : DialoguePresenterBase
         optionsBackground = FindBackground("Options Presenter");
         nameText = FindNameText();
         FindOptionsNameText();
+        SetUpNextButton();
 
         if (lineBackground == null)
             Debug.LogWarning("DialogueSpeakerBox: couldn't find \"Line Presenter/Background\". Name tags won't change.");
@@ -78,6 +79,58 @@ public class DialogueSpeakerBox : DialoguePresenterBase
 
         if (optionsNameText == null)
             Debug.LogWarning("DialogueSpeakerBox: the Options Presenter has no last line name text, so choices can't show Spot's name.");
+    }
+
+    // reskined continue button!! GRAAA
+    private void SetUpNextButton()
+    {
+        DialogueBoxManager? boxes = DialogueBoxManager.Instance;
+        if (boxes == null || boxes.nextButtonSprite == null || lineBackground == null)
+            return;
+
+        Button? button = FindContinueButton();
+        if (button == null)
+        {
+            Debug.LogWarning("DialogueSpeakerBox: couldn't find the Continue Button, so the next button art won't be used.");
+            return;
+        }
+
+        // hang it off the box itself so it follows the box's corner
+        RectTransform rect = (RectTransform)button.transform;
+        rect.SetParent(lineBackground.rectTransform, false);
+        rect.anchorMin = new Vector2(1f, 0f);
+        rect.anchorMax = new Vector2(1f, 0f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = boxes.nextButtonSize;
+        rect.anchoredPosition = boxes.nextButtonOffset;
+        rect.SetAsLastSibling();
+
+        Image? image = button.GetComponent<Image>();
+        if (image != null)
+        {
+            image.sprite = boxes.nextButtonSprite;
+            image.color = Color.white;
+            image.preserveAspect = true;
+        }
+
+        // no color tint (hover is handled by HoverFeedback!!!)
+        button.transition = Selectable.Transition.None;
+
+        //add dat shiii
+        if (button.GetComponent<HoverFeedback>() == null)
+            button.gameObject.AddComponent<HoverFeedback>();
+    }
+
+    // finds the triangle by name (the choice buttons are different objects)
+    private Button? FindContinueButton()
+    {
+        foreach (Button b in GetComponentsInChildren<Button>(true))
+        {
+            if (b.name == "Continue Button")
+                return b;
+        }
+
+        return null;
     }
 
     public override YarnTask OnDialogueStartedAsync() => YarnTask.CompletedTask;

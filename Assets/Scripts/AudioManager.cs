@@ -40,6 +40,10 @@ public class AudioManager : MonoBehaviour
     public float defaultFade = 1.5f;
     public float interruptFade = 0.6f;
 
+    // where the volume sliders' values are remembered between sessions
+    private const string MusicVolumeKey = "Underdogs.MusicVolume";
+    private const string SfxVolumeKey = "Underdogs.SfxVolume";
+
     private AudioSource mainSource;
     private AudioSource interruptSource;
     private AudioSource sfxSource;
@@ -83,6 +87,10 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         gameObject.name = "AudioManager";
         DontDestroyOnLoad(gameObject);
+
+        // volume the player picked last time (if they never touched it, the Inspector values stay)
+        musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, musicVolume);
+        sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, sfxVolume);
 
         mainSource = CreateSource(true);
         interruptSource = CreateSource(true);
@@ -167,6 +175,27 @@ public class AudioManager : MonoBehaviour
         }
 
         sfxSource.PlayOneShot(sound.clip, sound.volume * sfxVolume * Mathf.Clamp01(volume));
+    }
+
+    // the settings menu sliders call these (value is 0 to 1)!!!
+    public void SetMusicVolume(float value)
+    {
+        musicVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(MusicVolumeKey, musicVolume);
+
+        // change what is playing right now (a paused track picks the new volume up when it resumes)
+        if (currentSound != null && mainSource.isPlaying)
+            mainSource.volume = TargetVolume(currentSound);
+
+        Sound interruptSound = Find(musicLookup, interruptId);
+        if (interrupted && interruptSound != null && interruptSource.isPlaying)
+            interruptSource.volume = TargetVolume(interruptSound);
+    }
+
+    public void SetSfxVolume(float value)
+    {
+        sfxVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(SfxVolumeKey, sfxVolume);
     }
 
     // yarn commands!!!

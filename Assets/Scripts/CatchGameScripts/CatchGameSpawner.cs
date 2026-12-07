@@ -17,6 +17,8 @@ public class CatchGameSpawner : MonoBehaviour
     [Header("Thrower Animation")]
     public SpriteRenderer throwerRenderer;
     public Sprite idleImage;
+    public Sprite[] idleFrames;
+    public float idleFrameTime = 0.2f;
     public Sprite throwFrame1;
     public Sprite throwFrame2;
     public Sprite throwFrame3;
@@ -24,16 +26,20 @@ public class CatchGameSpawner : MonoBehaviour
 
     private float spawnTimer;
     private float animationTimer;
+    private float idleTimer;
     private bool throwing;
     private int currentFrame;
 
     void Start()
     {
-        ShowFrame(idleImage);
+        ShowIdle();
     }
 
     void Update()
     {
+        if (!throwing)
+            AnimateIdle();
+
         if (gameManager == null || !gameManager.IsPlaying)
             return;
 
@@ -88,11 +94,30 @@ public class CatchGameSpawner : MonoBehaviour
             else
             {
                 throwing = false;
+                idleTimer = 0f;
 
                 SpawnBall();
-                ShowFrame(idleImage);
+                ShowIdle();
             }
         }
+    }
+
+    // Loop the idle frames while waiting between throws.
+    private void AnimateIdle()
+    {
+        if (idleFrames == null || idleFrames.Length == 0)
+            return;
+
+        idleTimer += Time.deltaTime;
+
+        int index = Mathf.FloorToInt(idleTimer / Mathf.Max(idleFrameTime, 0.01f)) % idleFrames.Length;
+        ShowFrame(idleFrames[index]);
+    }
+
+    private void ShowIdle()
+    {
+        bool hasFrames = idleFrames != null && idleFrames.Length > 0;
+        ShowFrame(hasFrames ? idleFrames[0] : idleImage);
     }
 
     private void ShowFrame(Sprite image)
@@ -121,10 +146,11 @@ public class CatchGameSpawner : MonoBehaviour
     {
         spawnTimer = 0f;
         animationTimer = 0f;
+        idleTimer = 0f;
         currentFrame = 0;
         throwing = false;
 
-        ShowFrame(idleImage);
+        ShowIdle();
 
         CatchGameBall[] balls = GetComponentsInChildren<CatchGameBall>(true);
 

@@ -113,6 +113,7 @@ Blitz: HAH!! Are you two thinking of trying out for the baseball team?!
     <<char_expression SceneController Sprocket Sprocket_Smug>>
     Sprocket: Let's see if you can prove us wrong next week!! HAHA!!
 -> No…
+    <<sfx_play badchoice>>
     <<set $confident = false>>
     <<char_expression SceneController Spot Spot_Nervous>>
     Spot: No… we were talking about… uhh…
@@ -192,6 +193,7 @@ Benji: I can’t stand the older kids!! They’re so awful for no reason!!
     Spot: It can’t be that hard. We’ll put in some training after school this week like you said and–
     <<char_expression SceneController Benji Benji_Neutral>>
 -> I know…
+    <<sfx_play badchoice>>
     <<char_expression SceneController Benji Benji_Neutral>>
     Spot: I know…
     Benji: They’re just trying to put us down.
@@ -206,6 +208,9 @@ Benji: I can’t stand the older kids!! They’re so awful for no reason!!
 
 <<char_hop SceneController Spot 15 0.3 false>>
 <<char_expression SceneController Spot Spot_Nervous>>
+<<char_hop SceneController Benji 15 0.3 false>>
+<<sfx_play schoolbell>>
+<<wait 1.7>>
 Spot: Shoot! We better head to class.
 
 <<char_shake SceneController Benji 12 0.3 false>>
@@ -224,7 +229,7 @@ Benji: I’M ON MY WAY!! BYE SPOT!!
 
 Spot: Bye Benji!! See you after school!
 
-<<char_move SceneController Spot -1400 0 1>>
+<<char_move SceneController Spot 1400 0 1>>
 <<char_hide SceneController Spot>>
 
 <<music_stop>>

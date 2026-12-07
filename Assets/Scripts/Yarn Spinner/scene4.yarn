@@ -85,6 +85,7 @@ Benji: Huh? Are you sure? You look kind of tired…
     <<char_expression SceneController Benji Benji_Happy>>
     Benji: Yay! See you Spot!
 -> I’m fine
+    <<sfx_play badchoice>>
     Spot: I’m fine.
     Benji: Oh okay… Well Cooper agreed to help us train.
     Benji: Do you think you’ll have the energy?

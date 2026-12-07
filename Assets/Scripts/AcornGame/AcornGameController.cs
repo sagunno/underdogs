@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,7 @@ public class AcornGameController : MonoBehaviour
     [SerializeField, Min(0f)] private float timeBetweenThrows;
     [SerializeField, Min(0.01f)] private float burstWindow;
     [SerializeField, Min(0f)] private float reloadTime;
+    [SerializeField, Min(0f)] private float finishDelay = 1f;
 
     [Header("Held Acorn")]
     [SerializeField, Min(0f)] private float bobHeight;
@@ -48,9 +50,7 @@ public class AcornGameController : MonoBehaviour
             !benji.IsReacting)
         {
             finished = true;
-
-            if (storyMinigame != null)
-                storyMinigame.FinishMinigame(true);
+            StartCoroutine(FinishAfterDelay());
 
             return;
         }
@@ -96,6 +96,14 @@ public class AcornGameController : MonoBehaviour
             acornPrefab, throwOrigin.position, Quaternion.identity, transform);
 
         acorn.Launch(benji, OnAcornFinished);
+    }
+
+    private IEnumerator FinishAfterDelay()
+    {
+        yield return new WaitForSeconds(finishDelay);
+
+        if (storyMinigame != null)
+            storyMinigame.FinishMinigame(true);
     }
 
     private void OnAcornFinished()

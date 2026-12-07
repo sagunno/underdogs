@@ -13,12 +13,12 @@
 <<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Cooper Cooper_Neutral>>
 
-<<wait 1>>
-<<fade_in SceneController 1.5>>
-
 <<char_show SceneController Spot>>
 <<char_show SceneController Benji>>
 <<char_show SceneController Cooper>>
+
+<<wait 1>>
+<<fade_in SceneController 1.5>>
 
 <<wait 1>>
 
@@ -60,7 +60,7 @@ Benji: Yeah, we’re probably having more fun when it’s just us!
 
 <<char_expression SceneController Cooper Cooper_Sad>>
 <<char_hop SceneController Cooper 15 0.3 false>>
-Cooper: Hey! You are all the fries!
+Cooper: Hey! You ate all the fries!
 
 <<char_expression SceneController Benji Benji_Happy>>
 <<char_hop SceneController Benji 25 0.3 false>>
@@ -77,6 +77,9 @@ Spot: Haha it's okay, we can share.
 <<music_stop 1.5>>
 <<fade_out SceneController 1.5>>
 <<wait 0.5>>
+
+<<load_story_scene SceneController EndCredits>>
+<<stop>>
 
 <<stop>>
 ===

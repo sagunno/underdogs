@@ -35,8 +35,7 @@ Benji: Okay! This stick is the bat!
 <<char_hop SceneController Spot 15 0.3 false>>
 Spot: Alright! First pitch of the night… Here it comes!
 
-sagunn: yo chud insert acorn shi here bra
-// ermm waiting for acorn minigme
+<<play_minigame SceneController AcornGame>>
 
 <<char_expression SceneController Spot Spot_Nervous>>
 Spot: Are you okay?
@@ -70,9 +69,9 @@ Peanut: He’s really nice. I’m sure he’d share with you!
 
 <<char_expression SceneController Spot Spot_Neutral>>
 Spot: Aww… Who’s y–
-<<char_move SceneController Spot -600 0 0.5>>
-<<char_move SceneController Benji -200 0 0.5>>
-<<char_move SceneController Peanut 350 0 0.3>>
+<<char_move SceneController Spot -600 0 0.5 false>>
+<<char_move SceneController Benji -200 0 0.5 false>>
+<<char_move SceneController Peanut 350 0 0.3 false>>
 
 <<char_show SceneController Sprocket>>
 <<char_move SceneController Sprocket 675 0 1.5>>
@@ -175,7 +174,8 @@ Cooper: Oh uh... That's great. Spot, do you want to start?
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: I got this!
 <<char_expression SceneController Cooper Cooper_Happy>>
-Cooper: Just focus on the ball. When it’s right in front of you, time to swing!
+Cooper: A little tip, try to focus on me before the ball.
+Cooper: When you see me start rearing for a pitch, start preparing a swing!
 Cooper: Let’s give it a try!
 
 <<play_minigame SceneController BaseballBatting>>
@@ -202,13 +202,18 @@ Cooper: Did you see that Benji? Think you’re ready?
 <<char_expression SceneController Benji Benji_Realistic>>
 Benji: I was born ready.
 
-sagunn: filler filler spot watches as benji tries to bat and fails or whatever we gotta find a way to comm that
-<<wait 1>>
+<<fade_out SceneController 1.5>>
+<<wait 2.2>>
+
+Spot watches as Benji takes his turn with the bat. Time passes.
+<<char_expression SceneController Benji Benji_Disappointed>>
+
+<<wait 0.7>>
+<<fade_in SceneController 1.5>>
 
 Cooper: Good job, Ben! Wasn’t that fun?
 
 <<char_shake SceneController Benji 6 0.4 false>>
-<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: Not with you nitpicking me!!
 
 <<char_expression SceneController Benji Benji_Neutral>>
@@ -224,6 +229,7 @@ Cooper: So how are you guys feeling about tryouts tomorrow?
     <<char_hop SceneController Benji 20 0.3 false>>
     Benji: What he said!
 -> Don’t remind me…
+    <<sfx_play badchoice>>
     <<char_expression SceneController Spot Spot_Nervous>>
     Spot: Don’t remind me…
     <<char_expression SceneController Benji Benji_Neutral>>

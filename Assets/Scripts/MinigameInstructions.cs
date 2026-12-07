@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 public class MinigameInstructions : MonoBehaviour
@@ -12,6 +14,10 @@ public class MinigameInstructions : MonoBehaviour
 
     private void Awake()
     {
+        // this thingy makes event systems if tehres none in the scene, if there are, it will skip!!!! horay!!!
+        if (FindAnyObjectByType<EventSystem>() == null)
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+
         // Pause gameplay while the instructions are open.
         previousTimeScale = Time.timeScale;
         waiting = true;
@@ -30,6 +36,7 @@ public class MinigameInstructions : MonoBehaviour
             return;
 
         waiting = false;
+        AudioManager.Instance.PlaySfx("textboxclick");
         Time.timeScale = previousTimeScale;
 
         if (instructionPanel != null)

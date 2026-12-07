@@ -90,6 +90,7 @@ Spot: Yeah. I have to defrost the steak before my mom gets home from work.
 Benji: Ughhhhh… I wish I could have some steak… I don’t want to read!!
 
 -> It’s not that much!
+    <<sfx_play badchoice>>
     <<char_expression SceneController Benji Benji_Neutral>>
     Spot: It’s not that much!
     <<char_shake SceneController Benji 8 0.4 false>>

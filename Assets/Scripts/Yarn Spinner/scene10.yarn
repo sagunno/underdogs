@@ -66,7 +66,7 @@ Spot: We got this!
 <<char_shake SceneController "Coach Gus" 6 0.5 false>>
 Coach Gus: Everyone in a line here! On my whistle, give it your all!
 
-sagunn: yo insert running shi here bra
+<<play_minigame SceneController TryoutsRunningGame>>
 
 <<char_expression SceneController "Coach Gus" CoachGus_Encouraging>>
 Coach Gus: Nice job everyone!! Glad nobody passed out this year.
@@ -74,7 +74,6 @@ Coach Gus: Nice job everyone!! Glad nobody passed out this year.
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: *Huff* Almost did… *Huff*
 
-<<music_interrupt bully>>
 <<char_show SceneController Blitz>>
 <<char_move SceneController Blitz 250 0 1.5>>
 
@@ -94,7 +93,6 @@ Benji: *Huff* Almost did… *Huff*
 <<char_expression SceneController Blitz Blitz_Neutral>>
 <<char_move SceneController Blitz 1600 0 1.3>>
 <<char_hide SceneController Blitz>>
-<<music_resume>>
 
 <<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
 Coach Gus: Okay, This one’s easy! I’m going to pair you off and you’re going to practice your pitching and receiving.
@@ -104,7 +102,6 @@ Coach Gus: Benji, you’re with Rascal. Spot, you’re with Sprocket.
 <<char_shake SceneController Spot 6 0.4 false>>
 Spot: Sprocket??
 
-<<music_interrupt bully>>
 <<char_show SceneController Sprocket>>
 <<char_move SceneController Sprocket 250 0 1.5>>
 
@@ -135,7 +132,7 @@ Benji: He’s talking about you Sprocket!
 <<char_expression SceneController Benji Benji_Neutral>>
 Sprocket: Tch. Whatever. Brace yourself!
 
-sagunn: yo insert catching shi here
+<<play_minigame SceneController TryoutsCatchGame>>
 
 <<if $catchTryoutsGood>>
     <<set $skillScore += 2>>
@@ -166,6 +163,7 @@ Benji: Oh wow! You’re first Spot!
     <<char_hop SceneController Benji 20 0.3 false>>
     Benji: I’m getting so hyped! I can’t wait to see you in action bro!
 -> Oh no…
+    <<sfx_play badchoice>>
     <<char_expression SceneController Spot Spot_Nervous>>
     Spot: Oh no…
     <<char_expression SceneController Sprocket Sprocket_Smug>>
@@ -179,9 +177,8 @@ Benji: Oh wow! You’re first Spot!
 
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
-<<music_resume>>
 
-sagunn: battingg battingg!!!
+<<play_minigame SceneController TryoutsBaseballBatting>>
 
 <<char_move SceneController Spot -700 0 0.5 false>>
 <<char_move SceneController Benji -350 0 0.5>>
@@ -190,7 +187,6 @@ sagunn: battingg battingg!!!
 
 <<char_place SceneController Sprocket 1200 0>>
 <<char_place SceneController Blitz 1200 0>>
-<<music_interrupt bully>>
 <<char_show SceneController Sprocket>>
 <<char_show SceneController Blitz>>
 <<char_move SceneController Sprocket 100 0 1.5 false>>
@@ -211,7 +207,6 @@ sagunn: battingg battingg!!!
 <<char_move SceneController Blitz 1600 0 1.3>>
 <<char_hide SceneController Sprocket>>
 <<char_hide SceneController Blitz>>
-<<music_resume>>
 
 <<char_place SceneController "Coach Gus" 1200 0>>
 <<char_show SceneController "Coach Gus">>
@@ -231,13 +226,13 @@ Coach Gus: Now, you all should get some rest. The roster will be sent out by the
 <<char_shake SceneController "Coach Gus" 6 0.5 false>>
 Coach Gus: Have a great rest of your weekend everyone!
 
-<<char_hide SceneController Spot>>
-<<char_hide SceneController Benji>>
-<<char_hide SceneController "Coach Gus">>
-
 <<music_stop 1.5>>
 <<fade_out SceneController 1.5>>
 <<wait 0.5>>
+
+<<char_hide SceneController Spot>>
+<<char_hide SceneController Benji>>
+<<char_hide SceneController "Coach Gus">>
 
 <<load_story_scene SceneController scene11>>
 <<stop>>

@@ -23,6 +23,9 @@ public class SceneController : MonoBehaviour
   
         [NonSerialized] public Vector2 position;
         [NonSerialized] public int motionVersion;
+        [NonSerialized] public Character followTarget;
+        [NonSerialized] public Vector2 followOffset;
+        [NonSerialized] public float rumbleStrength;
     }
 
     // Assign each character image
@@ -119,6 +122,8 @@ public class SceneController : MonoBehaviour
         if (character == null)
             return;
 
+        character.followTarget = null;
+        character.rumbleStrength = 0f;
         CancelMotion(character);
 
         character.image.gameObject.SetActive(false);
@@ -561,6 +566,72 @@ public class SceneController : MonoBehaviour
 
         // Remove any remaining hop or shake offset
         character.image.rectTransform.anchoredPosition = character.position;
+    }
+
+    // <<char_attach SceneController bat Benji 80 40>>!!
+    // Glues one character image to another so for example appending like a bat to benji LOLLL
+    // Optional last number = rumble strength in pixels: <<char_attach SceneController bat Benji 80 40 5>>
+    [YarnCommand("char_attach")]
+    public void AttachCharacter(string id, string targetId, float offsetX, float offsetY, float rumble = 0f)
+    {
+        Character character = FindCharacter(id);
+        Character target = FindCharacter(targetId);
+        if (character == null || target == null)
+            return;
+
+        CancelMotion(character);
+        character.followTarget = target;
+        character.followOffset = new Vector2(offsetX, offsetY);
+        character.rumbleStrength = rumble;
+    }
+
+    // <<char_detach SceneController bat>> stops following (it stays where it is)
+    [YarnCommand("char_detach")]
+    public void DetachCharacter(string id)
+    {
+        Character character = FindCharacter(id);
+        if (character == null)
+            return;
+
+        character.followTarget = null;
+        character.rumbleStrength = 0f;
+        character.position = character.image.rectTransform.anchoredPosition;
+    }
+
+    // <<char_rumble SceneController bat 5>> sets the rumble while attached. 0 = stop.
+    [YarnCommand("char_rumble")]
+    public void RumbleCharacter(string id, float strength)
+    {
+        Character character = FindCharacter(id);
+        if (character == null)
+            return;
+
+        character.rumbleStrength = strength;
+    }
+
+    // Attached characters copy their target's position after all the animations ran this frame!!!
+    private void LateUpdate()
+    {
+        if (characters == null)
+            return;
+
+        foreach (Character character in characters)
+        {
+            if (character == null || character.image == null ||
+                character.followTarget == null || character.followTarget.image == null)
+                continue;
+
+            Vector2 rumble = Vector2.zero;
+
+            if (character.rumbleStrength > 0f)
+            {
+                float time = Time.unscaledTime;
+                rumble = new Vector2(Mathf.Sin(time * 70f), Mathf.Cos(time * 53f)) * character.rumbleStrength;
+            }
+
+            character.image.rectTransform.anchoredPosition =
+                character.followTarget.image.rectTransform.anchoredPosition + character.followOffset + rumble;
+        }
     }
 
     // CLEANUP: stops all motions when the controller is disabled

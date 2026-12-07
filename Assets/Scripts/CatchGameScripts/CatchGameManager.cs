@@ -15,12 +15,14 @@ public class CatchGameManager : MonoBehaviour
     public int totalBalls = 16;
     public int goodThreshold = 10;
     public float finishDelay = 1f;
+    public string resultVariable = "$catchPracticeGood";
 
     [Header("Popup Images")]
     public Texture2D catchImage;
     public Texture2D missImage;
     public Vector2 imageSize = new Vector2(160f, 80f);
     public float popupDuration = 0.8f;
+    public float popTime = 0.25f;
 
     public int Score { get; private set; }
     public int BallsThrown { get; private set; }
@@ -62,7 +64,7 @@ public class CatchGameManager : MonoBehaviour
         BallsFinished = 0;
 
         // Yarn reads this: <<if $catchPracticeGood>>
-        StoryState.Storage.SetValue("$catchPracticeGood", false);
+        StoryState.Storage.SetValue(resultVariable, false);
 
         UpdateCounter();
         IsPlaying = true;
@@ -88,6 +90,8 @@ public class CatchGameManager : MonoBehaviour
             return;
 
         Score++;
+        AudioManager.Instance.PlaySfx("goodchoice");
+        AudioManager.Instance.PlaySfx("catch");
         UpdateCounter();
 
         player.ShowCatch();
@@ -102,6 +106,7 @@ public class CatchGameManager : MonoBehaviour
             return;
 
         player.ShowMiss();
+        AudioManager.Instance.PlaySfx("badchoice");
         ShowImage(missImage);
         FinishBall();
     }
@@ -131,7 +136,7 @@ public class CatchGameManager : MonoBehaviour
         yield return new WaitForSeconds(finishDelay);
 
         bool goodResult = Score > goodThreshold;
-        StoryState.Storage.SetValue("$catchPracticeGood", goodResult);
+        StoryState.Storage.SetValue(resultVariable, goodResult);
         StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
 
         if (storyMinigame != null)
@@ -153,7 +158,7 @@ public class CatchGameManager : MonoBehaviour
     // Draw the catch or miss image.
     void OnGUI()
     {
-        if (messageTimer <= 0f || currentImage == null || player == null || gameCamera == null)
+        if (PauseMenu.IsOpen || messageTimer <= 0f || currentImage == null || player == null || gameCamera == null)
             return;
 
         Vector3 screenPosition = gameCamera.WorldToScreenPoint(player.transform.position + Vector3.up * 0.5f);
@@ -164,7 +169,11 @@ public class CatchGameManager : MonoBehaviour
         float x = screenPosition.x + messageOffset.x;
         float y = Screen.height - screenPosition.y - messageOffset.y;
 
-        Rect imageRect = new Rect(x - imageSize.x / 2f, y - imageSize.y / 2f, imageSize.x, imageSize.y);
+        //punchy effect!!
+        float t = Mathf.Clamp01((popupDuration - messageTimer) / Mathf.Max(popTime, 0.01f)) - 1f;
+        float scale = 1f + 2.70158f * t * t * t + 1.70158f * t * t;
+
+        Rect imageRect = new Rect(x - imageSize.x * scale / 2f, y - imageSize.y * scale / 2f, imageSize.x * scale, imageSize.y * scale);
 
         GUI.DrawTexture(imageRect, currentImage, ScaleMode.ScaleToFit, true);
     }

@@ -82,6 +82,8 @@ public class PauseMenu : MonoBehaviour
         if (returningToTitle || wasEnabled == null)
             return;
 
+        AudioManager.Instance.PlaySfx("textboxclick");
+
         IsOpen = false;
         Time.timeScale = previousTimeScale;
 

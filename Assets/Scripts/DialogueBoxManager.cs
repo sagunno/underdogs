@@ -6,6 +6,12 @@ using UnityEngine;
 // - spawns itself from Assets/Resources/DialogueBoxManager.prefab (no scene needs a copy)
 // - survives scene loads
 // - DialogueSpeakerBox asks it who looks like what
+
+
+//NOTE TO SELF!!! 
+//ouuu this may all seem REALLLy arbitrary bceause we can just sub out the dialogue manager shi ourself but i realized that way to far into development so honestly i would rather have everything agnostically append itself to our dialogue runner
+// instead of JUST going back now to make  anice custom prefab copy of our dialogue runner and use that instead and then i have to replace this shit across like 12+ scenes. im lazy... 
+//WE WERE TOO DEEP IN AND I WAS LAZY BRUH + more practice with referecing things with code rather then just plugging and chugging things manually in unity's inpector
 public class DialogueBoxManager : MonoBehaviour
 {
     [Serializable]
@@ -29,6 +35,12 @@ public class DialogueBoxManager : MonoBehaviour
 
     [Header("Choices always use this speaker's box")]
     public string choicesSpeaker = "Spot";
+
+    [Header("Next button (replaces the little triangle on the dialogue box)")]
+    public Sprite nextButtonSprite;
+    public Vector2 nextButtonSize = new Vector2(60f, 60f);
+    [Tooltip("PIVOTED from the bottom right corner son Negative x moves it left, positive y moves it up!!!")]
+    public Vector2 nextButtonOffset = new Vector2(-45f, 40f);
 
     [Header("One entry per character")]
     public SpeakerBox[] boxes;

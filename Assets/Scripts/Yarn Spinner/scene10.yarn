@@ -29,7 +29,9 @@
 <<wait 1>>
 
 <<char_shake SceneController "Coach Gus" 6 0.5 false>>
+<<char_expression SceneController "Coach Gus" CoachGus_Encouraging>>
 Coach Gus: Alright kiddos!! Let's finish up those stretches!
+<<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
 
 <<char_expression SceneController Spot Spot_Nervous>>
 <<char_shake SceneController Spot 5 0.4 false>>
@@ -56,11 +58,13 @@ Benji: Oh god… Spot, revive me if I pass out okay?
 Spot: We got this!
 
 <<if $runningWon>>
+    <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: Speak for yourself! You outran Blitz just fine. Me on the other hand…
 <<else>>
+    <<char_expression SceneController Benji Benji_Disappointed>>
     Benji: I’m traumatized after Blitz chased us… I thought he was going to kill you when he caught up!
 <<endif>>
-
+<<char_expression SceneController Benji Benji_Neutral>>
 <<char_expression SceneController Spot Spot_Neutral>>
 <<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
 <<char_shake SceneController "Coach Gus" 6 0.5 false>>
@@ -70,6 +74,7 @@ Coach Gus: Everyone in a line here! On my whistle, give it your all!
 
 <<char_expression SceneController "Coach Gus" CoachGus_Encouraging>>
 Coach Gus: Nice job everyone!! Glad nobody passed out this year.
+<<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
 
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: *Huff* Almost did… *Huff*
@@ -87,11 +92,12 @@ Benji: *Huff* Almost did… *Huff*
     Blitz: Hah, just as I thought! You were falling behind there.
     <<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
     Coach Gus: Blitz! Back in line.
+    <<char_expression SceneController Blitz Blitz_Flustered>>
     Blitz: Sorry coach!
 <<endif>>
 
-<<char_expression SceneController Blitz Blitz_Neutral>>
 <<char_move SceneController Blitz 1600 0 1.3>>
+<<char_expression SceneController Blitz Blitz_Neutral>>
 <<char_hide SceneController Blitz>>
 
 <<char_expression SceneController "Coach Gus" CoachGus_Neutral>>
@@ -104,7 +110,7 @@ Spot: Sprocket??
 
 <<char_show SceneController Sprocket>>
 <<char_move SceneController Sprocket 250 0 1.5>>
-
+<<char_expression SceneController Sprocket Sprocket_Angry>>
 Sprocket: Yeah. Got a problem?
 
 -> Less talk more ball!
@@ -130,10 +136,11 @@ Coach Gus: Let’s get started! DON’T go hard on your opponent unless you want
 Benji: He’s talking about you Sprocket!
 
 <<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Sprocket Sprocket_Smug>>
 Sprocket: Tch. Whatever. Brace yourself!
 
 <<play_minigame SceneController TryoutsCatchGame>>
-
+<<char_expression SceneController Sprocket Sprocket_Neutral>>
 <<if $catchTryoutsGood>>
     <<set $skillScore += 2>>
 <<endif>>

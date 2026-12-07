@@ -74,7 +74,7 @@ Blitz: See? Your friend realized it and so should you.
 <<char_hop SceneController Spot 20 0.3 false>>
 Spot: That’s not true! You jerks only made it because Blitz’ mom is in the booster club!
 
-<<char_expression SceneController Blitz Bliz_Angry>>
+<<char_expression SceneController Blitz Blitz_Angry>>
 <<char_move SceneController Blitz -400 0 1>>
 <<char_shake SceneController Blitz 8 0.4 false>>
 Blitz: What did you say?! Don’t you bring my mom into this!

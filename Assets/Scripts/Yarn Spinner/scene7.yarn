@@ -49,10 +49,10 @@ Blitz: You two sound like total nerds…
 <<char_expression SceneController Benji Benji_Angry>>
 Benji: Shut up!! You don’t know anything.
 
-<<char_expression SceneController Blitz Blitz_Smug>>
+<<char_expression SceneController Blitz Blitz_Angry>>
 Blitz: You think you can tell me to shut up?
 
-<<char_expression SceneController Blitz Blitz_Neutral>>
+<<char_expression SceneController Blitz Blitz_Smug>>
 Blitz: Someone really needs to put you in your place. Good thing we’re not at school…
 
 <<char_shake SceneController Blitz 4 0.6 false>>

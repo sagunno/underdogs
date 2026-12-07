@@ -108,6 +108,6 @@ MonoBehaviour:
   approachDuration: 1.6
   incomingArcHeight: 2.5
   farSize: 0.1
-  nearSize: 0.4
+  nearSize: 0.6
   missSpeed: 6
   spinSpeed: 360

@@ -273,7 +273,7 @@ RectTransform:
   m_GameObject: {fileID: 86309321}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.975, y: 1, z: 1}
+  m_LocalScale: {x: 1.1301225, y: 1.1591, z: 1.1591}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1020455751}
@@ -665,15 +665,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.49635
+      value: 0.6762273
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.49635
+      value: 0.6762273
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.49635
+      value: 0.6762273
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalPosition.x
@@ -705,11 +705,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -811,10 +811,10 @@ MonoBehaviour:
   promptDuration: 0.7
   minimumDelay: 0.5
   maximumDelay: 1
-  promptOffset: 76
+  promptOffset: 210
   aImage: {fileID: 2800000, guid: cc2ab43c4438bb1429f21e9f5ff0ebd7, type: 3}
   dImage: {fileID: 2800000, guid: 8303c3ce3b288774fb9422887c0995e7, type: 3}
-  keyImageSize: {x: 50, y: 50}
+  keyImageSize: {x: 100, y: 100}
   protectionDuration: 4
   whiteFade: {fileID: 1591946625}
   maxRunOutTime: 2
@@ -883,10 +883,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -1668,7 +1668,7 @@ RectTransform:
   m_GameObject: {fileID: 1591946622}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 11.897216, y: 5.565949, z: 5.565949}
+  m_LocalScale: {x: 23.46144, y: 10.976111, z: 10.976111}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 433065092}

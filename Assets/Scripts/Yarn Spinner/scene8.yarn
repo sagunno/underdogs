@@ -26,13 +26,17 @@
 
 <<wait 1>>
 
+<<char_expression SceneController Spot Spot_Happy>>
 <<char_hop SceneController Spot 20 0.3 false>>
 Spot: Alright! I’m going to throw this acorn! Pretend it’s a baseball, okay?
 
 <<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: Okay! This stick is the bat!
 
 <<char_hop SceneController Spot 15 0.3 false>>
+<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Spot Spot_Serious>>
 Spot: Alright! First pitch of the night… Here it comes!
 
 <<play_minigame SceneController AcornGame>>
@@ -130,6 +134,7 @@ Spot: Woah… Hard to believe that was Sprocket.
 Benji: Yeah. Who would’ve known he’s got a little sister.
 
 <<char_hop SceneController Benji 20 0.3 false>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: Wait! I think I see Cooper over there!
 
 <<char_move SceneController Spot -400 0 0.5 false>>
@@ -137,6 +142,7 @@ Benji: Wait! I think I see Cooper over there!
 
 <<char_hop SceneController Benji 25 0.3 false>>
 Benji: HEY!! COOPER!!
+<<char_expression SceneController Benji Benji_Neutral>>
 
 <<char_show SceneController Cooper>>
 <<char_move SceneController Cooper 500 0 1.5>>

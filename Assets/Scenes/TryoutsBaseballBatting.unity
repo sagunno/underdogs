@@ -194,7 +194,7 @@ RectTransform:
   m_GameObject: {fileID: 251091043}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4331, y: 1.4331, z: 1.4331}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1981708706}
@@ -202,7 +202,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -332, y: 162}
+  m_AnchoredPosition: {x: 690, y: 419}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &251091045
@@ -270,7 +270,7 @@ RectTransform:
   m_GameObject: {fileID: 318008512}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.3172491, y: 0.22063921, z: 1.4050657}
+  m_LocalScale: {x: 1.9343803, y: 0.3240087, z: 2.063339}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1891278805}
@@ -278,7 +278,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -260, y: 7}
+  m_AnchoredPosition: {x: -609, y: 24}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &318008514
@@ -504,8 +504,8 @@ MonoBehaviour:
   fieldGround: {fileID: 1797068974}
   pitchDelay: 0.68
   readyDuration: 1.04
-  ballReleaseDelay: 0.12
-  pitchDuration: 0.54
+  ballReleaseDelay: 0.28
+  pitchDuration: 0.68
   resultDuration: 2.96
   ok:
     minimumCharge: 0
@@ -1081,15 +1081,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.49635
+      value: 0.64607817
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.49635
+      value: 0.64607817
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.49635
+      value: 0.64607817
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1121,11 +1121,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -17.644
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -5.9565
       objectReference: {fileID: 0}
     - target: {fileID: 4144076649494882754, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1615,7 +1615,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -2215,7 +2215,7 @@ RectTransform:
   m_GameObject: {fileID: 1812211850}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.975, y: 1, z: 1}
+  m_LocalScale: {x: 1.0784475, y: 1.1061, z: 1.1061}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1521202375}
@@ -2226,7 +2226,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -6.205, y: -2.0947}
   m_SizeDelta: {x: 590.7, y: 415.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1812211852
@@ -2536,7 +2536,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Be wary of Gus'' timing! He''s wants to make sure you know your stuff! '
+  m_text: 'Be wary of Gus'' timing! He''s making sure you know your stuff! '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
   m_sharedMaterial: {fileID: 6683186868529225407, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
@@ -2650,7 +2650,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 181, y: 0}
+  m_AnchoredPosition: {x: 195, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1981708707

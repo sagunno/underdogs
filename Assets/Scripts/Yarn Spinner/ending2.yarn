@@ -23,23 +23,13 @@
 Benji: Woahhh! Look at that sunset Spot! I think it’s congratulating you!
 
 <<char_expression SceneController Benji Benji_Neutral>>
-Benji: Anyways, I think Cooper is going to order us pizza. Want to practice your swings in the meantime?
+Benji: Anyways, I think Cooper is going to order us pizza. Want to help me practice my throws?
 
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: Let’s do it!
 
-<<char_expression SceneController Benji Benji_Neutral>>
+<<char_expression SceneController Benji Benji_Happy>>
 Benji: I know it was just for fun, but I started to imagine you on the baseball field for a second!
-
-<<char_expression SceneController Benji Benji_Neutral>>
-Benji: I wish I’d be the one pitching to you for real!
-
-<<char_expression SceneController Spot Spot_Neutral>>
-Spot: Wouldn’t that put you on the opposing team?
-
-<<char_expression SceneController Benji Benji_Neutral>>
-<<char_hop SceneController Benji 15 0.3 false>>
-Benji: Oh yeah… I guess so! Maybe I should try out for another school so we could still play against each other!
 
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: Hey Spot…
@@ -67,7 +57,5 @@ Spot: Yeah!!
 <<wait 0.5>>
 
 <<load_story_scene SceneController EndCredits>>
-<<stop>>
-
 <<stop>>
 ===

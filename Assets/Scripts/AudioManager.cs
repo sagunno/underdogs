@@ -56,6 +56,7 @@ public class AudioManager : MonoBehaviour
     private string currentId;
     private bool mainPaused;
     private bool interrupted;
+    private bool interruptPaused;
     private string interruptId;
     private Coroutine routine;
 
@@ -353,9 +354,18 @@ public class AudioManager : MonoBehaviour
         interrupted = true;
         interruptId = key;
 
-        interruptSource.clip = sound.clip;
         interruptSource.volume = 0f;
-        interruptSource.Play();
+
+        // same track as last time? pick up where it left off instead of restarting
+        if (interruptPaused && interruptSource.clip == sound.clip)
+            interruptSource.UnPause();
+        else
+        {
+            interruptSource.clip = sound.clip;
+            interruptSource.Play();
+        }
+
+        interruptPaused = false;
         yield return FadeTo(interruptSource, TargetVolume(sound), seconds);
     }
 
@@ -364,7 +374,8 @@ public class AudioManager : MonoBehaviour
         if (interruptSource.isPlaying)
         {
             yield return FadeTo(interruptSource, 0f, seconds);
-            interruptSource.Stop();
+            interruptSource.Pause();
+            interruptPaused = true;
         }
 
         interrupted = false;

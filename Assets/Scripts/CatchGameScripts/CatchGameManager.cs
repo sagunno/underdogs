@@ -64,7 +64,8 @@ public class CatchGameManager : MonoBehaviour
         BallsFinished = 0;
 
         // Yarn reads this: <<if $catchPracticeGood>>
-        StoryState.Storage.SetValue(resultVariable, false);
+        if (!string.IsNullOrEmpty(resultVariable))
+            StoryState.Storage.SetValue(resultVariable, false);
 
         UpdateCounter();
         IsPlaying = true;
@@ -80,7 +81,10 @@ public class CatchGameManager : MonoBehaviour
     public void RecordThrow()
     {
         if (CanSpawn)
+        {
             BallsThrown++;
+            UpdateCounter();
+        }
     }
 
     // Update catches and play the catch reaction.
@@ -111,11 +115,11 @@ public class CatchGameManager : MonoBehaviour
         FinishBall();
     }
 
-    // Display only the number caught.
+    // Display how many balls are left to be thrown.
     void UpdateCounter()
     {
         if (catchCounter != null)
-            catchCounter.text = Score.ToString();
+            catchCounter.text = Mathf.Max(0, totalBalls - BallsThrown).ToString();
     }
 
     // Finish after all balls are caught or missed.
@@ -136,7 +140,8 @@ public class CatchGameManager : MonoBehaviour
         yield return new WaitForSeconds(finishDelay);
 
         bool goodResult = Score > goodThreshold;
-        StoryState.Storage.SetValue(resultVariable, goodResult);
+        if (!string.IsNullOrEmpty(resultVariable))
+            StoryState.Storage.SetValue(resultVariable, goodResult);
         StoryMinigame storyMinigame = FindFirstObjectByType<StoryMinigame>();
 
         if (storyMinigame != null)
@@ -166,14 +171,15 @@ public class CatchGameManager : MonoBehaviour
         if (screenPosition.z <= 0f)
             return;
 
-        float x = screenPosition.x + messageOffset.x;
-        float y = Screen.height - screenPosition.y - messageOffset.y;
+        float uiScale = Screen.height / 1080f;
+        float x = screenPosition.x + messageOffset.x * uiScale;
+        float y = Screen.height - screenPosition.y - messageOffset.y * uiScale;
 
         //punchy effect!!
         float t = Mathf.Clamp01((popupDuration - messageTimer) / Mathf.Max(popTime, 0.01f)) - 1f;
         float scale = 1f + 2.70158f * t * t * t + 1.70158f * t * t;
 
-        Rect imageRect = new Rect(x - imageSize.x * scale / 2f, y - imageSize.y * scale / 2f, imageSize.x * scale, imageSize.y * scale);
+        Rect imageRect = new Rect(x - imageSize.x * scale * uiScale / 2f, y - imageSize.y * scale * uiScale / 2f, imageSize.x * scale * uiScale, imageSize.y * scale * uiScale);
 
         GUI.DrawTexture(imageRect, currentImage, ScaleMode.ScaleToFit, true);
     }

@@ -28,8 +28,12 @@ Benji: Anyways, I think Cooper is going to order us pizza. Want to help me pract
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: Let’s do it!
 
-<<char_expression SceneController Benji Benji_Happy>>
+<<play_minigame SceneController BenjiCatchGame>>
+
+<<char_expression SceneController Benji Benji_Disappointed>>
 Benji: I know it was just for fun, but I started to imagine you on the baseball field for a second!
+
+<<wait 1.5>>
 
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: Hey Spot…
@@ -37,6 +41,7 @@ Benji: Hey Spot…
 <<char_expression SceneController Benji Benji_Neutral>>
 Benji: You’ll keep practicing with me even after the season starts, right?
 
+<<char_hop SceneController Spot 20 0.3 false>>
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: Of course! You’re the one who helped me get on the team!
 

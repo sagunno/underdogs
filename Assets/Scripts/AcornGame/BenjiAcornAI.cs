@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BenjiAcornAI : MonoBehaviour
 {
@@ -9,7 +10,9 @@ public class BenjiAcornAI : MonoBehaviour
     [SerializeField] private Sprite missSprite; // Hurt pose
 
     [Header("Pitch Positions")]
-    [SerializeField] private Transform pitchPoint;
+    [FormerlySerializedAs("pitchPoint")]
+    [SerializeField] private Transform hitPoint;   // where the acorn flies if Benji swings
+    [SerializeField] private Transform missPoint;  // where it flies if it bonks his head
     [SerializeField] private Transform groundPoint;
 
     [Header("Reaction")]
@@ -22,7 +25,8 @@ public class BenjiAcornAI : MonoBehaviour
     private float recoveryRemaining;
     private float hurtRemaining;
 
-    public Vector3 PitchPoint => pitchPoint.position;
+    public Vector3 HitPoint => hitPoint.position;
+    public Vector3 MissPoint => missPoint.position;
     public Vector3 GroundPoint => groundPoint.position;
 
     // Let the final swing or hurt pose finish before returning to Yarn.
@@ -50,27 +54,28 @@ public class BenjiAcornAI : MonoBehaviour
         UpdatePose();
     }
 
-    // The acorn calls this when it reaches PitchPoint.
-    public bool TryHitPitch()
+    // The acorn rolls this BEFORE it flies, so it knows which point to aim for.
+    public bool RollHit()
     {
-        bool canSwing = swingRemaining <= 0f &&
-                        recoveryRemaining <= 0f &&
-                        hurtRemaining <= 0f;
+        return Random.value < hitChance;
+    }
 
-        if (canSwing && Random.value < hitChance)
+    // The acorn calls this when it reaches its point.
+    public void React(bool hit)
+    {
+        if (hit)
         {
             swingRemaining = reactionTime;
             recoveryRemaining = recoveryTime;
             UpdatePose();
             AudioManager.Instance.PlaySfx("weakhit");
-            return true;
+            return;
         }
 
         // A new bonk refreshes the hurt pose, even if Benji is already hurt.
         hurtRemaining = hurtTime;
         UpdatePose();
         AudioManager.Instance.PlaySfx("womp");
-        return false;
     }
 
     private void UpdatePose()

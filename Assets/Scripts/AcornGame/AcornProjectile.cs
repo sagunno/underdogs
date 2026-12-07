@@ -27,8 +27,11 @@ public class AcornProjectile : MonoBehaviour
 
     private IEnumerator Fly(BenjiAcornAI benji, Action onFinished)
     {
-        float spread = UnityEngine.Random.Range(-pitchSpread, pitchSpread);
-        Vector3 pitchEnd = benji.PitchPoint + Vector3.up * spread;
+        bool willHit = benji.RollHit();
+        Vector3 pitchEnd = willHit ? benji.HitPoint : benji.MissPoint;
+
+        if (willHit)
+            pitchEnd += Vector3.up * UnityEngine.Random.Range(-pitchSpread, pitchSpread);
 
         Vector3 startScale = transform.localScale;
         Vector3 endScale = startScale * farScale;
@@ -36,7 +39,9 @@ public class AcornProjectile : MonoBehaviour
         yield return MoveAlongArc(
             pitchEnd, flightTime, arcHeight, endScale);
 
-        if (benji.TryHitPitch())
+        benji.React(willHit);
+
+        if (willHit)
         {
             // Send it back toward Spot at a different speed and height.
             float speed = UnityEngine.Random.Range(hitSpeedRange.x, hitSpeedRange.y);

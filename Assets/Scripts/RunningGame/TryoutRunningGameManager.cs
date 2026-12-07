@@ -211,6 +211,7 @@ public class TryoutRunningGameManager : MonoBehaviour
             }
 
             whiteFade.color = Color.white;
+            ScreenWhite.Hold();
             yield return null;
         }
 
@@ -281,14 +282,16 @@ public class TryoutRunningGameManager : MonoBehaviour
         if (screenPoint.z <= 0f)
             return;
 
-        float x = screenPoint.x + (expectA ? -promptOffset : promptOffset);
+        float uiScale = Screen.height / 1080f;
+        float x = screenPoint.x + (expectA ? -promptOffset : promptOffset) * uiScale;
         float y = Screen.height - screenPoint.y;
+        Vector2 size = keyImageSize * uiScale;
 
         Rect imageRect = new Rect(
-            x - keyImageSize.x / 2f,
-            y - keyImageSize.y / 2f,
-            keyImageSize.x,
-            keyImageSize.y);
+            x - size.x / 2f,
+            y - size.y / 2f,
+            size.x,
+            size.y);
 
         GUI.DrawTexture(imageRect, image, ScaleMode.ScaleToFit, true);
     }

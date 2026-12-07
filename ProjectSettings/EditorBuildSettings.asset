@@ -81,6 +81,9 @@ EditorBuildSettings:
     path: Assets/Scenes/TryoutsBaseballBatting.unity
     guid: 2482090db67d7a349825d582a8838bc4
   - enabled: 1
+    path: Assets/Scenes/BenjiCatchGame.unity
+    guid: a03f3988292d73246a7b2f16de36222f
+  - enabled: 1
     path: Assets/Scenes/EndCredits.unity
     guid: 3111148a4c7eab543b74c94be6d80461
   m_configObjects:

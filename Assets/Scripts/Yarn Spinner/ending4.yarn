@@ -87,6 +87,8 @@ Benji: Alright! This is just for fun. You stand over there and I’m going to pi
 <<char_expression SceneController Spot Spot_Serious>>
 Spot: Got it!
 
+<<play_minigame SceneController BenjiCatchGame>>
+
 <<char_expression SceneController Benji Benji_Happy>>
 <<char_hop SceneController Benji 25 0.3 false>>
 Benji: That was so much fun! I can’t wait to play in a real game!

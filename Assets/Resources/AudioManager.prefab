@@ -87,6 +87,9 @@ MonoBehaviour:
   - id: bully
     clip: {fileID: 8300000, guid: 70c403ce834c38b4e9690dd546ea3709, type: 3}
     volume: 1
+  - id: endcredit
+    clip: {fileID: 8300000, guid: c50380674bc080a409a195d8dc4272a4, type: 3}
+    volume: 1
   sfx:
   - id: goodchoice
     clip: {fileID: 8300000, guid: b290e75c39e7183448f00bda2e334bd4, type: 3}

@@ -1491,6 +1491,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1187228940}
   m_CullTransparentMesh: 1
+--- !u!1 &1334646558 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3416868783655305253, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 671720525}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1380694823
 GameObject:
   m_ObjectHideFlags: 0
@@ -1502,6 +1507,7 @@ GameObject:
   - component: {fileID: 1380694827}
   - component: {fileID: 1380694826}
   - component: {fileID: 1380694824}
+  - component: {fileID: 1380694828}
   m_Layer: 0
   m_Name: SceneController
   m_TagString: Untagged
@@ -1600,6 +1606,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1380694828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380694823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 112556c83d1ec054ca464b0cf7e55435, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryMinigame
+  dialogueRunner: {fileID: 671720526}
+  hideDuringGame:
+  - {fileID: 662957962}
+  - {fileID: 1334646558}
+  - {fileID: 1986006032}
 --- !u!224 &1563691294 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2355361765340444347, guid: 52571f68872914e24837210513edea1d, type: 3}

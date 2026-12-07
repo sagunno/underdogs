@@ -12,6 +12,16 @@ public class EventAnnouncer : MonoBehaviour
 
     private float hiddenY;
     private float shownY;
+    private bool started;
+    private bool done;
+
+    // A minigame can hide this object mid-banner, which kills the coroutine.
+    // When it comes back, just slide the banner away so it never gets stuck.
+    private void OnEnable()
+    {
+        if (started && !done)
+            StartCoroutine(LeaveNow());
+    }
 
     private void Start()
     {
@@ -25,6 +35,7 @@ public class EventAnnouncer : MonoBehaviour
         shownY = -gapFromTop;
         SetY(hiddenY);
 
+        started = true;
         StartCoroutine(Run());
     }
 
@@ -34,6 +45,13 @@ public class EventAnnouncer : MonoBehaviour
         yield return Slide(hiddenY, shownY, dropTime, true);
         yield return new WaitForSeconds(exitDelay);
         yield return Slide(shownY, hiddenY, leaveTime, false);
+        done = true;
+    }
+
+    private IEnumerator LeaveNow()
+    {
+        yield return Slide(banner.anchoredPosition.y, hiddenY, leaveTime, false);
+        done = true;
     }
 
     private IEnumerator Slide(float from, float to, float seconds, bool bounce)

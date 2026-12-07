@@ -1022,11 +1022,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1134580568787920451, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1827268489248176094, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2294338109673662646, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_Name
@@ -1034,7 +1034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2294338109673662646, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3811342095041899648, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -1146,7 +1146,7 @@ PrefabInstance:
       objectReference: {fileID: 67467496}
     - target: {fileID: 6047673811539832590, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6759998780642176147, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -1154,7 +1154,7 @@ PrefabInstance:
       objectReference: {fileID: 67467496}
     - target: {fileID: 7565138535938240017, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9066379977867057467, guid: a5d3a8385cb5fc446b8a8b15d8405770, type: 3}
       propertyPath: m_LocalScale.x
@@ -1455,14 +1455,14 @@ RectTransform:
   m_GameObject: {fileID: 1521202374}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.1434331, y: 1.1434331, z: 1.1434331}
+  m_LocalScale: {x: 1.0929048, y: 1.0929048, z: 1.0929048}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1812211851}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -131, y: 124}
+  m_AnchoredPosition: {x: -141, y: 148.5}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1521202376
@@ -1485,7 +1485,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Use "Left Click" or "Space Bar" to time a swing! '
+  m_text: 'Hold down ''Left Click'' or ''Spacebar'' to charge up a swing. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
   m_sharedMaterial: {fileID: 6683186868529225407, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
@@ -1525,7 +1525,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -20.94
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

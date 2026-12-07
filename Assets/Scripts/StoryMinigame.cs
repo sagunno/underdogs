@@ -8,6 +8,7 @@ public class StoryMinigame : MonoBehaviour
 {
     public DialogueRunner dialogueRunner;
     public GameObject[] hideDuringGame = new GameObject[0];
+    public float whiteFadeOutTime = 0.6f;
 
     private bool running;
     private bool finished;
@@ -62,16 +63,9 @@ public class StoryMinigame : MonoBehaviour
         SceneManager.SetActiveScene(minigameScene);
         SetChangingScenes(false);
 
-        // Wait for the result. R still skips the minigame with a false result just for testing (remember to get rid of this!!!!!!!!!
+        // Wait for the result.
         while (!finished || PauseMenu.IsOpen)
-        {
-            Keyboard keyboard = Keyboard.current;
-
-            if (!PauseMenu.IsOpen && keyboard != null && keyboard.rKey.wasPressedThisFrame)
-                FinishMinigame(false);
-
             yield return null;
-        }
 
         // Get outcome before Yarn next command (outcome might get lost or resumed)
         SetChangingScenes(true);
@@ -83,6 +77,8 @@ public class StoryMinigame : MonoBehaviour
             if (hideDuringGame[i] != null)
                 hideDuringGame[i].SetActive(previousVisibility[i]);
         }
+
+        yield return ScreenWhite.FadeOut(whiteFadeOutTime);
 
         SetChangingScenes(false);
         running = false;

@@ -211,6 +211,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &478458133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 478458134}
+  m_Layer: 0
+  m_Name: Misspoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &478458134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478458133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.32, y: 3.41, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1358173644}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &577719642
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,7 +479,7 @@ Transform:
   m_GameObject: {fileID: 798949012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.25, y: -6.2, z: 0}
+  m_LocalPosition: {x: 3.04, y: -6.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -861,7 +892,8 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c3a67d08df0b3574bac1d7b0cabaf5cc, type: 3}
   hitSprite: {fileID: 21300000, guid: f2d7b20bca8fcc34b8936272b873d49c, type: 3}
   missSprite: {fileID: 21300000, guid: ccf8b697c1b43c940bb9b37a351c4c95, type: 3}
-  pitchPoint: {fileID: 1620942243}
+  hitPoint: {fileID: 1620942243}
+  missPoint: {fileID: 478458134}
   groundPoint: {fileID: 798949013}
   hitChance: 0.7
   reactionTime: 0.25
@@ -941,6 +973,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1620942243}
+  - {fileID: 478458134}
   - {fileID: 798949013}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -954,7 +987,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1620942243}
   m_Layer: 0
-  m_Name: Pitchpoint
+  m_Name: Hitpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -969,7 +1002,7 @@ Transform:
   m_GameObject: {fileID: 1620942242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.04, y: 3.04, z: 0}
+  m_LocalPosition: {x: -4.06, y: -0.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

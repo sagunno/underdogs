@@ -806,7 +806,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Try to catch all 13 of Cooper''s pitches! '
+  m_text: 'Try to catch all 10 of Cooper''s pitches! '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
   m_sharedMaterial: {fileID: 6683186868529225407, guid: a38a5a1713d74d04cbba11f6cff5712d, type: 2}
@@ -919,8 +919,8 @@ MonoBehaviour:
   spawner: {fileID: 1507085904}
   gameCamera: {fileID: 0}
   catchCounter: {fileID: 1472137747}
-  totalBalls: 13
-  goodThreshold: 9
+  totalBalls: 10
+  goodThreshold: 7
   finishDelay: 2
   resultVariable: $catchPracticeGood
   catchImage: {fileID: 2800000, guid: 91b300d021d5642cf83cddb30e1afe8d, type: 3}

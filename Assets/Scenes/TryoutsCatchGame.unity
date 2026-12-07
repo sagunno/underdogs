@@ -919,7 +919,7 @@ MonoBehaviour:
   spawner: {fileID: 1507085904}
   gameCamera: {fileID: 0}
   catchCounter: {fileID: 1472137747}
-  totalBalls: 15
+  totalBalls: 14
   goodThreshold: 10
   finishDelay: 2
   resultVariable: $catchTryoutsGood

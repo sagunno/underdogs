@@ -127,13 +127,6 @@ public class BattingGameManager : MonoBehaviour
         if (roundOver)
             return;
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
-        {
-            StartCoroutine(FinishRound(false, 0f));
-            return;
-        }
-
         if (phase == Phase.Pitching)
             return;
 

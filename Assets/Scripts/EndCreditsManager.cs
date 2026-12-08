@@ -33,7 +33,8 @@ public class EndCreditsManager : MonoBehaviour
     [SerializeField, Min(0f)] private float confirmWindow = 3f;
     [SerializeField, Min(0f)] private float blackoutTime = 2f;
 
-    [Header("Testing")]
+
+    [Header("Testing/LEAVE AT ZERO FOR BUILD, number = ending test")]
     [SerializeField, Range(0, 4)] private int testEnding;
 
     private float timer;

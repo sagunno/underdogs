@@ -925,7 +925,7 @@ MonoBehaviour:
   resultVariable: $catchPracticeGood
   catchImage: {fileID: 2800000, guid: 91b300d021d5642cf83cddb30e1afe8d, type: 3}
   missImage: {fileID: 2800000, guid: c8704d2e6a5c046ea8b4141462c30ca8, type: 3}
-  imageSize: {x: 150, y: 110}
+  imageSize: {x: 170, y: 130}
   popupDuration: 0.8
   popTime: 0.25
 --- !u!4 &1109990996

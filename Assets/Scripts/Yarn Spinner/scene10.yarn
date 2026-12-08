@@ -206,7 +206,7 @@ Benji: Oh wow! You’re first Spot!
 <<else>>
     <<char_expression SceneController Blitz Blitz_Smug>>
     Blitz: Ending with that kind of performance… Coach Gus is never going to consider you!
-    Sprocket: placeholder
+    Sprocket: Looks like we will be seeing you in the stands!
 <<endif>>
 
 <<char_expression SceneController Blitz Blitz_Neutral>>

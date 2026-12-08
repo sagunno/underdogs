@@ -532,14 +532,14 @@ MonoBehaviour:
     minimumCharge: 0.7
     horizontalSpeed: 13
     liftSpeed: 8
-    color: {r: 0, g: 1, b: 0.18039216, a: 1}
+    color: {r: 0.1997744, g: 0.6981132, b: 0.28967083, a: 1}
     sound: stronghit
     showCutIn: 1
   perfect:
     minimumCharge: 0.9
     horizontalSpeed: 18
     liftSpeed: 10
-    color: {r: 0, g: 1, b: 0.17857152, a: 1}
+    color: {r: 0.14973682, g: 0.7106918, b: 0.25092873, a: 1}
     sound: stronghit
     showCutIn: 1
   resultPopupPrefab: {fileID: 6392358553617314986, guid: 18b6ac201cb52a74891a9f6ca18a3190, type: 3}
@@ -549,7 +549,7 @@ MonoBehaviour:
   popupScatter: 0.5
   readyWorldOffset: {x: -1.02, y: 0.38}
   cutInAnimation: {fileID: 870808949}
-  missColor: {r: 1, g: 0, b: 0, a: 1}
+  missColor: {r: 0.6415094, g: 0.14726464, b: 0.14726464, a: 1}
   pitchesLeftText: {fileID: 1981708707}
   regularCameraShake: 0.03
   excellentCameraShake: 0.1

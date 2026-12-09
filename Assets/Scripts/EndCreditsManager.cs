@@ -25,6 +25,14 @@ public class EndCreditsManager : MonoBehaviour
     [SerializeField] private string musicId = "endcredit";
     [SerializeField, Min(0f)] private float musicFadeIn = 3f;
 
+    [Header("Thank you text")]
+    [SerializeField] private RectTransform thankYou;
+    [SerializeField, Min(0f)] private float slideDistance = 650f;
+    [SerializeField, Min(0.01f)] private float thankYouSlideTime = 1f;
+    [SerializeField, Min(0.01f)] private float shakeTime = 0.5f;
+    [SerializeField] private float shakeDistance = 12f;
+    [SerializeField] private float shakeCount = 4f;
+
     [Header("Skip")]
     [SerializeField] private CanvasGroup skipText;
     [SerializeField] private CanvasGroup blackout;
@@ -40,6 +48,7 @@ public class EndCreditsManager : MonoBehaviour
     private float timer;
     private bool skipPrompted;
     private bool leaving;
+    private Vector2 thankYouRest;
 
     private void Start()
     {
@@ -55,6 +64,12 @@ public class EndCreditsManager : MonoBehaviour
 
         if (photoRenderer != null)
             photoRenderer.sprite = photo;
+
+        if (thankYou != null)
+        {
+            thankYouRest = thankYou.anchoredPosition;
+            thankYou.anchoredPosition = thankYouRest + Vector2.down * slideDistance;
+        }
 
         if (skipText != null)
             skipText.alpha = 0f;
@@ -126,8 +141,37 @@ public class EndCreditsManager : MonoBehaviour
         if (skipText != null)
             skipText.alpha = 0f;
 
+        yield return PlayThankYou();
         yield return new WaitForSeconds(endDelay);
         yield return LeaveToTitle();
+    }
+
+    private IEnumerator PlayThankYou()
+    {
+        if (thankYou == null)
+            yield break;
+
+        Vector2 start = thankYou.anchoredPosition;
+
+        for (float time = 0f; time < thankYouSlideTime; time += Time.deltaTime)
+        {
+            float progress = time / thankYouSlideTime;
+            float eased = 1f - Mathf.Pow(1f - progress, 3f);
+            thankYou.anchoredPosition = Vector2.LerpUnclamped(start, thankYouRest, eased);
+            yield return null;
+        }
+
+        thankYou.anchoredPosition = thankYouRest;
+
+        for (float time = 0f; time < shakeTime; time += Time.deltaTime)
+        {
+            float progress = time / shakeTime;
+            float offset = Mathf.Sin(progress * shakeCount * 2f * Mathf.PI) * shakeDistance * (1f - progress);
+            thankYou.anchoredPosition = thankYouRest + Vector2.up * offset;
+            yield return null;
+        }
+
+        thankYou.anchoredPosition = thankYouRest;
     }
 
     private IEnumerator LeaveToTitle()

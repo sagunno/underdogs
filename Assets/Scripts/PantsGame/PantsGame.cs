@@ -23,6 +23,10 @@ public class PantsGameController : MonoBehaviour
     [SerializeField, Min(0f)] private float middleTravel = 1f;
     [SerializeField, Min(0f)] private float bottomTravel = 1f;
 
+    [Header("Hover Feedback")]
+    [SerializeField, Min(1f)] private float hoverScale = 1.05f;
+    [SerializeField, Min(0.1f)] private float hoverSpeed = 12f;
+
     [Header("Base Animation")]
     [SerializeField] private SpriteRenderer baseRenderer;
     [SerializeField] private Sprite frameOne;
@@ -41,6 +45,10 @@ public class PantsGameController : MonoBehaviour
     private Vector3 topStart;
     private Vector3 middleStart;
     private Vector3 bottomStart;
+    private Vector3 topScale;
+    private Vector3 middleScale;
+    private Vector3 bottomScale;
+    private float hoverCurrent = 1f;
 
     private float remainingTime;
     private float pullDistance;
@@ -71,6 +79,9 @@ public class PantsGameController : MonoBehaviour
         topStart = top.position;
         middleStart = middle.position;
         bottomStart = bottom.position;
+        topScale = top.localScale;
+        middleScale = middle.localScale;
+        bottomScale = bottom.localScale;
 
         Vector3 grabCenter = grabZone.transform.TransformPoint(grabZone.offset);
         dragPlane = new Plane(Vector3.forward, grabCenter);
@@ -119,6 +130,7 @@ public class PantsGameController : MonoBehaviour
         }
 
         UpdatePull(dt);
+        UpdateHover(dt);
         AnimateBase(dt, timeFraction);
 
         if (grabbed && raisedDistance >= pullDistance - 0.001f)
@@ -172,6 +184,23 @@ public class PantsGameController : MonoBehaviour
             raisedDistance, desiredDistance, pullSpeed * dt));
     }
 
+    // feedbaccckkk hoverr graa
+    private void UpdateHover(float dt)
+    {
+        Mouse mouse = Mouse.current;
+        bool hovered = grabbed;
+
+        if (!hovered && !falling && mouse != null && TryGetMousePoint(mouse, out Vector3 point))
+            hovered = IsInsideGrabZone(point);
+
+        float target = hovered ? hoverScale : 1f;
+        hoverCurrent = Mathf.Lerp(hoverCurrent, target, 1f - Mathf.Exp(-hoverSpeed * dt));
+
+        top.localScale = topScale * hoverCurrent;
+        middle.localScale = middleScale * hoverCurrent;
+        bottom.localScale = bottomScale * hoverCurrent;
+    }
+
     private void Slip()
     {
         grabbed = false;
@@ -187,7 +216,7 @@ public class PantsGameController : MonoBehaviour
         bottom.position = bottomStart + Vector3.up * (distance * bottomTravel);
     }
 
-    // Convert the mouse position to the plane where the sprites are drawn.
+    //ughhh
     private bool TryGetMousePoint(Mouse mouse, out Vector3 point)
     {
         Vector2 screenPoint = mouse.position.ReadValue();

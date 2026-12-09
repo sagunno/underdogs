@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
@@ -28,6 +29,15 @@ public class MinigameInstructions : MonoBehaviour
 
         if (okayButton != null)
             okayButton.onClick.AddListener(StartGame);
+    }
+
+    // LateUpdate so a game that also uses space (like batting) has already skipped this frame's press
+    private void LateUpdate()
+    {
+        Keyboard keyboard = Keyboard.current;
+
+        if (waiting && keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+            StartGame();
     }
 
     public void StartGame()

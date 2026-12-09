@@ -1886,8 +1886,8 @@ MonoBehaviour:
   speedKeptOnMistake: 0.5
   playerRenderer: {fileID: 1352745529}
   idleSprite: {fileID: 0}
-  runSprite1: {fileID: 21300000, guid: 2788057dc466c4fb797307638e921876, type: 3}
-  runSprite2: {fileID: 21300000, guid: 8b2fb631cb3044c9d8a7a04ffeef3458, type: 3}
+  runSprite1: {fileID: 21300000, guid: e925e2626020447e6b6faa4f8b8ba36a, type: 3}
+  runSprite2: {fileID: 21300000, guid: 01f160e984089486dad0d27b9ad445fc, type: 3}
   distancePerFrame: 0.8
 --- !u!212 &1352745529
 SpriteRenderer:

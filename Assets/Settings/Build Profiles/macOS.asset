@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 15003, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: macOS
+  m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.Build.Profile.BuildProfile
+  m_AssetVersion: 2
+  m_BuildTarget: 2
+  m_Subtarget: 2
+  m_PlatformId: 0d2129357eac403d8b359c2dcbf82502
+  m_PlatformBuildProfile:
+    rid: 3804719492902944849
+  m_ActivePlatformGuid: 
+  m_AdditionalPlatformBuildSettings: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/Title.unity
+    m_guid: 17cf1374ba72b7c4e8e99a27d491a892
+  - m_enabled: 1
+    m_path: Assets/Scenes/AcornGame.unity
+    m_guid: de23130b4ab97e840865decd399af283
+  - m_enabled: 1
+    m_path: Assets/Scenes/BackPackGame.unity
+    m_guid: 53601dea05da2454c872ce8580b4f7c9
+  - m_enabled: 1
+    m_path: Assets/Scenes/BaseballBatting.unity
+    m_guid: 884481441d8ecad41ba4496b9df8cb48
+  - m_enabled: 1
+    m_path: Assets/Scenes/BenjiCatchGame.unity
+    m_guid: a03f3988292d73246a7b2f16de36222f
+  - m_enabled: 1
+    m_path: Assets/Scenes/CatchGame.unity
+    m_guid: a1d1383dfa7c4d04794eb4c26e94604d
+  - m_enabled: 1
+    m_path: Assets/Scenes/EndCredits.unity
+    m_guid: 3111148a4c7eab543b74c94be6d80461
+  - m_enabled: 1
+    m_path: Assets/Scenes/Ending1.unity
+    m_guid: bd88fef3122386a4782984f7ab0cd7fa
+  - m_enabled: 1
+    m_path: Assets/Scenes/Ending2.unity
+    m_guid: b85cc6c5d3f689d4eb6aab1b611d0ea1
+  - m_enabled: 1
+    m_path: Assets/Scenes/Ending3.unity
+    m_guid: 2d67332a1473ff543a9771a9fc28edb2
+  - m_enabled: 1
+    m_path: Assets/Scenes/Ending4.unity
+    m_guid: 4dd563fad06ca5f459e40926bcc99b8c
+  - m_enabled: 1
+    m_path: Assets/Scenes/PantsGame.unity
+    m_guid: 32bf5d22ca1707e4fbd7b98e4ce8eba6
+  - m_enabled: 1
+    m_path: Assets/Scenes/RunningGame.unity
+    m_guid: 99cc6d28859c896449f6ff64e270192e
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene1.unity
+    m_guid: 8c9cfa26abfee488c85f1582747f6a02
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene2.unity
+    m_guid: 929701d3b499d2644bdda65aac9fe700
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene3.unity
+    m_guid: d0d478d5318851548a2b95742f38e040
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene4.unity
+    m_guid: 89bbc2ce1b4106648bc60c5d34fb0eb9
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene5.unity
+    m_guid: ab285487e73e0574bbd5b04c2554138d
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene6.unity
+    m_guid: 306cf24139c69674696ffb6efc49914a
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene7.unity
+    m_guid: 7ea9aa8acbf78e9439443d14a72ec90f
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene8.unity
+    m_guid: 73b90df2c027af9438c371af71a59fdc
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene9.unity
+    m_guid: a3514bb63df55ab44a48bb18e97943cc
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene10.unity
+    m_guid: 528c2749148b3dd468c78cf2530c4442
+  - m_enabled: 1
+    m_path: Assets/Scenes/scene11.unity
+    m_guid: c6c7846afe2428f458f2febedb1d640f
+  - m_enabled: 1
+    m_path: Assets/Scenes/TryoutsBaseballBatting.unity
+    m_guid: 2482090db67d7a349825d582a8838bc4
+  - m_enabled: 1
+    m_path: Assets/Scenes/TryoutsCatchGame.unity
+    m_guid: ceb80dd479a79804f8d63fcea8dd11bb
+  - m_enabled: 1
+    m_path: Assets/Scenes/TryoutsRunningGame.unity
+    m_guid: 7dcdad246f2e1dd4fa2628b6579c7f7a
+  m_HasScriptingDefines: 0
+  m_ScriptingDefines: []
+  m_PlayerSettingsYaml:
+    m_Settings: []
+  requiredComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3804719492902944849
+      type: {class: OSXStandaloneBuildProfile, ns: UnityEditor.OSXStandalone, asm: UnityEditor.OSXStandalone.Extensions}
+      data:
+        m_Development: 0
+        m_ConnectProfiler: 0
+        m_BuildWithDeepProfilingSupport: 0
+        m_BuildWithCodeCoverage: 0
+        m_AllowDebugging: 0
+        m_WaitForManagedDebugger: 0
+        m_ManagedDebuggerFixedPort: 0
+        m_ExplicitNullChecks: 0
+        m_ExplicitDivideByZeroChecks: 0
+        m_ExplicitArrayBoundsChecks: 0
+        m_CompressionType: 0
+        m_InstallInBuildFolder: 0
+        m_InsightsSettingsContainer:
+          m_BuildProfileEngineDiagnosticsState: 2
+        m_AdaptivePerformanceEnabled: 0
+        m_MacOSXcodeBuildConfig: 1
+        m_Architecture: 2
+        m_CreateXcodeProject: 0
+--- !u!114 &9035633853009730364
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 15009, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Graphics Settings
+  m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.Build.Profile.BuildProfileGraphicsSettings
+  m_LightmapStripping: 0
+  m_LightmapKeepPlain: 1
+  m_LightmapKeepDirCombined: 1
+  m_LightmapKeepDynamicPlain: 1
+  m_LightmapKeepDynamicDirCombined: 1
+  m_LightmapKeepShadowMask: 1
+  m_LightmapKeepSubtractive: 1
+  m_FogStripping: 0
+  m_FogKeepLinear: 1
+  m_FogKeepExp: 1
+  m_FogKeepExp2: 1
+  m_InstancingStripping: 0
+  m_BrgStripping: 0
+  m_LogWhenShaderIsCompiled: 0
+  m_CameraRelativeLightCulling: 0
+  m_CameraRelativeShadowCulling: 0
+  m_VideoShadersIncludeMode: 2
+  m_AlwaysIncludedShaders:
+  - {fileID: 7, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 15104, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 15105, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 15106, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10753, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 10783, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightProbeOutsideHullStrategy: 0
+  m_GraphicsStateCollection: {fileID: 0}
+  m_CollectionStartupAction: 0
+  m_TraceSavePath: TracedCollection
+  m_TraceSendToEditor: 1
+  m_AdditionalWarmupCollections: []
+  m_WarmupAsync: 1
+  m_WarmupProgressivelyLimit: -1
+  m_EnableCacheMissTracing: 0
+  m_CacheMissCollectionPath: CacheMissCollection
+  m_PreloadedShaders: []
+  m_PreloadShadersBatchTimeLimit: -1
+  m_ShaderBuildSettings:
+    keywordDeclarationOverrides: []
+    defines: []
+    numInternalDefines: 0
